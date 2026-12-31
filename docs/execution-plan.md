@@ -11,8 +11,7 @@ dated assumptions in the private planning material.
   moderator discussion.
 - [ ] Record acceptance of owner, two Admin backups, and at least two moderator
   operators.
-- [ ] Complete Discord's moderator-2FA prompt with the human account holder;
-  Discord blocked the automated step and correctly requested an account code.
+- [x] Complete Discord's moderator-2FA requirement with the account holder.
 - [ ] Re-evaluate inactive-owner transfer separately; silence alone is not proof
   of eligibility.
 
@@ -111,7 +110,6 @@ dated assumptions in the private planning material.
 
 ## Current blockers requiring humans
 
-- Discord's moderator-2FA setting requires the account holder's one-time code.
 - The application exists, but human review is still needed before public
   install settings, a bot token reset, or any production installation.
 - The generated replacement-server and application icon exists in the
