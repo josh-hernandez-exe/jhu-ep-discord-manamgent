@@ -15,17 +15,34 @@ WHITE = (255, 255, 255, 255)
 TRANSPARENT = (0, 0, 0, 0)
 
 E_RECTS = (
-    (126, 144, 26, 224),
-    (126, 144, 112, 26),
-    (126, 243, 94, 26),
-    (126, 342, 112, 26),
+    (112, 188, 28, 168),
+    (112, 188, 112, 28),
+    (112, 258, 94, 28),
+    (112, 328, 112, 28),
 )
 P_RECTS = (
-    (270, 144, 26, 224),
-    (270, 144, 92, 26),
-    (270, 241, 92, 26),
-    (336, 144, 26, 123),
+    (286, 188, 28, 168),
+    (286, 188, 112, 28),
+    (286, 258, 94, 28),
+    (370, 188, 28, 98),
 )
+J_RECTS = (
+    (143, 98, 65, 12),
+    (193, 98, 15, 42),
+    (158, 128, 50, 12),
+    (143, 116, 15, 24),
+)
+H_RECTS = (
+    (229, 98, 14, 42),
+    (267, 98, 14, 42),
+    (229, 113, 52, 12),
+)
+U_RECTS = (
+    (302, 98, 14, 30),
+    (340, 98, 14, 30),
+    (302, 128, 52, 12),
+)
+COMMUNITY_DOTS = ((206, 400, 10), (256, 400, 10), (306, 400, 10))
 
 
 def _inside_circle(x: float, y: float, center: float, radius: float) -> bool:
@@ -37,14 +54,23 @@ def _inside_rect(x: float, y: float, rect: tuple[int, int, int, int]) -> bool:
     return left <= x < left + width and top <= y < top + height
 
 
+def _inside_dot(x: float, y: float, dot: tuple[int, int, int]) -> bool:
+    center_x, center_y, radius = dot
+    return (x - center_x) ** 2 + (y - center_y) ** 2 <= radius**2
+
+
 def _sample_at(x: float, y: float) -> tuple[int, int, int, int]:
     center = SIZE / 2
     if not _inside_circle(x, y, center, 240):
         return TRANSPARENT
     distance_squared = (x - center) ** 2 + (y - center) ** 2
-    if distance_squared >= 218**2:
+    if distance_squared >= 220**2:
         return SPIRIT_BLUE
-    if any(_inside_rect(x, y, rect) for rect in (*E_RECTS, *P_RECTS)):
+    if any(_inside_rect(x, y, rect) for rect in (*J_RECTS, *H_RECTS, *U_RECTS, *E_RECTS, *P_RECTS)):
+        return WHITE
+    if 178 <= x <= 334 and 410 <= y < 418:
+        return SPIRIT_BLUE
+    if any(_inside_dot(x, y, dot) for dot in COMMUNITY_DOTS):
         return WHITE
     return HERITAGE_BLUE
 
@@ -64,13 +90,18 @@ def _antialiased_pixel(x: int, y: int) -> tuple[int, int, int, int]:
 
 
 def svg_text() -> str:
-    e_rects = "\n".join(
+    letter_rects = "\n".join(
         f'    <rect x="{x}" y="{y}" width="{width}" height="{height}" />'
-        for x, y, width, height in E_RECTS
+        for x, y, width, height in (
+            *J_RECTS,
+            *H_RECTS,
+            *U_RECTS,
+            *E_RECTS,
+            *P_RECTS,
+        )
     )
-    p_rects = "\n".join(
-        f'    <rect x="{x}" y="{y}" width="{width}" height="{height}" />'
-        for x, y, width, height in P_RECTS
+    dot_circles = "\n".join(
+        f'    <circle cx="{x}" cy="{y}" r="{radius}" />' for x, y, radius in COMMUNITY_DOTS
     )
     svg_open = (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{SIZE}" '
@@ -78,18 +109,20 @@ def svg_text() -> str:
         'aria-labelledby="title description">'
     )
     description = (
-        "An original EP monogram on a blue circular field. It is not the official "
-        "Johns Hopkins shield or university logo."
+        "An original stacked JHU EP community mark on a Heritage Blue field. "
+        "Three nodes represent students, faculty, and alumni. It is not an "
+        "official Johns Hopkins logo."
     )
     return f"""{svg_open}
   <title id="title">JHU EP community original mark</title>
   <description id="description">{description}</description>
   <circle cx="256" cy="256" r="240" fill="#002D72" />
-  <circle cx="256" cy="256" r="229" fill="none" stroke="#68ACE5" stroke-width="22" />
+  <circle cx="256" cy="256" r="230" fill="none" stroke="#68ACE5" stroke-width="20" />
   <g fill="#FFFFFF">
-{e_rects}
-{p_rects}
+{letter_rects}
+{dot_circles}
   </g>
+  <path d="M178 414H334" fill="none" stroke="#68ACE5" stroke-width="8" />
 </svg>
 """
 

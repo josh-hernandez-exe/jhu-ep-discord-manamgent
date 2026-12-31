@@ -1,16 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
   <title id="title">JHU EP community original mark</title>
-  <description id="description">An original EP monogram on a blue circular field. It is not the official Johns Hopkins shield or university logo.</description>
+  <description id="description">An original stacked JHU EP community mark on a Heritage Blue field. Three nodes represent students, faculty, and alumni. It is not an official Johns Hopkins logo.</description>
   <circle cx="256" cy="256" r="240" fill="#002D72" />
-  <circle cx="256" cy="256" r="229" fill="none" stroke="#68ACE5" stroke-width="22" />
+  <circle cx="256" cy="256" r="230" fill="none" stroke="#68ACE5" stroke-width="20" />
   <g fill="#FFFFFF">
-    <rect x="126" y="144" width="26" height="224" />
-    <rect x="126" y="144" width="112" height="26" />
-    <rect x="126" y="243" width="94" height="26" />
-    <rect x="126" y="342" width="112" height="26" />
-    <rect x="270" y="144" width="26" height="224" />
-    <rect x="270" y="144" width="92" height="26" />
-    <rect x="270" y="241" width="92" height="26" />
-    <rect x="336" y="144" width="26" height="123" />
+    <rect x="143" y="98" width="65" height="12" />
+    <rect x="193" y="98" width="15" height="42" />
+    <rect x="158" y="128" width="50" height="12" />
+    <rect x="143" y="116" width="15" height="24" />
+    <rect x="229" y="98" width="14" height="42" />
+    <rect x="267" y="98" width="14" height="42" />
+    <rect x="229" y="113" width="52" height="12" />
+    <rect x="302" y="98" width="14" height="30" />
+    <rect x="340" y="98" width="14" height="30" />
+    <rect x="302" y="128" width="52" height="12" />
+    <rect x="112" y="188" width="28" height="168" />
+    <rect x="112" y="188" width="112" height="28" />
+    <rect x="112" y="258" width="94" height="28" />
+    <rect x="112" y="328" width="112" height="28" />
+    <rect x="286" y="188" width="28" height="168" />
+    <rect x="286" y="188" width="112" height="28" />
+    <rect x="286" y="258" width="94" height="28" />
+    <rect x="370" y="188" width="28" height="98" />
+    <circle cx="206" cy="400" r="10" />
+    <circle cx="256" cy="400" r="10" />
+    <circle cx="306" cy="400" r="10" />
   </g>
+  <path d="M178 414H334" fill="none" stroke="#68ACE5" stroke-width="8" />
 </svg>
