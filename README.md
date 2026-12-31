@@ -18,6 +18,7 @@ University service.
 | Offline migration manifest toolkit | [Migration toolkit](migration/README.md) |
 | Self-hosted course bot | [Course Manager](bots/course-manager/README.md) |
 | Operations and succession | [Admin and maintenance](admin-maintenance/README.md) |
+| Original server icon and generator | [Branding](branding/README.md) |
 | Architecture and code change map | [System docs](docs/systems/README.md) |
 
 ## Current delivery model
@@ -28,8 +29,9 @@ University service.
 3. Invite moderators and faculty reviewers before any public cutover.
 4. Keep legacy links and original conversations in the legacy server; publish
    newly written searchable summaries rather than replaying message history.
-5. Use the optional Course Manager only for demonstrated gaps. The manual
-   course-request and archive workflow remains available if the bot is offline.
+5. Use the Course Manager for routine request, restore, and term-archive
+   automation. Moderators retain the documented narrow manual fallback for an
+   outage or an operation marked `needs_repair`.
 
 ## Safety status
 

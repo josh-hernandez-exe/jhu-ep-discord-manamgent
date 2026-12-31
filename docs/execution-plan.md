@@ -40,6 +40,7 @@ dated assumptions in the private planning material.
 - [x] Implement and test the credential-free migration manifest toolkit.
 - [x] Implement and test the self-hosted Course Manager.
 - [x] Add CI and docs synchronization checks.
+- [x] Add a deterministic original EP server mark and its source generator.
 - [ ] Run Docker Compose validation on a host with the Docker CLI; the current
   dev container does not provide it, while the exact check is configured in CI.
 
@@ -52,6 +53,10 @@ dated assumptions in the private planning material.
   sources and review dates.
 - [x] Add a legacy-server route without copying private messages,
   attachments, avatars, or message history.
+- [x] Add a manually curated `conversation-guide` schema for searchable
+  summaries that point to the start of selected public legacy discussions.
+- [ ] Populate approved program-channel backreferences after moderator review;
+  the tooling intentionally does not scrape or summarize Discord history.
 - [ ] Test all links with a second existing legacy member and a newcomer.
 
 ## 5. Staff and faculty participation
@@ -66,11 +71,16 @@ dated assumptions in the private planning material.
 
 ## 6. Bot release
 
-- [x] Choose and implement a native-first, manual-fallback architecture.
-- [ ] Register a separate Discord application in a Developer Team with a
-  trusted backup maintainer. Developer Portal correctly required a human
-  CAPTCHA in this session, so application creation is not complete.
-- [ ] Keep the bot disabled from mutating channels until the non-admin
+- [x] Choose and implement an autonomous, bot-owned course lifecycle with a
+  manual fallback only for outages and repair.
+- [x] Register the **JHU EP Course Manager** Discord application.
+- [x] Keep all privileged Gateway intents disabled.
+- [ ] Upload the generated icon after browser file selection is available.
+- [ ] Transfer the application into a Developer Team with a trusted backup
+  maintainer after human review.
+- [ ] Configure Guild Install, `bot` + `applications.commands`, and the
+  documented least-privilege bot permissions after human review.
+- [ ] Keep production mutations disabled until the non-admin
   create/sync and complete inventory spike passes in a sandbox.
 - [ ] Deploy only on an approved always-on host with encrypted backups and a
   second operator.
@@ -97,8 +107,12 @@ dated assumptions in the private planning material.
 ## Current blockers requiring humans
 
 - Discord's moderator-2FA setting requires the account holder's one-time code.
-- Discord Developer Portal app registration requires the account holder to
-  solve a human CAPTCHA.
+- The application exists, but human review is still needed before public
+  install settings, a bot token reset, or any production installation.
+- The generated replacement-server and application icon exists in the
+  repository, but Discord upload is blocked until browser file selection works.
+- The dev-container remains an uncommitted Python 3.15 template; changing it was
+  denied by the environment, so Python 3.12 stack alignment is not complete.
 - Real Admin/Moderator/Faculty assignments require consent from named people.
 - Public cutover needs exact date, reviewed message, tested invite, and a second
   moderator's approval.
@@ -107,8 +121,12 @@ dated assumptions in the private planning material.
 
 ## Verification completed
 
-- 14 migration toolkit tests pass.
-- 20 Course Manager tests pass.
+- 16 migration toolkit tests pass.
+- 26 Course Manager tests pass.
+- The **JHU EP Course Manager** application was created with no privileged
+  Gateway intents enabled.
+- The generated 512 by 512 original icon is reproducible from the tracked
+  generator.
 - Ruff and strict mypy pass for the bot.
 - The offline migration CLI validates, renders, and diffs the synthetic demo.
 - Documentation checks pass for the indexed Markdown map and relative links.

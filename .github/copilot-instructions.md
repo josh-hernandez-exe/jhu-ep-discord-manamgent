@@ -26,6 +26,8 @@ environment-specific identifiers.
   private messages, screenshots with member data, or copied conversation history.
 - Never implement self-bot automation, scraping, webhook impersonation,
   automatic member transfer, mass direct messages, or transcript replay.
+- Never send messages to the legacy Discord server; draft there only. Controlled
+  messages in the replacement server remain allowed after the documented review.
 - Use Discord's native features first. Automation may assist moderation but must
   fail closed, use least privilege, and preserve a documented manual fallback.
 - Do not publish an invite, send a public announcement, freeze the legacy
@@ -40,6 +42,7 @@ environment-specific identifiers.
 | `creation/` | Server blueprint, role model, permission boundaries, release checks |
 | `migration/` | Credential-free manifest validation, deterministic rendering, diff |
 | `bots/course-manager/` | Python Course Manager and self-hosting materials |
+| `branding/` | Original, deterministic, non-official server mark |
 | `admin-maintenance/` | Ownership, moderation, privacy, incidents, term operations |
 | `docs/systems/` | Architecture and code-to-document change map |
 
