@@ -38,4 +38,5 @@ plugins = []
 [tool.pytest.ini_options]
 addopts = "-ra"
 asyncio_mode = "auto"
+pythonpath = ["."]
 testpaths = ["bots/course-manager/tests"]
