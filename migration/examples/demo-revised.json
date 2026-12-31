@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "community_name": "Fictional Learning Guild",
+  "destinations": [
+    "resources",
+    "legacy-directory"
+  ],
+  "source_allowlist": [
+    "https://example.edu",
+    "https://discord.com/channels"
+  ],
+  "entries": [
+    {
+      "id": "registration-guide-v1",
+      "kind": "resource",
+      "audience": "public",
+      "destination": "resources",
+      "title": "Registration - adding a course",
+      "keywords": [
+        "registration",
+        "add",
+        "enrollment"
+      ],
+      "summary": "Start with the current university registration page, confirm term-specific deadlines, and contact advising when a published process does not match the student record.",
+      "official_sources": [
+        "https://example.edu/registration"
+      ],
+      "legacy_link": "https://discord.com/channels/100000000000000000/100000000000000001",
+      "rights": "newly-written",
+      "reviewed_by": "reviewer-alias",
+      "reviewed_on": "2026-12-31",
+      "state": "withdrawn"
+    },
+    {
+      "id": "advising-guide-v1",
+      "kind": "resource",
+      "audience": "public",
+      "destination": "resources",
+      "title": "Advising contact guide",
+      "keywords": [
+        "advising",
+        "academic-plan"
+      ],
+      "summary": "Use the current advising directory and include the program and a general question; do not share student identifiers in a public channel.",
+      "official_sources": [
+        "https://example.edu/advising"
+      ],
+      "legacy_link": null,
+      "rights": "newly-written",
+      "reviewed_by": "reviewer-alias",
+      "reviewed_on": "2026-12-31",
+      "state": "approved"
+    }
+  ]
+}

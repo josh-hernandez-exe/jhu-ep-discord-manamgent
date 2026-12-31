@@ -1,0 +1,116 @@
+# Execution plan
+
+This is the current step-by-step plan and status record. It replaces stale
+dated assumptions in the private planning material.
+
+## 1. Establish control
+
+- [x] Confirm the request to build an independent replacement.
+- [x] Create a replacement server with an unofficial, student-run identity.
+- [x] Send a seven-day, ten-use review invite only to the private legacy
+  moderator discussion.
+- [ ] Record acceptance of owner, two Admin backups, and at least two moderator
+  operators.
+- [ ] Complete Discord's moderator-2FA prompt with the human account holder;
+  Discord blocked the automated step and correctly requested an account code.
+- [ ] Re-evaluate inactive-owner transfer separately; silence alone is not proof
+  of eligibility.
+
+## 2. Build the native server
+
+- [x] Create nine categories and the 37 fixed non-course child channels.
+- [x] Create Admin, Moderator, Faculty, affiliation, 15 program, and Archive
+  Access roles.
+- [x] Create a verified pilot course channel from the legacy program inventory.
+- [x] Enable Community with restricted rules and update channels.
+- [x] Configure private Mod and read-only Archive/Start Here/Legacy boundaries.
+- [x] Configure seven Onboarding defaults with five writable channels.
+- [x] Add affiliation, program, and archive questions.
+- [x] Add welcome text and four Server Guide tasks.
+- [x] Enable mention-spam and suspected-spam AutoMod; retain all-member media
+  filtering.
+- [x] Remove the accidental placeholder role and place Admin above all
+  governance roles.
+
+## 3. Make the repository reproducible
+
+- [x] Ignore private planning and local live identifiers.
+- [x] Add Copilot guidance and Conventional Commit requirements.
+- [x] Add server, permission, operation, privacy, and security documentation.
+- [x] Implement and test the credential-free migration manifest toolkit.
+- [x] Implement and test the self-hosted Course Manager.
+- [x] Add CI and docs synchronization checks.
+- [ ] Run Docker Compose validation on a host with the Docker CLI; the current
+  dev container does not provide it, while the exact check is configured in CI.
+
+## 4. Seed useful content
+
+- [x] Post welcome, rules, server guide, legacy-directory, and pilot course pins.
+- [x] Configure forum tags, required-tag behavior, slowmode, guidelines, and
+  pinned index posts.
+- [x] Publish at least eight newly written resource summaries with official public
+  sources and review dates.
+- [x] Add a legacy-server route without copying private messages,
+  attachments, avatars, or message history.
+- [ ] Test all links with a second existing legacy member and a newcomer.
+
+## 5. Staff and faculty participation
+
+- [x] Create a restricted review invite with a named seven-day/ten-use limit
+  and send it to the private moderator discussion.
+- [ ] Obtain replies from existing moderators and complete their assignments.
+- [ ] Invite willing faculty members for manual Faculty verification.
+- [ ] Assign at least two Admins and at least two Moderators.
+- [ ] Run moderation and manual course archive/restore exercises with a backup
+  operator.
+
+## 6. Bot release
+
+- [x] Choose and implement a native-first, manual-fallback architecture.
+- [ ] Register a separate Discord application in a Developer Team with a
+  trusted backup maintainer. Developer Portal correctly required a human
+  CAPTCHA in this session, so application creation is not complete.
+- [ ] Keep the bot disabled from mutating channels until the non-admin
+  create/sync and complete inventory spike passes in a sandbox.
+- [ ] Deploy only on an approved always-on host with encrypted backups and a
+  second operator.
+- [ ] Rehearse restart recovery, an operation marked `needs_repair`, and a
+  manual course operation with the bot offline.
+
+## 7. Cutover
+
+- [ ] Complete the live release sheet in `creation/acceptance.md`.
+- [ ] Record a truthful old-server capability audit: post, pin, thread,
+  overwrite, and invite permissions.
+- [x] Complete a read-only audit of the private moderator discussion: server
+  settings, channel creation/edit/deletion, invite creation, thread creation,
+  and advanced overwrites are available. Pin Message is not available there.
+- [ ] Audit the exact public legacy channels individually before any redirect
+  or freeze.
+- [ ] Review exact advance and cutover notices with a second moderator.
+- [ ] Share a tested invite voluntarily; do not transfer member lists or use
+  mass direct messages.
+- [ ] Freeze only approved old public channels when authorized, with a scoped
+  rollback record.
+- [ ] Check access at +7, +30, and +90 days and review the program layout.
+
+## Current blockers requiring humans
+
+- Discord's moderator-2FA setting requires the account holder's one-time code.
+- Discord Developer Portal app registration requires the account holder to
+  solve a human CAPTCHA.
+- Real Admin/Moderator/Faculty assignments require consent from named people.
+- Public cutover needs exact date, reviewed message, tested invite, and a second
+  moderator's approval.
+- Old-server lock/redirect remains conditional on effective permissions.
+- Bot tokens and hosting ownership must stay with trusted human operators.
+
+## Verification completed
+
+- 14 migration toolkit tests pass.
+- 20 Course Manager tests pass.
+- Ruff and strict mypy pass for the bot.
+- The offline migration CLI validates, renders, and diffs the synthetic demo.
+- Documentation checks pass for the indexed Markdown map and relative links.
+- The replacement server has Community, Onboarding, native safety, a pilot
+  course, four configured forums, and eight substantive resource posts.

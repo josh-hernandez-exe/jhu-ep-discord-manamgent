@@ -1,0 +1,473 @@
+"""Discord application command entry point."""
+
+from __future__ import annotations
+
+import logging
+import re
+import sys
+
+import discord
+from discord import app_commands
+from discord.ext import tasks
+
+from .adapter import DiscordAdapter
+from .catalog import CatalogError, Course, autocomplete, load_catalog, normalize_course_code
+from .config import Settings, get_settings
+from .errors import CourseManagerError, ErrorCode
+from .storage import Storage
+
+log = logging.getLogger("course_manager")
+_TERM_PATTERN = re.compile(r"^\d{4}-(?:spring|summer|fall)$")
+
+
+def _visible_link(channel: discord.abc.GuildChannel, member: discord.Member) -> str | None:
+    permissions = channel.permissions_for(member)
+    if permissions.view_channel and permissions.read_message_history:
+        return f"https://discord.com/channels/{channel.guild.id}/{channel.id}"
+    return None
+
+
+def _is_mod(member: discord.Member, settings: Settings) -> bool:
+    allowed = {int(settings.admin_role_id), int(settings.moderator_role_id)}
+    return member.guild_permissions.administrator or any(
+        role.id in allowed for role in member.roles
+    )
+
+
+class CourseGroup(app_commands.Group):
+    def __init__(self, cog: CourseManagerCog) -> None:
+        super().__init__(name="course", description="Course information and requests")
+        self.cog = cog
+
+    @app_commands.command(name="info", description="Show a course's catalogue and channel status")
+    @app_commands.describe(code="Course code")
+    async def info(self, interaction: discord.Interaction, code: str) -> None:
+        try:
+            member, guild = self.cog.require_member(interaction)
+            course = self.cog.catalogue_course(code)
+            record = await self.cog.storage.get_course(self.cog.settings.guild_id, course.code)
+            line = f"**{course.code} - {course.title}**\nProgram: {course.program}"
+            line += f"\nOfficial source: {course.source_url}"
+            if record is None or record.channel_id is None:
+                line += "\nStatus: no managed course channel yet. Use `/course request`."
+            else:
+                channel = guild.get_channel(int(record.channel_id))
+                line += f"\nStatus: {record.status}"
+                if channel is not None:
+                    link = _visible_link(channel, member)
+                    if link is not None:
+                        line += f"\nChannel: {link}"
+            await interaction.response.send_message(line, ephemeral=True)
+        except CourseManagerError as exc:
+            await self.cog.reply_error(interaction, exc)
+
+    @app_commands.command(name="request", description="Request or refresh demand for a course")
+    @app_commands.describe(code="Course code")
+    async def request(self, interaction: discord.Interaction, code: str) -> None:
+        try:
+            member, guild = self.cog.require_member(interaction)
+            await interaction.response.defer(ephemeral=True, thinking=True)
+            course = self.cog.catalogue_course(code)
+            term = await self.cog.storage.current_term(self.cog.settings.guild_id)
+            existing = await self.cog.storage.get_course(self.cog.settings.guild_id, course.code)
+            if existing is not None and existing.channel_id is not None:
+                await self.cog.storage.associate_course_term(
+                    guild_id=self.cog.settings.guild_id,
+                    code=course.code,
+                    term=term,
+                    actor_id=str(member.id),
+                )
+                channel = guild.get_channel(int(existing.channel_id))
+                link = (
+                    _visible_link(channel, member)
+                    if isinstance(channel, discord.TextChannel)
+                    else None
+                )
+                if existing.status == "active":
+                    destination = link or "but the channel is not visible to your account"
+                    await interaction.followup.send(
+                        f"{course.code} is already active: {destination}", ephemeral=True
+                    )
+                    return
+            kind = "restore" if existing and existing.status == "archived" else "new"
+            result = await self.cog.storage.record_request(
+                guild_id=self.cog.settings.guild_id,
+                user_id=str(member.id),
+                code=course.code,
+                title=course.title,
+                program=course.program,
+                term=term,
+                daily_limit=self.cog.settings.daily_request_limit,
+                kind=kind,
+            )
+            eligible: list[int] = []
+            for user_id in result.requester_ids:
+                try:
+                    await self.cog.adapter.eligible_member(guild, int(user_id))
+                except CourseManagerError:
+                    continue
+                eligible.append(int(user_id))
+
+            if len(eligible) >= self.cog.settings.request_threshold:
+                claim = await self.cog.storage.claim_operation(
+                    self.cog.settings.guild_id,
+                    course.code,
+                    "course.request.review",
+                    f"{len(eligible)} eligible requests in {term}",
+                    f"request-review:{course.code}:{term}:{kind}",
+                )
+                if not claim.should_send:
+                    state = "already reviewed" if claim.state == "succeeded" else "in progress"
+                    await interaction.followup.send(
+                        f"Request for {course.code} is {state}. Operation {claim.id}.",
+                        ephemeral=True,
+                    )
+                    return
+                try:
+                    message_id = await self.cog.adapter.post_request_alert(
+                        course=course,
+                        term=term,
+                        eligible_count=len(eligible),
+                        operation_id=claim.id,
+                    )
+                except (CourseManagerError, discord.HTTPException) as exc:
+                    await self.cog.storage.finish_operation(
+                        claim.id,
+                        succeeded=False,
+                        detail=str(exc),
+                    )
+                    try:
+                        await self.cog.adapter.post_operator_message(
+                            f"Moderation notice needs repair: operation {claim.id}, "
+                            f"course {course.code}, term {term}. Original request is "
+                            "stored; post the review manually or retry from the operator."
+                        )
+                    except (CourseManagerError, discord.HTTPException) as alert_error:
+                        log.warning(
+                            "Could not post recovery alert for operation %s: %s",
+                            claim.id,
+                            alert_error,
+                        )
+                    raise CourseManagerError(
+                        ErrorCode.NOTICE_UNCERTAIN,
+                        f"request was stored; moderation notice operation {claim.id} needs repair",
+                    ) from exc
+                await self.cog.storage.finish_operation(
+                    claim.id, succeeded=True, external_id=message_id
+                )
+                await interaction.followup.send(
+                    f"Request recorded and sent to moderators for {course.code}. "
+                    f"Operation {claim.id}.",
+                    ephemeral=True,
+                )
+                return
+            if not result.charged:
+                await interaction.followup.send(
+                    f"Request already recorded for {course.code} in {term}. "
+                    f"Distinct eligible requests: {len(eligible)}.",
+                    ephemeral=True,
+                )
+                return
+            await interaction.followup.send(
+                f"Request recorded for {course.code} in {term}. "
+                f"Distinct eligible requests: {len(eligible)} of "
+                f"{self.cog.settings.request_threshold}.",
+                ephemeral=True,
+            )
+        except CourseManagerError as exc:
+            await self.cog.reply_error(interaction, exc)
+
+    @app_commands.command(
+        name="adopt", description="Register an exact manually created course channel"
+    )
+    @app_commands.describe(
+        code="Course code",
+        channel="Existing course channel",
+        term="Open term such as 2027-spring",
+        reason="Moderation reason",
+        status="Current channel state",
+    )
+    @app_commands.choices(
+        status=[
+            app_commands.Choice(name="active", value="active"),
+            app_commands.Choice(name="archived", value="archived"),
+        ]
+    )
+    async def adopt(
+        self,
+        interaction: discord.Interaction,
+        code: str,
+        channel: discord.TextChannel,
+        term: str,
+        reason: str,
+        status: app_commands.Choice[str],
+    ) -> None:
+        try:
+            member, guild = self.cog.require_member(interaction)
+            if not _is_mod(member, self.cog.settings):
+                raise CourseManagerError(
+                    ErrorCode.NOT_AUTHORIZED, "moderator authorization is required"
+                )
+            reason = reason.strip()
+            if not reason or len(reason) > 300:
+                raise CourseManagerError(
+                    ErrorCode.UNSUPPORTED, "reason must contain 1-300 characters"
+                )
+            if not _TERM_PATTERN.fullmatch(term):
+                raise CourseManagerError(
+                    ErrorCode.TERM_NOT_OPEN,
+                    "term must follow YYYY-spring, YYYY-summer, or YYYY-fall",
+                )
+            await interaction.response.defer(ephemeral=True, thinking=True)
+            course = self.cog.catalogue_course(code)
+            current_term = await self.cog.storage.current_term(self.cog.settings.guild_id)
+            if term != current_term:
+                raise CourseManagerError(
+                    ErrorCode.TERM_NOT_OPEN, "adoption must use the current open term"
+                )
+            adopted_channel = await self.cog.adapter.validate_adoption_channel(
+                guild, channel.id, status.value
+            )
+            record = await self.cog.storage.adopt_course(
+                guild_id=self.cog.settings.guild_id,
+                code=course.code,
+                title=course.title,
+                program=course.program,
+                channel_id=str(adopted_channel.id),
+                term=term,
+                actor_id=str(member.id),
+                status=status.value,
+                reason=reason,
+            )
+            await interaction.followup.send(
+                f"Adopted {record.code} as {status.value} without moving or "
+                f"changing <#{adopted_channel.id}>.",
+                ephemeral=True,
+            )
+        except CourseManagerError as exc:
+            await self.cog.reply_error(interaction, exc)
+
+    @info.autocomplete("code")
+    @request.autocomplete("code")
+    @adopt.autocomplete("code")
+    async def code_autocomplete(
+        self, interaction: discord.Interaction, current: str
+    ) -> list[app_commands.Choice[str]]:
+        del interaction
+        return [
+            app_commands.Choice(
+                name=f"{course.code} - {course.title}"[:100],
+                value=course.code,
+            )
+            for course in autocomplete(self.cog.catalogue, current)
+        ]
+
+
+class ArchiveGroup(app_commands.Group):
+    def __init__(self, cog: CourseManagerCog) -> None:
+        super().__init__(name="archive", description="Archive access controls")
+        self.cog = cog
+
+    @app_commands.command(name="access", description="Show or hide archived courses")
+    @app_commands.describe(enabled="Whether Archive Access should be enabled")
+    async def access(self, interaction: discord.Interaction, enabled: bool) -> None:
+        try:
+            member, _ = self.cog.require_member(interaction)
+            await interaction.response.defer(ephemeral=True, thinking=True)
+            changed = await self.cog.adapter.toggle_archive_access(member, enabled)
+            state = "enabled" if enabled else "disabled"
+            suffix = "" if changed else " (already set)"
+            await interaction.followup.send(f"Archive Access {state}{suffix}.", ephemeral=True)
+        except (CourseManagerError, discord.HTTPException) as exc:
+            error = (
+                exc
+                if isinstance(exc, CourseManagerError)
+                else CourseManagerError(ErrorCode.NEEDS_REPAIR, "Discord role update failed")
+            )
+            await self.cog.reply_error(interaction, error)
+
+
+class TermGroup(app_commands.Group):
+    def __init__(self, cog: CourseManagerCog) -> None:
+        super().__init__(name="term", description="Course term administration")
+        self.cog = cog
+
+    @app_commands.command(name="set", description="Set the current open term")
+    @app_commands.describe(name="Term in YYYY-spring, YYYY-summer, or YYYY-fall format")
+    async def set_term(self, interaction: discord.Interaction, name: str) -> None:
+        try:
+            member, _ = self.cog.require_member(interaction)
+            if not _is_mod(member, self.cog.settings):
+                raise CourseManagerError(
+                    ErrorCode.NOT_AUTHORIZED, "moderator authorization is required"
+                )
+            term = name.strip().lower()
+            if not _TERM_PATTERN.fullmatch(term):
+                raise CourseManagerError(
+                    ErrorCode.TERM_NOT_OPEN,
+                    "term must follow YYYY-spring, YYYY-summer, or YYYY-fall",
+                )
+            await interaction.response.defer(ephemeral=True, thinking=True)
+            await self.cog.storage.set_current_term(self.cog.settings.guild_id, term)
+            await interaction.followup.send(f"Current term set to {term}.", ephemeral=True)
+        except CourseManagerError as exc:
+            await self.cog.reply_error(interaction, exc)
+
+
+class OpsGroup(app_commands.Group):
+    def __init__(self, cog: CourseManagerCog) -> None:
+        super().__init__(name="ops", description="Course Manager operations")
+        self.cog = cog
+
+    @app_commands.command(name="status", description="Show one durable operation")
+    @app_commands.describe(operation_id="Operation UUID")
+    async def status(self, interaction: discord.Interaction, operation_id: str) -> None:
+        try:
+            member, _ = self.cog.require_member(interaction)
+            if not _is_mod(member, self.cog.settings):
+                raise CourseManagerError(
+                    ErrorCode.NOT_AUTHORIZED, "moderator authorization is required"
+                )
+            operation = await self.cog.storage.operation(operation_id)
+            if operation is None:
+                raise CourseManagerError(ErrorCode.NEEDS_REPAIR, "operation was not found")
+            detail = (
+                f"Operation {operation['id']}\n"
+                f"Action: {operation['action']}\n"
+                f"Course: {operation['code'] or '-'}\n"
+                f"State: {operation['state']}\n"
+                f"Updated: {operation['updated_at']}\n"
+                f"Next: {operation['detail'] or '-'}"
+            )
+            await interaction.response.send_message(detail, ephemeral=True)
+        except CourseManagerError as exc:
+            await self.cog.reply_error(interaction, exc)
+
+
+class CourseManagerCog:
+    def __init__(
+        self,
+        bot: discord.Client,
+        settings: Settings,
+        storage: Storage,
+        catalogue: dict[str, Course],
+    ) -> None:
+        self.bot = bot
+        self.settings = settings
+        self.storage = storage
+        self.catalogue = catalogue
+        self.adapter = DiscordAdapter(bot, settings)
+
+    def require_member(
+        self, interaction: discord.Interaction
+    ) -> tuple[discord.Member, discord.Guild]:
+        guild = interaction.guild
+        member = interaction.user
+        if guild is None or str(guild.id) != self.settings.guild_id:
+            raise CourseManagerError(
+                ErrorCode.WRONG_GUILD, "this command is not enabled in this server"
+            )
+        if not isinstance(member, discord.Member) or member.bot or member.pending:
+            raise CourseManagerError(
+                ErrorCode.MEMBER_INELIGIBLE,
+                "member must be an accepted human user",
+            )
+        if member.is_timed_out():
+            raise CourseManagerError(
+                ErrorCode.MEMBER_INELIGIBLE, "timed-out members cannot use this command"
+            )
+        return member, guild
+
+    def catalogue_course(self, code: str) -> Course:
+        try:
+            canonical = normalize_course_code(code)
+        except CatalogError as exc:
+            raise CourseManagerError(ErrorCode.CATALOG_INVALID, str(exc)) from exc
+        course = self.catalogue.get(canonical)
+        if course is None:
+            raise CourseManagerError(
+                ErrorCode.CATALOG_INVALID,
+                "course is not in the reviewed catalogue; use `course-requests`",
+            )
+        return course
+
+    async def reply_error(
+        self, interaction: discord.Interaction, error: CourseManagerError
+    ) -> None:
+        message = f"`{error.code}` - {error.message}"
+        if interaction.response.is_done():
+            await interaction.followup.send(message, ephemeral=True)
+        else:
+            await interaction.response.send_message(message, ephemeral=True)
+
+
+class CourseManagerBot(discord.Client):
+    def __init__(self, settings: Settings) -> None:
+        intents = discord.Intents.none()
+        intents.guilds = True
+        super().__init__(intents=intents)
+        self.settings = settings
+        self.tree = app_commands.CommandTree(self)
+        self.storage = Storage(settings.database_path)
+        self.catalogue = load_catalog(settings.catalog_path)
+
+    @tasks.loop(hours=24)
+    async def retention_task(self) -> None:
+        await self.storage.apply_retention()
+
+    @retention_task.before_loop
+    async def before_retention_task(self) -> None:
+        await self.wait_until_ready()
+
+    async def setup_hook(self) -> None:
+        await self.storage.open()
+        await self.storage.apply_retention()
+        if self.settings.current_term is not None:
+            try:
+                await self.storage.current_term(self.settings.guild_id)
+            except CourseManagerError as exc:
+                if exc.code is not ErrorCode.TERM_NOT_OPEN:
+                    raise
+                await self.storage.set_current_term(
+                    self.settings.guild_id, self.settings.current_term
+                )
+        cog = CourseManagerCog(self, self.settings, self.storage, self.catalogue)
+        self.course_group = CourseGroup(cog)
+        self.archive_group = ArchiveGroup(cog)
+        self.term_group = TermGroup(cog)
+        self.ops_group = OpsGroup(cog)
+        self.tree.add_command(self.course_group, guild=discord.Object(int(self.settings.guild_id)))
+        self.tree.add_command(self.archive_group, guild=discord.Object(int(self.settings.guild_id)))
+        self.tree.add_command(self.term_group, guild=discord.Object(int(self.settings.guild_id)))
+        self.tree.add_command(self.ops_group, guild=discord.Object(int(self.settings.guild_id)))
+        self.retention_task.start()
+        log.info("Course Manager ready; command sync is an explicit operator action")
+
+    async def close(self) -> None:
+        self.retention_task.cancel()
+        await self.storage.close()
+        await super().close()
+
+    async def sync_commands(self) -> None:
+        guild = discord.Object(int(self.settings.guild_id))
+        commands = await self.tree.sync(guild=guild)
+        log.info("Synced %s guild commands", len(commands))
+
+
+def main() -> None:
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s %(name)s %(message)s",
+        stream=sys.stdout,
+    )
+    settings = get_settings()
+    bot = CourseManagerBot(settings)
+
+    @bot.event
+    async def on_ready() -> None:
+        assert bot.user is not None
+        log.info("Logged in as %s", bot.user.id)
+        if "--sync-commands" in sys.argv:
+            await bot.sync_commands()
+
+    bot.run(settings.discord_token.get_secret_value())

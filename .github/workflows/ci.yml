@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: bots/course-manager/pyproject.toml
+      - name: Run migration tests
+        run: python -m unittest discover -s migration/tests -v
+      - name: Install Course Manager
+        working-directory: bots/course-manager
+        run: python -m pip install --disable-pip-version-check -e '.[dev]'
+      - name: Test Course Manager
+        working-directory: bots/course-manager
+        run: python -m pytest -q
+      - name: Lint Course Manager
+        working-directory: bots/course-manager
+        run: python -m ruff check .
+      - name: Type-check Course Manager
+        working-directory: bots/course-manager
+        run: python -m mypy .
+      - name: Validate Docker Compose
+        working-directory: bots/course-manager
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+      - name: Check documentation
+        run: python scripts/check_docs.py

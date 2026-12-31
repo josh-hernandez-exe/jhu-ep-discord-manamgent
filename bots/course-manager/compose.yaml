@@ -1,0 +1,38 @@
+{
+  "services": {
+    "course-manager": {
+      "build": {
+        "context": "."
+      },
+      "restart": "unless-stopped",
+      "env_file": [
+        ".env"
+      ],
+      "volumes": [
+        "course-manager-data:/data"
+      ],
+      "read_only": true,
+      "tmpfs": [
+        "/tmp"
+      ],
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "10m",
+          "max-file": "3"
+        }
+      },
+      "deploy": {
+        "replicas": 1,
+        "resources": {
+          "limits": {
+            "memory": "256M"
+          }
+        }
+      }
+    }
+  },
+  "volumes": {
+    "course-manager-data": {}
+  }
+}
