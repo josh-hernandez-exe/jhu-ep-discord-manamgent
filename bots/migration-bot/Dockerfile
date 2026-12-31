@@ -12,6 +12,7 @@ COPY --from=uv /uv /uvx /bin/
 
 WORKDIR /app
 COPY pyproject.toml uv.lock .python-version ./
+COPY bots/course-manager/pyproject.toml ./bots/course-manager/pyproject.toml
 COPY bots/migration-bot/pyproject.toml ./bots/migration-bot/pyproject.toml
 COPY bots/migration-bot/src ./bots/migration-bot/src
 COPY migration ./migration
