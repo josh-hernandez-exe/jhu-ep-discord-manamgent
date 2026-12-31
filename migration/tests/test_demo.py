@@ -7,7 +7,6 @@ from pathlib import Path
 from migration.manifest import load_manifest
 from migration.render import render_manifest
 
-
 EXAMPLE = Path(__file__).parents[1] / "examples" / "demo.json"
 
 

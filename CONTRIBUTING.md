@@ -6,6 +6,8 @@
 2. Find the relevant system page in `docs/systems/README.md`.
 3. Check `docs/execution-plan.md` for release gates and blocked capabilities.
 4. Use synthetic data only.
+5. Install the locked workspace with `uv sync --locked --all-packages`; do not
+   create a separate environment inside a bot.
 
 ## Change requirements
 
@@ -30,4 +32,5 @@ Use Conventional Commits:
 - The least-privileged Discord permission model is preserved.
 - Failures are visible and recoverable.
 - Relevant tests and documentation checks pass.
+- Dependency changes update the root `uv.lock`.
 - A future maintainer can operate the feature without the original author.

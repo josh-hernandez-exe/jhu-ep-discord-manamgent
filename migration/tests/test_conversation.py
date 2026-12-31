@@ -7,7 +7,6 @@ from pathlib import Path
 from migration.manifest import ManifestError, load_manifest, validate_manifest
 from migration.render import render_manifest
 
-
 EXAMPLE = Path(__file__).parents[1] / "examples" / "conversation-demo.json"
 
 
@@ -17,9 +16,7 @@ class ConversationReferenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / "rendered"
             counts = render_manifest(manifest, output)
-            rendered = (
-                output / "001-systems-capstone-planning-v1.txt"
-            ).read_text(encoding="utf-8")
+            rendered = (output / "001-systems-capstone-planning-v1.txt").read_text(encoding="utf-8")
         self.assertEqual(counts["approved"], 1)
         self.assertIn("Systems capstone planning", rendered)
         self.assertIn("Search keywords: systems, capstone, planning, team", rendered)

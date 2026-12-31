@@ -41,26 +41,42 @@ directory. Public commits must use the sanitized configuration examples.
 
 ## Development
 
-The offline migration toolkit uses only the Python standard library:
+This is a Python monorepo managed as one [uv](https://docs.astral.sh/uv/)
+workspace:
+
+- the root `pyproject.toml` owns shared development tools and the repository's
+  single `uv.lock`
+- each independently deployable bot under `bots/` owns its own
+  `pyproject.toml`, runtime dependencies, CLI, and container
+- `migration/` and `scripts/` currently use only the Python standard library,
+  so they do not need additional workspace packages
+- one root `.venv` is intentional and is the workspace interpreter target; do
+  not create nested bot environments
+
+From the repository root, bootstrap the complete workspace:
 
 ```bash
-python -m unittest discover -s migration/tests -v
+uv sync --locked --all-packages
 ```
 
-The optional bot has its own isolated environment and dependency set:
+Run the repository checks with the locked environment:
 
 ```bash
-cd bots/course-manager
-python -m pytest -q
-python -m ruff check .
-python -m mypy .
+uv run --frozen python -m unittest discover -s migration/tests -v
+uv run --frozen pytest -q
+uv run --frozen ruff check .
+uv run --frozen ruff format --check .
+uv run --frozen mypy
+uv run --frozen python scripts/check_docs.py
 ```
 
-Run documentation checks from the repository root:
+Add a future bot by creating `bots/<name>/pyproject.toml`, adding that path to
+`members` in the root workspace, and regenerating `uv.lock` with `uv lock`.
+Production images use `uv sync --package <bot-project-name>` so they install
+only that bot's runtime dependencies, not the repository's test tools.
 
-```bash
-python scripts/check_docs.py
-```
+The `.venv` directory stays ignored and disposable. The committed
+`pyproject.toml`, `uv.lock`, and `.python-version` are the reproducible inputs.
 
 ## Contributing
 

@@ -1,0 +1,41 @@
+[project]
+name = "jhu-ep-discord-management"
+version = "0.1.0"
+description = "Development workspace for the unofficial JHU EP community Discord"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "mypy>=1.15,<2",
+  "pytest>=8.3,<9",
+  "pytest-asyncio>=0.25,<1",
+  "ruff>=0.9,<1",
+]
+
+[tool.uv]
+package = false
+required-version = "==0.14.0"
+
+[tool.uv.workspace]
+members = ["bots/course-manager"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["bots/course-manager/src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["bots/course-manager/src", "bots/course-manager/tests"]
+mypy_path = ["bots/course-manager/src"]
+plugins = []
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+asyncio_mode = "auto"
+testpaths = ["bots/course-manager/tests"]

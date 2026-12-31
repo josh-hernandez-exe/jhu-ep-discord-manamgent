@@ -8,7 +8,6 @@ import struct
 import zlib
 from pathlib import Path
 
-
 SIZE = 512
 HERITAGE_BLUE = (0, 45, 114, 255)
 SPIRIT_BLUE = (104, 172, 229, 255)
@@ -73,9 +72,18 @@ def svg_text() -> str:
         f'    <rect x="{x}" y="{y}" width="{width}" height="{height}" />'
         for x, y, width, height in P_RECTS
     )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{SIZE}" height="{SIZE}" viewBox="0 0 {SIZE} {SIZE}" role="img" aria-labelledby="title description">
+    svg_open = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{SIZE}" '
+        f'height="{SIZE}" viewBox="0 0 {SIZE} {SIZE}" role="img" '
+        'aria-labelledby="title description">'
+    )
+    description = (
+        "An original EP monogram on a blue circular field. It is not the official "
+        "Johns Hopkins shield or university logo."
+    )
+    return f"""{svg_open}
   <title id="title">JHU EP community original mark</title>
-  <description id="description">An original EP monogram on a blue circular field. It is not the official Johns Hopkins shield or university logo.</description>
+  <description id="description">{description}</description>
   <circle cx="256" cy="256" r="240" fill="#002D72" />
   <circle cx="256" cy="256" r="229" fill="none" stroke="#68ACE5" stroke-width="22" />
   <g fill="#FFFFFF">

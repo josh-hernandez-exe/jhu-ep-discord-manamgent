@@ -55,25 +55,108 @@ secrets. Replace every ID placeholder with the exact production or sandbox
 value from the private live ledger.
 
 ```bash
-python -m venv .venv
-. .venv/bin/activate
-python -m pip install -e '.[dev]'
-python -m pytest -q
-jhu-ep-course-manager --sync-commands
+# Run from the repository root.
+uv sync --locked --all-packages
+uv run --frozen pytest -q
+uv run --frozen jhu-ep-course-manager --sync-commands
 ```
+
+The repository has one root `.venv`; this bot is an editable workspace member,
+not a separately managed Python environment. Its `pyproject.toml` declares only
+the production package and runtime dependencies. Shared test/lint/type-check
+tools belong to the root development dependency group.
 
 Command synchronization is explicit. Do not run it on every reconnect.
 
 ## Docker
+
+### Local development build
 
 ```bash
 docker compose config --quiet
 docker compose up -d --build
 ```
 
-The compose service exposes no port, runs as a non-root user, uses a durable
-volume, and limits logs and memory. It assumes an existing reliable host. No
-Vercel, Heroku, or public HTTP endpoint is required.
+The development compose file builds the image from the current checkout. The
+service exposes no port, runs as a non-root user, uses a durable volume, and
+limits logs and memory. It assumes an existing reliable host. No Vercel,
+Heroku, or public HTTP endpoint is required.
+
+The build context is the repository root so the image can consume the same
+locked workspace. It installs only the `jhu-ep-course-manager` package with
+`uv sync --package`; development tools from the root dependency group are not
+copied into the production environment.
+
+### GHCR homelab deployment
+
+[compose.ghcr.yaml](compose.ghcr.yaml) is the copy-paste example for a homelab
+or other self-hosted Docker host. It uses the image published by
+`.github/workflows/publish-course-manager.yml`:
+
+```bash
+cp .env.example .env
+# Fill in .env and replace IDs with the private live values.
+docker compose -f compose.ghcr.yaml pull
+docker compose -f compose.ghcr.yaml up -d
+docker compose -f compose.ghcr.yaml logs --tail=100 course-manager
+```
+
+The default image tag is `latest`. For production, pin an immutable release in
+the host's Compose `.env` file:
+
+```dotenv
+COURSE_MANAGER_IMAGE_TAG=0.1.0
+```
+
+Release tags use the version without the leading `v`; a Git tag `v0.1.0`
+publishes image tag `0.1.0`. Each build also receives an immutable short-SHA
+tag. Avoid automatically updating a production bot to `latest`; pull a chosen
+version and record it in the host's deployment inventory.
+
+On the first setup, merge the publishing workflow and run **Publish Course
+Manager image** manually from the repository's Actions tab, or push a change
+under `bots/course-manager/`. No registry username, password, or PAT is needed
+in GitHub Actions; the workflow uses its short-lived repository
+`GITHUB_TOKEN`.
+
+GHCR packages are private by default. During the private-repository phase,
+keep the `jhu-ep-course-manager` package private and authenticate the Docker
+host before pulling:
+
+1. Create a GitHub classic personal access token with only `read:packages`.
+2. Confirm the token owner can read this repository and authorize the token
+   for organization SSO if required.
+3. Run `docker login ghcr.io -u YOUR_GITHUB_USERNAME` on the homelab and enter
+   the token at the password prompt.
+4. Use a Docker credential helper where available and protect
+   `~/.docker/config.json`; never commit the token or put it in Compose.
+
+The homelab only needs `read:packages`; publishing uses the repository's
+short-lived `GITHUB_TOKEN` in GitHub Actions. Package visibility is separate
+from repository visibility. After the repository becomes public, make the
+`jhu-ep-course-manager` package public as well. Once the package is public,
+anonymous pulls work and the `docker login` step is unnecessary. If the
+repository is public but the package remains private, Docker authentication is
+still required. If the repository remains private, do not expose the image
+package unless that disclosure has been explicitly reviewed.
+
+GitHub currently bills GHCR storage and data transfer at no cost. GitHub
+Actions build minutes for a private repository still follow the account plan,
+so a private project should monitor Actions usage rather than package storage.
+Public repository/package usage is the no-cost path for long-term
+distribution; review [GitHub Packages billing](https://docs.github.com/en/billing/concepts/product-billing/github-packages)
+and the [Container Registry
+guide](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)
+before release.
+
+The publishing workflow produces a multi-architecture image (`linux/amd64`
+and `linux/arm64`). It contains application code and the public catalogue
+only. Discord tokens, `.env`, local identifiers, and the SQLite database stay
+outside the image.
+
+To keep one homelab-wide `compose.yaml`, copy the `course-manager` service and
+the `course-manager-data` volume from the example into that file, and keep its
+`.env` values in the deployment host's private secret/configuration area.
 
 ## Configuration
 

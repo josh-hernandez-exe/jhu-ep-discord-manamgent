@@ -80,9 +80,7 @@ def validate_manifest(data: object) -> None:
         raise ManifestError("destinations contains duplicates")
     destination_set: set[str] = set()
     for destination in destinations:
-        destination_text = _require_nonempty_text(
-            destination, "destination allowlist entry"
-        )
+        destination_text = _require_nonempty_text(destination, "destination allowlist entry")
         if _PRIVATE_DESTINATION_PATTERN.search(destination_text):
             raise ManifestError(f"private destination is not publishable: {destination_text}")
         destination_set.add(destination_text)
@@ -153,8 +151,7 @@ def _validate_entry(
     if not isinstance(keywords, list) or not keywords or len(keywords) > 12:
         raise ManifestError(f"{location}.keywords must contain 1-12 values")
     cleaned_keywords = [
-        _require_nonempty_text(keyword, f"{location}.keywords item")
-        for keyword in keywords
+        _require_nonempty_text(keyword, f"{location}.keywords item") for keyword in keywords
     ]
     if len(cleaned_keywords) != len(set(cleaned_keywords)):
         raise ManifestError(f"{location}.keywords contains duplicates")
@@ -188,16 +185,15 @@ def _validate_entry(
         if reviewed_by is not None:
             _require_nonempty_text(reviewed_by, f"{location}.reviewed_by")
         if reviewed_on is not None:
-            review_date = _require_nonempty_text(
-                reviewed_on, f"{location}.reviewed_on"
-            )
+            review_date = _require_nonempty_text(reviewed_on, f"{location}.reviewed_on")
             _require_calendar_date(review_date, f"{location}.reviewed_on")
 
-    if entry["state"] == "approved" and entry["rights"] == "author-permission":
-        if legacy_link is None:
-            raise ManifestError(
-                f"{location}: author-permission entries require a legacy_link"
-            )
+    if (
+        entry["state"] == "approved"
+        and entry["rights"] == "author-permission"
+        and legacy_link is None
+    ):
+        raise ManifestError(f"{location}: author-permission entries require a legacy_link")
     if entry["kind"] == "conversation-guide" and legacy_link is None:
         raise ManifestError(f"{location}: conversation-guide entries require a legacy_link")
     if entry["state"] == "approved":
@@ -245,9 +241,7 @@ def format_public_entry(entry: dict[str, Any]) -> str:
     return rendered
 
 
-def _require_exact_fields(
-    value: dict[str, Any], expected: set[str], location: str
-) -> None:
+def _require_exact_fields(value: dict[str, Any], expected: set[str], location: str) -> None:
     actual = set(value)
     unknown = sorted(actual - expected)
     missing = sorted(expected - actual)

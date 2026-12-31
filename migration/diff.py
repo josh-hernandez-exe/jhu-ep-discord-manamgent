@@ -7,9 +7,7 @@ from typing import Any
 from .manifest import validate_manifest
 
 
-def diff_manifests(
-    before: dict[str, Any], after: dict[str, Any]
-) -> dict[str, list[str]]:
+def diff_manifests(before: dict[str, Any], after: dict[str, Any]) -> dict[str, list[str]]:
     """Report additions, edits, withdrawals, and unchanged stable IDs."""
     validate_manifest(before)
     validate_manifest(after)
@@ -27,8 +25,7 @@ def diff_manifests(
     changed = sorted(
         entry_id
         for entry_id in before_by_id.keys() & after_by_id.keys()
-        if before_by_id[entry_id] != after_by_id[entry_id]
-        and entry_id not in withdrawn
+        if before_by_id[entry_id] != after_by_id[entry_id] and entry_id not in withdrawn
     )
     unchanged = sorted(
         entry_id

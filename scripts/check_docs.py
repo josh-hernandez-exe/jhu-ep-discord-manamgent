@@ -5,7 +5,6 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_PATHS = {
     "README.md",
@@ -61,9 +60,7 @@ def main() -> int:
                 continue
             resolved = (path.parent / target_path).resolve()
             if not resolved.exists():
-                errors.append(
-                    f"{path.relative_to(ROOT)} has broken link: {target}"
-                )
+                errors.append(f"{path.relative_to(ROOT)} has broken link: {target}")
 
     if errors:
         for error in errors:

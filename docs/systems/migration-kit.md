@@ -24,6 +24,6 @@ flowchart LR
 
 ## Tests
 
-`python -m unittest discover -s migration/tests -v` covers validation, 2,000
+`uv run --frozen python -m unittest discover -s migration/tests -v` covers validation, 2,000
 character output, deterministic rendering, non-empty output refusal, and stable
 withdrawal diffs.

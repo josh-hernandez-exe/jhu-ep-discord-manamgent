@@ -8,7 +8,6 @@ from pathlib import Path
 from migration.manifest import ManifestError
 from migration.render import public_post, render_manifest
 
-
 EXAMPLE = Path(__file__).parents[1] / "examples" / "demo.json"
 
 
@@ -20,18 +19,14 @@ class RenderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as first_dir:
             first = Path(first_dir) / "out"
             counts = render_manifest(self.manifest, first)
-            first_text = (first / "001-registration-guide-v1.txt").read_text(
-                encoding="utf-8"
-            )
+            first_text = (first / "001-registration-guide-v1.txt").read_text(encoding="utf-8")
             self.assertEqual(counts["approved"], 1)
             self.assertNotIn("reviewer-alias", first_text)
 
         with tempfile.TemporaryDirectory() as second_dir:
             second = Path(second_dir) / "out"
             render_manifest(self.manifest, second)
-            second_text = (
-                second / "001-registration-guide-v1.txt"
-            ).read_text(encoding="utf-8")
+            second_text = (second / "001-registration-guide-v1.txt").read_text(encoding="utf-8")
             self.assertEqual(first_text, second_text)
 
     def test_nonempty_output_is_refused(self) -> None:

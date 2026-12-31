@@ -49,6 +49,8 @@ environment-specific identifiers.
 ## Python conventions
 
 - Python 3.12+.
+- Use the root `uv` workspace and single `uv.lock`; keep the shared environment
+  at the ignored root `.venv` and do not create nested bot environments.
 - Prefer small pure functions and typed, validated inputs.
 - Use `ruff`, `pytest`, and `mypy`.
 - Treat network and Discord calls as adapter boundaries; decision logic must be
@@ -68,21 +70,24 @@ Update these documents with behavior changes:
 | Moderation, incidents, privacy, retention | Matching page in `admin-maintenance/` |
 | New subsystem | Add a row to `docs/systems/README.md` and a focused system page |
 
-Run `python scripts/check_docs.py` after documentation or layout changes.
+Run `uv run --frozen python scripts/check_docs.py` after documentation or layout
+changes.
 
 ## Verification
 
 Run the smallest relevant checks, then the full applicable suite:
 
 ```bash
-python -m unittest discover -s migration/tests -v
+uv sync --locked --all-packages
+uv run --frozen python -m unittest discover -s migration/tests -v
+uv run --frozen pytest -q
+uv run --frozen ruff check .
+uv run --frozen ruff format --check .
+uv run --frozen mypy
 cd bots/course-manager
-python -m pytest -q
-python -m ruff check .
-python -m mypy .
 docker compose config --quiet
 cd ../..
-python scripts/check_docs.py
+uv run --frozen python scripts/check_docs.py
 ```
 
 Do not report a skipped or unavailable live Discord check as passed.

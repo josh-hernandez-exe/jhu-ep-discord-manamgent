@@ -38,6 +38,9 @@ dated assumptions in the private planning material.
 - [x] Add server, permission, operation, privacy, and security documentation.
 - [x] Implement and test the credential-free migration manifest toolkit.
 - [x] Implement and test the self-hosted Course Manager.
+- [x] Adopt one root uv workspace, lockfile, `.venv`, and Python 3.12 pin;
+  deployable bots retain independent package manifests.
+- [x] Add GHCR image publishing and private/public homelab deployment docs.
 - [x] Add CI and docs synchronization checks.
 - [x] Add a deterministic original EP server mark and its source generator.
 - [x] Split the implementation into focused Conventional Commits and push

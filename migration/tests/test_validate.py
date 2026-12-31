@@ -7,7 +7,6 @@ from pathlib import Path
 
 from migration.manifest import ManifestError, validate_manifest
 
-
 EXAMPLE = Path(__file__).parents[1] / "examples" / "demo.json"
 
 
@@ -58,9 +57,7 @@ class ManifestValidationTests(unittest.TestCase):
 
     def test_approved_entry_must_be_renderable(self) -> None:
         self.manifest["entries"][0]["summary"] = "x" * 1600
-        self.manifest["entries"][0]["official_sources"] = [
-            "https://example.edu/" + ("a" * 500)
-        ]
+        self.manifest["entries"][0]["official_sources"] = ["https://example.edu/" + ("a" * 500)]
         with self.assertRaisesRegex(ManifestError, "maximum is 2000"):
             validate_manifest(self.manifest)
 

@@ -30,17 +30,14 @@ def render_manifest(manifest: dict[str, Any], output_dir: str | Path) -> dict[st
     index_lines = [
         f"{manifest['community_name']} - migration resource directory",
         "",
-        "These entries are newly written public resources. They are not imported "
-        "chat history.",
+        "These entries are newly written public resources. They are not imported chat history.",
         "",
     ]
     public_ids: list[str] = []
     for position, (entry, rendered_post) in enumerate(rendered_posts, start=1):
         filename = f"{position:03d}-{entry['id']}.txt"
         (output / filename).write_text(rendered_post, encoding="utf-8")
-        index_lines.append(
-            f"{position}. {entry['title']} -> {entry['destination']} -> {filename}"
-        )
+        index_lines.append(f"{position}. {entry['title']} -> {entry['destination']} -> {filename}")
         public_ids.append(entry["id"])
 
     (output / "index.txt").write_text("\n".join(index_lines) + "\n", encoding="utf-8")
@@ -48,9 +45,7 @@ def render_manifest(manifest: dict[str, Any], output_dir: str | Path) -> dict[st
         "total": len(manifest["entries"]),
         "approved": len(approved),
         "draft": sum(entry["state"] == "draft" for entry in manifest["entries"]),
-        "withdrawn": sum(
-            entry["state"] == "withdrawn" for entry in manifest["entries"]
-        ),
+        "withdrawn": sum(entry["state"] == "withdrawn" for entry in manifest["entries"]),
         "public_entry_ids": public_ids,
     }
     (output / "coverage.private.json").write_text(

@@ -12,29 +12,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: bots/course-manager/pyproject.toml
+          version: "0.14.0"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+      - name: Sync workspace
+        run: uv sync --locked --all-packages
       - name: Run migration tests
-        run: python -m unittest discover -s migration/tests -v
-      - name: Install Course Manager
-        working-directory: bots/course-manager
-        run: python -m pip install --disable-pip-version-check -e '.[dev]'
+        run: uv run --frozen python -m unittest discover -s migration/tests -v
       - name: Test Course Manager
-        working-directory: bots/course-manager
-        run: python -m pytest -q
+        run: uv run --frozen pytest -q
       - name: Lint Course Manager
-        working-directory: bots/course-manager
-        run: python -m ruff check .
+        run: uv run --frozen ruff check .
+      - name: Check formatting
+        run: uv run --frozen ruff format --check .
       - name: Type-check Course Manager
-        working-directory: bots/course-manager
-        run: python -m mypy .
+        run: uv run --frozen mypy
       - name: Validate Docker Compose
         working-directory: bots/course-manager
         run: |
           cp .env.example .env
           docker compose config --quiet
+          docker compose -f compose.ghcr.yaml config --quiet
       - name: Check documentation
-        run: python scripts/check_docs.py
+        run: uv run --frozen python scripts/check_docs.py
