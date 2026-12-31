@@ -1,32 +1,41 @@
 # Term and course operations
 
-## Manual request workflow
+## Automated request workflow
 
-1. Search `course-requests` for the canonical code.
-2. Verify the title from a public course source.
-3. Confirm no existing active or archived channel mapping exists.
-4. Create or restore one persistent channel.
-5. Apply the active category overwrite template.
-6. Post the course integrity pin and record the course code, channel ID, term,
-   operator, and date in the private course registry.
-7. Reply to the request and mark its status.
+1. A member runs `/course request` in `course-requests` with a reviewed
+   catalogue code.
+2. The bot records one request per member, course, term, and request kind.
+3. If a course is active, the bot associates the current term and links it.
+4. If a course is archived, two distinct eligible requests restore the same
+   channel and history into the Active category.
+5. If a catalogue course is missing, two distinct eligible requests create one
+   hidden channel, sync it into an approved Active category, verify it, and
+   post the lifecycle notice.
+6. The bot records a durable operation ID. Volunteers do not approve routine
+   creation or restoration.
 
-## Manual archive
+The request threshold limits unused-channel growth. A Moderator can use
+`/course policy` for an exceptional `keep-active` or `hold`, and `clear` it when
+resolved. Routine requests do not depend on that role.
 
-1. Confirm no other open term needs the course and no keep/hold applies.
-2. Record original category, overwrite exceptions, and relevant thread locks.
-3. Move the channel to Courses - Archive and sync permissions.
-4. Lock public threads that are part of the lifecycle operation.
-5. Verify Archive Access can read history but cannot send, reply, create
-   threads, or add new reactions.
-6. Record the result.
+## Automated term close
 
-## Manual restore
+Each open term has an explicit official end date. The bot checks due terms every
+15 minutes:
 
-1. Move the same channel to Courses - Active and sync permissions.
-2. Unlock only locks added by that lifecycle operation.
-3. Verify ordinary members can send again.
-4. Record the same channel ID; never create a replacement.
+1. A course needed by another open term remains active.
+2. A course marked `keep` remains active.
+3. A course on moderation hold or marked `needs_repair` blocks the close and
+   creates a bot-admin repair notice.
+4. Eligible active courses move to Courses - Archive and synchronize the
+   read-only permission template.
+5. The bot verifies the destination category, retains the same channel ID and
+   history, and records the result.
+6. The term closes only when every eligible course has a verified outcome.
 
-If an unexpected private thread or overwrite exists, stop and review rather
-than discarding it.
+## Emergency manual fallback
+
+If the bot is offline or a repair remains unresolved, a Moderator may perform
+the same scoped move and synchronize permissions. The restored workflow must be
+registered with `/course adopt` as `active` or `archived` after recovery; the
+bot never guesses a channel by name.

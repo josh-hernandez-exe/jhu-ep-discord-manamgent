@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
@@ -31,8 +32,10 @@ class Settings(BaseSettings):
     admin_role_id: str = Field(validation_alias="COURSE_MANAGER_ADMIN_ROLE_ID")
     moderator_role_id: str = Field(validation_alias="COURSE_MANAGER_MODERATOR_ROLE_ID")
     archive_access_role_id: str = Field(validation_alias="COURSE_MANAGER_ARCHIVE_ACCESS_ROLE_ID")
-    mod_queue_channel_id: str = Field(validation_alias="COURSE_MANAGER_MOD_QUEUE_CHANNEL_ID")
     bot_admin_channel_id: str = Field(validation_alias="COURSE_MANAGER_BOT_ADMIN_CHANNEL_ID")
+    course_requests_channel_id: str = Field(
+        validation_alias="COURSE_MANAGER_COURSE_REQUESTS_CHANNEL_ID"
+    )
     catalog_path: Path = Field(
         default=Path("catalog.csv"),
         validation_alias="COURSE_MANAGER_CATALOG_PATH",
@@ -53,20 +56,50 @@ class Settings(BaseSettings):
         default=None,
         validation_alias="COURSE_MANAGER_CURRENT_TERM",
     )
+    term_end_date: date | None = Field(
+        default=None,
+        validation_alias="COURSE_MANAGER_TERM_END_DATE",
+    )
     mutations_enabled: bool = Field(
-        default=False,
+        default=True,
         validation_alias="COURSE_MANAGER_MUTATIONS_ENABLED",
     )
-    daily_request_limit: int = Field(default=3, ge=1, le=20)
-    request_threshold: int = Field(default=2, ge=1, le=10)
+    daily_request_limit: int = Field(
+        default=3,
+        ge=1,
+        le=20,
+        validation_alias="COURSE_MANAGER_DAILY_REQUEST_LIMIT",
+    )
+    request_threshold: int = Field(
+        default=2,
+        ge=1,
+        le=10,
+        validation_alias="COURSE_MANAGER_REQUEST_THRESHOLD",
+    )
+    creation_ceiling: int = Field(
+        default=450,
+        ge=1,
+        le=500,
+        validation_alias="COURSE_MANAGER_CREATION_CEILING",
+    )
+    capacity_warning: int = Field(
+        default=400,
+        ge=1,
+        le=500,
+        validation_alias="COURSE_MANAGER_CAPACITY_WARNING",
+    )
+    request_channel_required: bool = Field(
+        default=True,
+        validation_alias="COURSE_MANAGER_REQUEST_CHANNEL_REQUIRED",
+    )
 
     @field_validator(
         "guild_id",
         "admin_role_id",
         "moderator_role_id",
         "archive_access_role_id",
-        "mod_queue_channel_id",
         "bot_admin_channel_id",
+        "course_requests_channel_id",
     )
     @classmethod
     def validate_snowflake(cls, value: str) -> str:
@@ -105,6 +138,16 @@ class Settings(BaseSettings):
         ):
             raise ValueError("term must follow YYYY-spring, YYYY-summer, or YYYY-fall")
         return text
+
+    @model_validator(mode="after")
+    def validate_term_schedule(self) -> Settings:
+        if self.current_term is not None and self.term_end_date is None:
+            raise ValueError("COURSE_MANAGER_TERM_END_DATE is required with CURRENT_TERM")
+        if self.term_end_date is not None and self.current_term is None:
+            raise ValueError("COURSE_MANAGER_CURRENT_TERM is required with TERM_END_DATE")
+        if self.capacity_warning > self.creation_ceiling:
+            raise ValueError("CAPACITY_WARNING cannot exceed CREATION_CEILING")
+        return self
 
 
 @lru_cache

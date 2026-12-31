@@ -61,17 +61,19 @@ Faculty lab and mentored-project opportunities use the `research` tag.
 
 ### Course requests
 
-Use tags for `new`, `restore`, and `keep-active`, plus moderator status tags for
-`approved`, `declined`, and `needs-info`.
+Run `/course request` in this forum. The bot records demand and automatically
+acts after two distinct eligible requests. The forum tags support `new`,
+`restore`, and `keep-active`; moderator status is used only for an exceptional
+`/course policy` hold or invalid catalogue request. Tags organize the forum;
+the slash command, not a moderator reply or tag alone, is the action trigger.
 
-Required fields:
+Enter a reviewed canonical course code. The bot resolves the title and public
+source from the repository catalogue and uses the configured current term.
 
-- canonical course code
-- official title and public source
-- term
-- reason for the request
-
-No enrollment proof, student ID, or personal information is required.
+No enrollment proof, student ID, or personal information is required. Routine
+creation and restoration do not depend on a moderator replying. At the
+configured term end, the bot preserves the channel ID and history by moving
+inactive courses to read-only Archive.
 
 ## Native-first defaults
 

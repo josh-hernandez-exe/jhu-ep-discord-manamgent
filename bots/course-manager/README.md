@@ -6,22 +6,27 @@ server does not depend on it. Its MVP is deliberately narrow:
 - `/course info`
 - `/course request`
 - `/course adopt` (register an existing channel as `active` or `archived`)
+- `/course policy` (set `keep-active`, `hold`, or `clear` as an operator)
 - `/archive access`
 - `/term set`
 - `/ops status`
 
 Requests use durable SQLite metadata, one serialized writer, and a
-two-distinct-member review threshold. Idempotent notice operations expose a
-repair UUID when a moderation notification fails, and a duplicate request can
-retry an unresolved notice without reposting a successful one.
+two-distinct-member action threshold. Idempotent operations expose a repair
+UUID when Discord state cannot be confirmed. Routine course creation and
+restoration do not wait for volunteer review.
 
-Adoption registers an exact manually created channel in an approved active or
-archive category; it never guesses a channel by name and never moves or
-recreates it. Adopting a course resolves pending requests for its current term.
+Adoption is an exceptional recovery command. It registers an exact manually
+created channel in an approved active or archive category; it never guesses a
+channel by name and never moves or recreates it. Adopting a course resolves
+pending requests for its current term.
 
-Automatic channel creation, automatic archive/restore, and term close execution
-are disabled by design. The pure planner has preview tests, but Discord mutation
-requires a separate sandbox proof and release approval.
+The bot owns routine lifecycle operations when deployed with
+`COURSE_MANAGER_MUTATIONS_ENABLED=true`. Two distinct eligible requests
+automatically create or restore a course channel. A scheduled 15-minute worker
+automatically archives eligible channels at each configured official term end.
+Volunteers are required only for policy holds, permissions repair, and unusual
+catalogue corrections.
 
 ## Least-privilege installation
 
@@ -33,12 +38,15 @@ Install only:
 - scopes: `bot`, `applications.commands`
 - Guilds intent
 - no Members, Presences, or Message Content privileged intent
+- View Channels, Read Message History, and Send Messages
+- Manage Channels; adapter mutations are restricted to configured category IDs
+- Manage Roles; the adapter only toggles the configured Archive Access role
 - no Administrator
 - no Manage Server, Webhooks, Kick/Ban, or mass mentions
 
-The targeted Archive Access command requires Manage Roles with the Archive
-Access role below the bot role. If that residual privilege is not accepted,
-disable the bot command and use native Onboarding/Channels & Roles.
+The Archive Access role must be below the bot role. If that residual Manage
+Roles privilege is not accepted, disable the bot command and use native
+Onboarding/Channels & Roles.
 
 ## Local setup
 
@@ -73,9 +81,16 @@ Every Discord ID and the guild ID are validated as decimal snowflakes. The
 catalogue and category allowlists are validated before startup. A missing
 category, role, or permission is a visible readiness error.
 
-`COURSE_MANAGER_MUTATIONS_ENABLED` is retained as an explicit future gate and is
-`false` in the example. The current release contains no channel-creation or
-archive mutation command.
+`COURSE_MANAGER_MUTATIONS_ENABLED` is an explicit emergency gate. The example
+sets it to `true` because course lifecycle is the bot's primary job. If a
+sandbox permission or capacity proof has not passed, set it to `false` before
+deployment; the bot will report repair rather than silently fall back to
+volunteer approvals.
+
+Set `COURSE_MANAGER_CURRENT_TERM` and `COURSE_MANAGER_TERM_END_DATE` together.
+The explicit end date is loaded only as a bootstrap for an uninitialized
+database or to update that same persisted term. A later `/term set` remains
+authoritative after restart.
 
 At startup and every 24 hours, the bot applies documented retention: resolved
 requests age out after 90 days, resolved operations/audit after 180 days, and

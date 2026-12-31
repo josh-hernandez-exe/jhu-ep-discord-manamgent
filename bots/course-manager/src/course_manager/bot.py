@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import re
 import sys
+from datetime import UTC, date, datetime
 
 import discord
 from discord import app_commands
@@ -14,6 +15,7 @@ from .adapter import DiscordAdapter
 from .catalog import CatalogError, Course, autocomplete, load_catalog, normalize_course_code
 from .config import Settings, get_settings
 from .errors import CourseManagerError, ErrorCode
+from .lifecycle import CourseSnapshot, preview_term_close
 from .storage import Storage
 
 log = logging.getLogger("course_manager")
@@ -66,22 +68,38 @@ class CourseGroup(app_commands.Group):
     async def request(self, interaction: discord.Interaction, code: str) -> None:
         try:
             member, guild = self.cog.require_member(interaction)
+            if self.cog.settings.request_channel_required:
+                channel = interaction.channel
+                channel_id = getattr(channel, "id", None)
+                parent_id = getattr(channel, "parent_id", None)
+                expected = int(self.cog.settings.course_requests_channel_id)
+                if channel_id != expected and parent_id != expected:
+                    raise CourseManagerError(
+                        ErrorCode.UNSUPPORTED,
+                        "run `/course request` in the configured #course-requests forum",
+                    )
             await interaction.response.defer(ephemeral=True, thinking=True)
             course = self.cog.catalogue_course(code)
             term = await self.cog.storage.current_term(self.cog.settings.guild_id)
             existing = await self.cog.storage.get_course(self.cog.settings.guild_id, course.code)
+            if existing is not None and existing.status == "needs_repair":
+                raise CourseManagerError(
+                    ErrorCode.NEEDS_REPAIR,
+                    f"{course.code} has an unresolved operator repair state",
+                )
+            managed_channel: discord.TextChannel | None = None
             if existing is not None and existing.channel_id is not None:
+                managed_channel = await self.cog.adapter.validate_adoption_channel(
+                    guild, int(existing.channel_id), existing.status
+                )
                 await self.cog.storage.associate_course_term(
                     guild_id=self.cog.settings.guild_id,
                     code=course.code,
                     term=term,
                     actor_id=str(member.id),
                 )
-                channel = guild.get_channel(int(existing.channel_id))
                 link = (
-                    _visible_link(channel, member)
-                    if isinstance(channel, discord.TextChannel)
-                    else None
+                    _visible_link(managed_channel, member) if managed_channel is not None else None
                 )
                 if existing.status == "active":
                     destination = link or "but the channel is not visible to your account"
@@ -112,23 +130,51 @@ class CourseGroup(app_commands.Group):
                 claim = await self.cog.storage.claim_operation(
                     self.cog.settings.guild_id,
                     course.code,
-                    "course.request.review",
+                    "course.request.fulfill",
                     f"{len(eligible)} eligible requests in {term}",
-                    f"request-review:{course.code}:{term}:{kind}",
+                    f"course-request:{course.code}:{term}:{kind}",
                 )
                 if not claim.should_send:
-                    state = "already reviewed" if claim.state == "succeeded" else "in progress"
+                    state = "already completed" if claim.state == "succeeded" else "in progress"
                     await interaction.followup.send(
                         f"Request for {course.code} is {state}. Operation {claim.id}.",
                         ephemeral=True,
                     )
                     return
                 try:
-                    message_id = await self.cog.adapter.post_request_alert(
-                        course=course,
+                    if kind == "restore" and existing is not None and existing.channel_id:
+                        channel = await self.cog.adapter.move_course_channel(
+                            guild,
+                            existing.channel_id,
+                            "active",
+                            claim.id,
+                        )
+                    elif kind == "new":
+                        channel = await self.cog.adapter.create_course_channel(
+                            guild, course, claim.id
+                        )
+                    else:
+                        raise CourseManagerError(
+                            ErrorCode.NEEDS_REPAIR,
+                            "request state did not match a managed create or restore",
+                        )
+                    await self.cog.storage.set_course_state(
+                        guild_id=self.cog.settings.guild_id,
+                        code=course.code,
                         term=term,
-                        eligible_count=len(eligible),
-                        operation_id=claim.id,
+                        channel_id=str(channel.id),
+                        status="active",
+                        actor_id=str(member.id),
+                        reason=f"automatic {kind} after {len(eligible)} eligible requests",
+                        fulfill_requests=True,
+                    )
+                    notice_id = await self.cog.adapter.post_course_lifecycle_notice(
+                        channel,
+                        (
+                            f"{course.code} is active for {term}. Discuss concepts and "
+                            "permitted resources; do not post graded work, exam content, "
+                            "or solutions. This channel is persistent across terms."
+                        ),
                     )
                 except (CourseManagerError, discord.HTTPException) as exc:
                     await self.cog.storage.finish_operation(
@@ -136,27 +182,23 @@ class CourseGroup(app_commands.Group):
                         succeeded=False,
                         detail=str(exc),
                     )
-                    try:
-                        await self.cog.adapter.post_operator_message(
-                            f"Moderation notice needs repair: operation {claim.id}, "
-                            f"course {course.code}, term {term}. Original request is "
-                            "stored; post the review manually or retry from the operator."
-                        )
-                    except (CourseManagerError, discord.HTTPException) as alert_error:
-                        log.warning(
-                            "Could not post recovery alert for operation %s: %s",
-                            claim.id,
-                            alert_error,
-                        )
+                    await self.cog.operator_alert(
+                        f"course-request-alert:{claim.id}",
+                        course.code,
+                        f"Course request operation needs repair: operation {claim.id}, "
+                        f"course {course.code}, term {term}. Original request is "
+                        "stored; verify the channel before retrying.",
+                    )
                     raise CourseManagerError(
                         ErrorCode.NOTICE_UNCERTAIN,
-                        f"request was stored; moderation notice operation {claim.id} needs repair",
+                        f"request was stored; lifecycle operation {claim.id} needs repair",
                     ) from exc
                 await self.cog.storage.finish_operation(
-                    claim.id, succeeded=True, external_id=message_id
+                    claim.id, succeeded=True, external_id=notice_id
                 )
                 await interaction.followup.send(
-                    f"Request recorded and sent to moderators for {course.code}. "
+                    f"{course.code} was automatically {kind}d: "
+                    f"https://discord.com/channels/{guild.id}/{channel.id}. "
                     f"Operation {claim.id}.",
                     ephemeral=True,
                 )
@@ -247,9 +289,57 @@ class CourseGroup(app_commands.Group):
         except CourseManagerError as exc:
             await self.cog.reply_error(interaction, exc)
 
+    @app_commands.command(name="policy", description="Set an exceptional course lifecycle policy")
+    @app_commands.describe(
+        code="Course code",
+        policy="Keep active, hold closure, or clear protection",
+        reason="Moderation reason",
+    )
+    @app_commands.choices(
+        policy=[
+            app_commands.Choice(name="keep active", value="keep-active"),
+            app_commands.Choice(name="hold closure", value="hold"),
+            app_commands.Choice(name="clear", value="clear"),
+        ]
+    )
+    async def policy(
+        self,
+        interaction: discord.Interaction,
+        code: str,
+        policy: app_commands.Choice[str],
+        reason: str,
+    ) -> None:
+        try:
+            member, _ = self.cog.require_member(interaction)
+            if not _is_mod(member, self.cog.settings):
+                raise CourseManagerError(
+                    ErrorCode.NOT_AUTHORIZED, "moderator authorization is required"
+                )
+            reason = reason.strip()
+            if not reason or len(reason) > 300:
+                raise CourseManagerError(
+                    ErrorCode.UNSUPPORTED, "reason must contain 1-300 characters"
+                )
+            await interaction.response.defer(ephemeral=True, thinking=True)
+            course = self.cog.catalogue_course(code)
+            record = await self.cog.storage.set_course_policy(
+                guild_id=self.cog.settings.guild_id,
+                code=course.code,
+                policy=policy.value,
+                actor_id=str(member.id),
+                reason=reason,
+            )
+            await interaction.followup.send(
+                f"Course policy for {record.code} is now `{policy.value}`.",
+                ephemeral=True,
+            )
+        except CourseManagerError as exc:
+            await self.cog.reply_error(interaction, exc)
+
     @info.autocomplete("code")
     @request.autocomplete("code")
     @adopt.autocomplete("code")
+    @policy.autocomplete("code")
     async def code_autocomplete(
         self, interaction: discord.Interaction, current: str
     ) -> list[app_commands.Choice[str]]:
@@ -293,8 +383,11 @@ class TermGroup(app_commands.Group):
         self.cog = cog
 
     @app_commands.command(name="set", description="Set the current open term")
-    @app_commands.describe(name="Term in YYYY-spring, YYYY-summer, or YYYY-fall format")
-    async def set_term(self, interaction: discord.Interaction, name: str) -> None:
+    @app_commands.describe(
+        name="Term in YYYY-spring, YYYY-summer, or YYYY-fall format",
+        end_date="Official term end date in YYYY-MM-DD format",
+    )
+    async def set_term(self, interaction: discord.Interaction, name: str, end_date: str) -> None:
         try:
             member, _ = self.cog.require_member(interaction)
             if not _is_mod(member, self.cog.settings):
@@ -307,9 +400,20 @@ class TermGroup(app_commands.Group):
                     ErrorCode.TERM_NOT_OPEN,
                     "term must follow YYYY-spring, YYYY-summer, or YYYY-fall",
                 )
+            try:
+                parsed_end_date = date.fromisoformat(end_date)
+            except ValueError as exc:
+                raise CourseManagerError(
+                    ErrorCode.TERM_NOT_OPEN, "end_date must be a real YYYY-MM-DD date"
+                ) from exc
             await interaction.response.defer(ephemeral=True, thinking=True)
-            await self.cog.storage.set_current_term(self.cog.settings.guild_id, term)
-            await interaction.followup.send(f"Current term set to {term}.", ephemeral=True)
+            await self.cog.storage.set_current_term(
+                self.cog.settings.guild_id, term, parsed_end_date
+            )
+            await interaction.followup.send(
+                f"Current term set to {term}; automatic archive date {end_date}.",
+                ephemeral=True,
+            )
         except CourseManagerError as exc:
             await self.cog.reply_error(interaction, exc)
 
@@ -357,6 +461,129 @@ class CourseManagerCog:
         self.storage = storage
         self.catalogue = catalogue
         self.adapter = DiscordAdapter(bot, settings)
+
+    async def operator_alert(self, idempotency_key: str, code: str, message: str) -> None:
+        """Post each repair alert at most once until Discord state changes."""
+        claim = await self.storage.claim_operation(
+            self.settings.guild_id,
+            code,
+            "operator.alert",
+            "repair alert",
+            idempotency_key,
+        )
+        if not claim.should_send:
+            return
+        try:
+            external_id = await self.adapter.post_operator_message(message)
+        except (CourseManagerError, discord.HTTPException) as exc:
+            await self.storage.finish_operation(claim.id, succeeded=False, detail=str(exc))
+            log.warning("Repair alert %s needs repair: %s", claim.id, exc)
+            return
+        await self.storage.finish_operation(claim.id, succeeded=True, external_id=external_id)
+
+    async def process_due_terms(self) -> None:
+        """Automatically archive eligible courses at each configured term end."""
+        guild = self.adapter.configured_guild()
+        today = datetime.now(UTC).date()
+        for term in await self.storage.due_terms(self.settings.guild_id, today):
+            await self.storage.set_term_state(self.settings.guild_id, term, "closing")
+            courses = await self.storage.managed_courses_for_term(self.settings.guild_id, term)
+            snapshots = [
+                CourseSnapshot(
+                    code=course.code,
+                    status=course.status,
+                    terms=course.terms,
+                    kept=course.kept,
+                    held=course.held,
+                    needs_repair=course.needs_repair,
+                )
+                for course in courses
+            ]
+            actions = preview_term_close(term, snapshots)
+            by_code = {course.code: course for course in courses}
+            complete = True
+            for action in actions:
+                if action.action == "skip":
+                    continue
+                if action.action == "block":
+                    complete = False
+                    await self.operator_alert(
+                        f"term-close-blocked:{term}:{action.code}:{action.reason}",
+                        action.code,
+                        f"Automatic close for {term} is blocked on {action.code}: "
+                        f"{action.reason}. No channel was changed.",
+                    )
+                    continue
+
+                course = by_code[action.code]
+                if course.channel_id is None:
+                    complete = False
+                    await self.operator_alert(
+                        f"term-close-blocked:{term}:{course.code}:missing-channel",
+                        course.code,
+                        f"Automatic archive is blocked for {course.code}: "
+                        "the managed channel ID is missing.",
+                    )
+                    continue
+                claim = await self.storage.claim_operation(
+                    self.settings.guild_id,
+                    course.code,
+                    "term.archive",
+                    f"automatic archive for {term}",
+                    f"term-close:{term}:{course.code}",
+                )
+                if not claim.should_send:
+                    if claim.state != "succeeded":
+                        complete = False
+                    continue
+                try:
+                    channel = await self.adapter.move_course_channel(
+                        guild,
+                        course.channel_id,
+                        "archived",
+                        claim.id,
+                    )
+                    await self.storage.set_course_state(
+                        guild_id=self.settings.guild_id,
+                        code=course.code,
+                        term=term,
+                        channel_id=str(channel.id),
+                        status="archived",
+                        actor_id=str(self.bot.user.id if self.bot.user else 0),
+                        reason=f"automatic term close for {term}",
+                    )
+                    notice_id = await self.adapter.post_course_lifecycle_notice(
+                        channel,
+                        (
+                            f"{course.code} was automatically archived for {term}. "
+                            "Its ID and history are unchanged. Request the course for "
+                            "a new term and the bot will restore this channel."
+                        ),
+                    )
+                    await self.storage.finish_operation(
+                        claim.id,
+                        succeeded=True,
+                        external_id=notice_id,
+                    )
+                except (CourseManagerError, discord.HTTPException) as exc:
+                    await self.storage.finish_operation(
+                        claim.id,
+                        succeeded=False,
+                        detail=str(exc),
+                    )
+                    complete = False
+                    await self.operator_alert(
+                        f"term-archive-alert:{claim.id}",
+                        course.code,
+                        f"Automatic archive needs repair: operation {claim.id}, "
+                        f"course {course.code}, term {term}. {exc}",
+                    )
+            if complete:
+                await self.storage.set_term_state(self.settings.guild_id, term, "closed")
+                await self.adapter.post_operator_message(
+                    f"Automatic term close completed for {term}. "
+                    f"{len(actions)} course decisions were processed."
+                )
 
     def require_member(
         self, interaction: discord.Interaction
@@ -410,6 +637,7 @@ class CourseManagerBot(discord.Client):
         self.tree = app_commands.CommandTree(self)
         self.storage = Storage(settings.database_path)
         self.catalogue = load_catalog(settings.catalog_path)
+        self.course_manager: CourseManagerCog | None = None
 
     @tasks.loop(hours=24)
     async def retention_task(self) -> None:
@@ -419,19 +647,44 @@ class CourseManagerBot(discord.Client):
     async def before_retention_task(self) -> None:
         await self.wait_until_ready()
 
+    @tasks.loop(minutes=15)
+    async def lifecycle_task(self) -> None:
+        if self.course_manager is not None:
+            await self.course_manager.process_due_terms()
+
+    @lifecycle_task.before_loop
+    async def before_lifecycle_task(self) -> None:
+        await self.wait_until_ready()
+
     async def setup_hook(self) -> None:
         await self.storage.open()
         await self.storage.apply_retention()
         if self.settings.current_term is not None:
             try:
-                await self.storage.current_term(self.settings.guild_id)
+                persisted_term = await self.storage.current_term(self.settings.guild_id)
             except CourseManagerError as exc:
                 if exc.code is not ErrorCode.TERM_NOT_OPEN:
                     raise
                 await self.storage.set_current_term(
-                    self.settings.guild_id, self.settings.current_term
+                    self.settings.guild_id,
+                    self.settings.current_term,
+                    self.settings.term_end_date,
                 )
+            else:
+                if persisted_term == self.settings.current_term:
+                    await self.storage.set_current_term(
+                        self.settings.guild_id,
+                        persisted_term,
+                        self.settings.term_end_date,
+                    )
+                else:
+                    log.warning(
+                        "Ignoring configured bootstrap term %s; persisted term is %s",
+                        self.settings.current_term,
+                        persisted_term,
+                    )
         cog = CourseManagerCog(self, self.settings, self.storage, self.catalogue)
+        self.course_manager = cog
         self.course_group = CourseGroup(cog)
         self.archive_group = ArchiveGroup(cog)
         self.term_group = TermGroup(cog)
@@ -441,10 +694,12 @@ class CourseManagerBot(discord.Client):
         self.tree.add_command(self.term_group, guild=discord.Object(int(self.settings.guild_id)))
         self.tree.add_command(self.ops_group, guild=discord.Object(int(self.settings.guild_id)))
         self.retention_task.start()
+        self.lifecycle_task.start()
         log.info("Course Manager ready; command sync is an explicit operator action")
 
     async def close(self) -> None:
         self.retention_task.cancel()
+        self.lifecycle_task.cancel()
         await self.storage.close()
         await super().close()
 

@@ -7,8 +7,11 @@
 3. Confirm the bot is installed in only the intended guild.
 4. Confirm the configured role is below human/cosmetic roles and the Archive
    Access role is below it.
-5. Rehearse command authorization and one Archive Access toggle in sandbox.
-6. Back up the SQLite database with the SQLite online backup API.
+5. Rehearse authorization plus hidden create, sync, same-ID restore, term
+   archive, and one Archive Access toggle in sandbox.
+6. Prove the Active and Archive categories remain below 50 channels and the
+   guild remains below the configured creation ceiling.
+7. Back up the SQLite database with the SQLite online backup API.
 
 ## Startup
 
@@ -26,8 +29,8 @@ The bot refuses invalid settings and catalogues. Readiness includes:
 2. Record operation UUIDs from `#bot-admin`.
 3. Use the manual course workflow.
 4. Repair token, permission, or data state.
-5. Use `/ops status` with the repair UUID. A duplicate request retries only an
-   unresolved moderation notice; a successful notice is not reposted.
+5. Use `/ops status` with the repair UUID. A retry claims an unresolved create,
+   restore, archive, or alert operation; a successful operation is not repeated.
 6. Restore offline if required and reconcile observed Discord state.
 7. Re-enable one narrow command set.
 
@@ -40,6 +43,8 @@ The running process applies the documented metadata retention each day.
 
 ## Manual fallback
 
-If the bot is down, members still use `course-requests`, and moderators follow
-[course operations](../../admin-maintenance/course-operations.md). No outage
-requires channel creation by a broad-privilege bot.
+If the bot is down, members can record intent in `course-requests`, and
+moderators use the scoped
+[course operations](../../admin-maintenance/course-operations.md). Restore the
+bot first where practical so the operation UUID and verified channel mapping
+remain durable.

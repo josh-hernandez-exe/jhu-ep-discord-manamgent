@@ -111,3 +111,11 @@ def autocomplete(catalog: dict[str, Course], query: str) -> list[Course]:
         or cleaned in course.program.lower()
     ]
     return sorted(matches, key=lambda course: course.code)[:25]
+
+
+def course_channel_slug(course: Course) -> str:
+    """Create a stable Discord channel slug without guessing a catalogue ID."""
+    slug = re.sub(r"[^a-z0-9]+", "-", course.code.replace(".", "-").lower())
+    title = re.sub(r"[^a-z0-9]+", "-", course.title.lower()).strip("-")
+    combined = f"{slug}-{title}".strip("-")
+    return combined[:40].rstrip("-")

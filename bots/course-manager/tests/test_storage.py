@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import asyncio
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -118,6 +118,48 @@ async def test_active_course_term_interest_is_idempotent(tmp_path: Path) -> None
 
 
 @pytest.mark.asyncio
+async def test_moderator_can_set_and_clear_exceptional_course_policy(
+    tmp_path: Path,
+) -> None:
+    async with Storage(tmp_path / "test.sqlite") as storage:
+        guild_id = "1" * 18
+        term = "2027-spring"
+        await storage.set_current_term(guild_id, term)
+        await storage.adopt_course(
+            guild_id=guild_id,
+            code="535.641",
+            title="Mathematical Methods",
+            program="Applied and Computational Mathematics",
+            channel_id="9" * 18,
+            term=term,
+            actor_id="2" * 18,
+            status="active",
+            reason="scheduler fixture",
+        )
+        await storage.set_course_policy(
+            guild_id=guild_id,
+            code="535.641",
+            policy="hold",
+            actor_id="3" * 18,
+            reason="review an access exception",
+        )
+        managed = await storage.managed_courses_for_term(guild_id, term)
+        assert managed[0].held is True
+        assert managed[0].kept is False
+
+        await storage.set_course_policy(
+            guild_id=guild_id,
+            code="535.641",
+            policy="clear",
+            actor_id="3" * 18,
+            reason="exception resolved",
+        )
+        managed = await storage.managed_courses_for_term(guild_id, term)
+        assert managed[0].held is False
+        assert managed[0].kept is False
+
+
+@pytest.mark.asyncio
 async def test_concurrent_requests_share_one_safe_writer(tmp_path: Path) -> None:
     async with Storage(tmp_path / "test.sqlite") as storage:
         guild_id = "1" * 18
@@ -148,16 +190,16 @@ async def test_failed_notice_claim_is_retryable_but_success_is_not_duplicated(
         claim = await storage.claim_operation(
             "1" * 18,
             "535.641",
-            "course.request.review",
+            "course.request.fulfill",
             "threshold reached",
-            "request-review:535.641:2027-spring:new",
+            "course-request:535.641:2027-spring:new",
         )
         retry = await storage.claim_operation(
             "1" * 18,
             "535.641",
-            "course.request.review",
+            "course.request.fulfill",
             "threshold reached",
-            "request-review:535.641:2027-spring:new",
+            "course-request:535.641:2027-spring:new",
         )
         assert claim.should_send is True
         assert retry.should_send is False
@@ -165,18 +207,18 @@ async def test_failed_notice_claim_is_retryable_but_success_is_not_duplicated(
         repaired = await storage.claim_operation(
             "1" * 18,
             "535.641",
-            "course.request.review",
+            "course.request.fulfill",
             "threshold reached",
-            "request-review:535.641:2027-spring:new",
+            "course-request:535.641:2027-spring:new",
         )
         assert repaired.should_send is True
         await storage.finish_operation(repaired.id, succeeded=True, external_id="9" * 18)
         completed = await storage.claim_operation(
             "1" * 18,
             "535.641",
-            "course.request.review",
+            "course.request.fulfill",
             "threshold reached",
-            "request-review:535.641:2027-spring:new",
+            "course-request:535.641:2027-spring:new",
         )
         assert completed.should_send is False
 
@@ -243,3 +285,15 @@ async def test_adoption_resolves_pending_requests_for_retention(tmp_path: Path) 
             row = await cursor.fetchone()
         assert row is not None
         assert row["status"] == "fulfilled"
+
+
+@pytest.mark.asyncio
+async def test_due_term_remains_retryable_while_closing(tmp_path: Path) -> None:
+    async with Storage(tmp_path / "test.sqlite") as storage:
+        guild_id = "1" * 18
+        await storage.set_current_term(guild_id, "2027-spring", ends_at=date(2027, 5, 4))
+        assert await storage.due_terms(guild_id, date(2027, 5, 4)) == ["2027-spring"]
+        await storage.set_term_state(guild_id, "2027-spring", "closing")
+        assert await storage.due_terms(guild_id, date(2027, 5, 5)) == ["2027-spring"]
+        await storage.set_term_state(guild_id, "2027-spring", "closed")
+        assert await storage.due_terms(guild_id, date(2027, 5, 6)) == []

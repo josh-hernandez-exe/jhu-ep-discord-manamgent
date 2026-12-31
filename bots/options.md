@@ -4,10 +4,10 @@
 | --- | --- |
 | Role selection and channel discovery | Native Onboarding and Channels & Roles |
 | Moderation and spam alerts | Native Rules Screening, AutoMod, and Audit Log |
-| Course requests | Manual forum; optional Course Manager request registry |
+| Course requests | Native forum plus bot slash command and automatic threshold action |
 | Archive Access | Native Channels & Roles; optional targeted bot role toggle |
-| Course channel creation | Manual until the non-admin spike passes |
-| Term close | Preview/manual until operation recovery is proven |
+| Course channel creation | Course Manager after the non-admin spike passes |
+| Term close | Course Manager at the configured official term date |
 | Legacy history backup | Not implemented; independent preservation needs a separate policy review |
 
 The Course Manager has a $0 code/runtime requirement when self-hosted on an

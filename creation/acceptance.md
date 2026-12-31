@@ -16,8 +16,8 @@ activity.
 | C08 | Forums | Members can create tagged posts and reply; status tags are staff-only |
 | C09 | AutoMod | Mention and spam filters work without blocking a normal migration invite or concept-help request |
 | C10 | Voice | Join, limits, screen share, and voice text permissions work |
-| C11 | Moderator | Reports and manual course operations work without Admin |
-| C12 | Manual archive/restore | Same channel ID/history; no write or thread bypass; only lifecycle locks change |
+| C11 | Moderator | Reports, holds, and repair operations work without Admin |
+| C12 | Bot archive/restore | Two requests create/restore automatically; term end archives the same ID/history; no volunteer approval |
 | C13 | Legacy links | An old member and a newcomer receive accurate access guidance |
 | C14 | Invite | Join lands in `welcome`; an Admin can revoke and replace it |
 | C15 | Resources | At least eight reviewed, original, useful public resources are published |

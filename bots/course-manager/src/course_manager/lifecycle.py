@@ -39,7 +39,7 @@ def preview_term_close(target_term: str, snapshots: list[CourseSnapshot]) -> lis
         elif course.status == "archived":
             actions.append(CloseAction(course.code, "skip", "course is already archived"))
         elif course.status == "active":
-            actions.append(CloseAction(course.code, "archive", "eligible for manual archive"))
+            actions.append(CloseAction(course.code, "archive", "eligible for automatic archive"))
         else:
             actions.append(CloseAction(course.code, "block", "course is not active"))
     return actions

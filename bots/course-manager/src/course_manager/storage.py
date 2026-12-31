@@ -7,7 +7,7 @@ import sqlite3
 import uuid
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from functools import wraps
 from pathlib import Path
 from typing import Concatenate, Final, cast
@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS terms (
     name TEXT NOT NULL,
     state TEXT NOT NULL CHECK (state IN ('open', 'closing', 'closed')),
     is_current INTEGER NOT NULL DEFAULT 0 CHECK (is_current IN (0, 1)),
+    ends_at TEXT,
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL,
     PRIMARY KEY (guild_id, name)
@@ -141,6 +142,19 @@ class OperationClaim:
     should_send: bool
 
 
+@dataclass(frozen=True, slots=True)
+class ManagedCourse:
+    code: str
+    title: str
+    program: str
+    channel_id: str | None
+    status: str
+    terms: frozenset[str]
+    kept: bool
+    held: bool
+    needs_repair: bool
+
+
 class Storage:
     """Single-writer SQLite repository for one deployed bot."""
 
@@ -175,6 +189,10 @@ class Storage:
             WHERE idempotency_key IS NOT NULL
             """
         )
+        async with connection.execute("PRAGMA table_info(terms)") as cursor:
+            term_columns = {str(row["name"]) async for row in cursor}
+        if "ends_at" not in term_columns:
+            await connection.execute("ALTER TABLE terms ADD COLUMN ends_at TEXT")
         await connection.commit()
         self.connection = connection
 
@@ -189,7 +207,7 @@ class Storage:
         return self.connection
 
     @serialized_write
-    async def set_current_term(self, guild_id: str, term: str) -> None:
+    async def set_current_term(self, guild_id: str, term: str, ends_at: date | None = None) -> None:
         now = utc_now()
         db = self._db()
         async with db.execute(
@@ -209,14 +227,21 @@ class Storage:
             await db.execute(
                 """
                 INSERT INTO terms (
-                    guild_id, name, state, is_current, created_at, updated_at
-                ) VALUES (?, ?, 'open', 1, ?, ?)
+                    guild_id, name, state, is_current, ends_at, created_at, updated_at
+                ) VALUES (?, ?, 'open', 1, ?, ?, ?)
                 ON CONFLICT(guild_id, name) DO UPDATE SET
                     state = 'open',
                     is_current = 1,
+                    ends_at = excluded.ends_at,
                     updated_at = excluded.updated_at
                 """,
-                (guild_id, term, now, now),
+                (
+                    guild_id,
+                    term,
+                    None if ends_at is None else ends_at.isoformat(),
+                    now,
+                    now,
+                ),
             )
             await db.commit()
         except Exception:
@@ -239,6 +264,35 @@ class Storage:
             )
         return str(row["name"])
 
+    async def due_terms(self, guild_id: str, now: date) -> list[str]:
+        """Return open/closing terms whose configured close date has arrived."""
+        async with self._db().execute(
+            """
+            SELECT name FROM terms
+            WHERE guild_id = ? AND state IN ('open', 'closing')
+              AND ends_at IS NOT NULL AND date(ends_at) <= date(?)
+            ORDER BY ends_at, name
+            """,
+            (guild_id, now.isoformat()),
+        ) as cursor:
+            rows = await cursor.fetchall()
+        return [str(row["name"]) for row in rows]
+
+    @serialized_write
+    async def set_term_state(self, guild_id: str, term: str, state: str) -> None:
+        if state not in {"open", "closing", "closed"}:
+            raise CourseManagerError(ErrorCode.UNSUPPORTED, "unsupported term state")
+        cursor = await self._db().execute(
+            """
+            UPDATE terms SET state = ?, updated_at = ?
+            WHERE guild_id = ? AND name = ?
+            """,
+            (state, utc_now(), guild_id, term),
+        )
+        if cursor.rowcount == 0:
+            raise CourseManagerError(ErrorCode.TERM_NOT_OPEN, "term was not found")
+        await self._db().commit()
+
     async def get_course(self, guild_id: str, code: str) -> CourseRecord | None:
         async with self._db().execute(
             """
@@ -257,6 +311,157 @@ class Storage:
             channel_id=None if row["channel_id"] is None else str(row["channel_id"]),
             status=str(row["status"]),
         )
+
+    async def managed_courses_for_term(self, guild_id: str, term: str) -> list[ManagedCourse]:
+        """Return durable lifecycle state for a term close."""
+        async with self._db().execute(
+            """
+            SELECT c.code, c.title, c.program, c.channel_id, c.status,
+                   c.keep, c.moderation_hold
+            FROM courses c
+            JOIN course_terms ct
+              ON ct.guild_id = c.guild_id AND ct.code = c.code
+            WHERE c.guild_id = ? AND ct.term = ?
+            ORDER BY c.code
+            """,
+            (guild_id, term),
+        ) as cursor:
+            rows = await cursor.fetchall()
+        managed: list[ManagedCourse] = []
+        for row in rows:
+            async with self._db().execute(
+                """
+                SELECT ct.term
+                FROM course_terms ct
+                JOIN terms t ON t.guild_id = ct.guild_id AND t.name = ct.term
+                WHERE ct.guild_id = ? AND ct.code = ? AND t.state != 'closed'
+                ORDER BY ct.term
+                """,
+                (guild_id, row["code"]),
+            ) as cursor:
+                term_rows = await cursor.fetchall()
+            channel_id = row["channel_id"]
+            managed.append(
+                ManagedCourse(
+                    code=str(row["code"]),
+                    title=str(row["title"]),
+                    program=str(row["program"]),
+                    channel_id=None if channel_id is None else str(channel_id),
+                    status=str(row["status"]),
+                    terms=frozenset(str(item["term"]) for item in term_rows),
+                    kept=bool(row["keep"]),
+                    held=bool(row["moderation_hold"]),
+                    needs_repair=str(row["status"]) == "needs_repair" or channel_id is None,
+                )
+            )
+        return managed
+
+    @serialized_write
+    async def set_course_state(
+        self,
+        *,
+        guild_id: str,
+        code: str,
+        term: str,
+        channel_id: str,
+        status: str,
+        actor_id: str,
+        reason: str,
+        fulfill_requests: bool = False,
+    ) -> None:
+        """Commit an independently verified Discord lifecycle result."""
+        if status not in {"active", "archived", "needs_repair"}:
+            raise CourseManagerError(ErrorCode.UNSUPPORTED, "unsupported course state")
+        now = utc_now()
+        db = self._db()
+        await db.execute("BEGIN IMMEDIATE")
+        try:
+            cursor = await db.execute(
+                """
+                UPDATE courses
+                SET channel_id = ?, status = ?, updated_at = ?
+                WHERE guild_id = ? AND code = ?
+                """,
+                (channel_id, status, now, guild_id, code),
+            )
+            if cursor.rowcount == 0:
+                raise CourseManagerError(ErrorCode.NEEDS_REPAIR, "course is not registered")
+            await db.execute(
+                """
+                INSERT INTO course_terms (guild_id, code, term, added_at, actor_id)
+                VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT(guild_id, code, term) DO NOTHING
+                """,
+                (guild_id, code, term, now, actor_id),
+            )
+            if fulfill_requests:
+                await db.execute(
+                    """
+                    UPDATE requests
+                    SET status = 'fulfilled'
+                    WHERE guild_id = ? AND code = ? AND term = ? AND status = 'pending'
+                    """,
+                    (guild_id, code, term),
+                )
+            await self._audit(
+                guild_id=guild_id,
+                actor_id=actor_id,
+                action=f"course.state.{status}",
+                code=code,
+                reason=reason,
+            )
+            await db.commit()
+        except Exception:
+            await db.rollback()
+            raise
+
+    @serialized_write
+    async def set_course_policy(
+        self,
+        *,
+        guild_id: str,
+        code: str,
+        policy: str,
+        actor_id: str,
+        reason: str,
+    ) -> CourseRecord:
+        """Set one exceptional keep/hold policy for term-close planning."""
+        policies = {
+            "keep-active": (1, 0),
+            "hold": (0, 1),
+            "clear": (0, 0),
+        }
+        if policy not in policies:
+            raise CourseManagerError(ErrorCode.UNSUPPORTED, "unsupported course policy")
+        keep, hold = policies[policy]
+        db = self._db()
+        await db.execute("BEGIN IMMEDIATE")
+        try:
+            cursor = await db.execute(
+                """
+                UPDATE courses
+                SET keep = ?, moderation_hold = ?, updated_at = ?
+                WHERE guild_id = ? AND code = ?
+                """,
+                (keep, hold, utc_now(), guild_id, code),
+            )
+            if cursor.rowcount == 0:
+                raise CourseManagerError(ErrorCode.COURSE_NOT_FOUND, "course is not registered")
+            await self._audit(
+                guild_id=guild_id,
+                actor_id=actor_id,
+                action=f"course.policy.{policy}",
+                code=code,
+                reason=reason,
+            )
+            await db.commit()
+        except Exception:
+            await db.rollback()
+            raise
+        record = await self.get_course(guild_id, code)
+        if record is None:
+            raise RuntimeError("course policy did not persist")
+        return record
 
     @serialized_write
     async def adopt_course(
