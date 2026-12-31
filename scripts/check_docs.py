@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_PATHS = {
     "README.md",
+    "branding/README.md",
     "creation/blueprint.md",
     "creation/permissions.md",
     "creation/acceptance.md",
@@ -23,6 +24,7 @@ REQUIRED_PATHS = {
     "docs/systems/server-creation.md",
     "docs/systems/migration-kit.md",
     "docs/systems/course-manager.md",
+    "docs/systems/branding.md",
     "docs/systems/operations.md",
 }
 LINK_PATTERN = re.compile(r"\[[^\]]+\]\(([^)]+)\)")

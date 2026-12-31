@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">JHU EP community original mark</title>
+  <description id="description">An original EP monogram on a blue circular field. It is not the official Johns Hopkins shield or university logo.</description>
+  <circle cx="256" cy="256" r="240" fill="#002D72" />
+  <circle cx="256" cy="256" r="229" fill="none" stroke="#68ACE5" stroke-width="22" />
+  <g fill="#FFFFFF">
+    <rect x="126" y="144" width="26" height="224" />
+    <rect x="126" y="144" width="112" height="26" />
+    <rect x="126" y="243" width="94" height="26" />
+    <rect x="126" y="342" width="112" height="26" />
+    <rect x="270" y="144" width="26" height="224" />
+    <rect x="270" y="144" width="92" height="26" />
+    <rect x="270" y="241" width="92" height="26" />
+    <rect x="336" y="144" width="26" height="123" />
+  </g>
+</svg>

@@ -16,6 +16,7 @@ flowchart LR
 | Server creation | `creation/` | [Server system](server-creation.md) |
 | Migration toolkit | `migration/` | [Migration kit](migration-kit.md) |
 | Course Manager | `bots/course-manager/src/` | [Course Manager](course-manager.md) |
+| Server branding | `branding/`, `scripts/generate_server_icon.py` | [Branding](branding.md) |
 | Operations | `admin-maintenance/` | [Operations](operations.md) |
 
 ## Change map
@@ -25,5 +26,7 @@ flowchart LR
 - Manifest schema or CLI behavior: update both migration pages.
 - Bot commands, storage, configuration, or deployment: update both Course
   Manager pages and privacy/operations pages as applicable.
+- Server icon or brand treatment: update the generator, generated assets, and
+  branding system page together.
 - Ownership, incidents, moderation, or retention: update the corresponding
   `admin-maintenance/` runbook.
