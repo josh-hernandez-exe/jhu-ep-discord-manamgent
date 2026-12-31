@@ -49,8 +49,9 @@ dated assumptions in the private planning material.
 - [x] Add a deterministic original EP server mark and its source generator.
 - [x] Split the implementation into focused Conventional Commits and push
   `main` to the private origin.
-- [ ] Run Docker Compose validation on a host with the Docker CLI; the current
-  dev container does not provide it, while the exact check is configured in CI.
+- [x] Validate both Compose files in CI and publish the Course Manager image
+  to GHCR through the multi-architecture workflow.
+- [ ] Run the image on a host with Docker and a reviewed live configuration.
 
 ## 4. Seed useful content
 
@@ -139,6 +140,7 @@ dated assumptions in the private planning material.
   Gateway intents enabled.
 - The generated 512 by 512 original icon is reproducible from the tracked
   generator.
+- GitHub CI and GHCR image publication pass on `main`.
 - Ruff and strict mypy pass for the bot.
 - The offline migration CLI validates, renders, and diffs the synthetic demo.
 - Documentation checks pass for the indexed Markdown map and relative links.
