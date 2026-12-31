@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jhu-ep-migration-bot"
+version = "0.1.0"
+description = "Destination-only publisher for reviewed JHU EP migration guides"
+requires-python = ">=3.12"
+dependencies = [
+  "aiosqlite>=0.21,<1",
+  "discord.py>=2.6,<3",
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2.7,<3",
+]
+
+[project.scripts]
+jhu-ep-migration-bot = "migration_bot.bot:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

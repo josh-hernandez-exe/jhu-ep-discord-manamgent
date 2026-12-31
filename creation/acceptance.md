@@ -25,6 +25,8 @@ activity.
 | C17 | Staffing | Named owner, two backup Admins, two moderators, and review coverage are assigned |
 | C18 | Safety | Moderator 2FA is enabled after a human completes the MFA prompt |
 | C19 | Unlisted course review | Unknown course waits for two eligible requests, alerts only `#bot-admin`, and requires Moderator approval/rejection there |
+| C20 | Migration publication | Approved guide previews only in `#bot-admin`, publishes once to the mapped replacement channel, and duplicate publish does not duplicate |
+| C21 | Web indexing release | Static approved site is indexable; Discord Web Presence remains off or has only explicit approved channels selected after owner/Admin review |
 
 A failed privacy or access test blocks public release. A failed date moves the
 schedule, not the controls.

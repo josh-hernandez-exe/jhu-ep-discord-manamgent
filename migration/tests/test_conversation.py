@@ -19,6 +19,7 @@ class ConversationReferenceTests(unittest.TestCase):
             rendered = (output / "001-systems-capstone-planning-v1.txt").read_text(encoding="utf-8")
         self.assertEqual(counts["approved"], 1)
         self.assertIn("Systems capstone planning", rendered)
+        self.assertIn("Migration guide ID: systems-capstone-planning-v1", rendered)
         self.assertIn("Search keywords: systems, capstone, planning, team", rendered)
         self.assertIn("Earlier community discussion", rendered)
 

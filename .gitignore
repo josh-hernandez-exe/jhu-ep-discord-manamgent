@@ -10,6 +10,7 @@ __pycache__/
 .vscode/
 .env
 **/.env
+bots/migration-bot/approved-manifest.json
 build/
 dist/
 *.egg-info/

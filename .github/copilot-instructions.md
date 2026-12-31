@@ -28,6 +28,8 @@ environment-specific identifiers.
   automatic member transfer, mass direct messages, or transcript replay.
 - Never send messages to the legacy Discord server; draft there only. Controlled
   messages in the replacement server remain allowed after the documented review.
+- The Migration Bot is destination-only: never install it in the legacy server
+  or give it source-guild/channel read access.
 - Use Discord's native features first. Automation may assist moderation but must
   fail closed, use least privilege, and preserve a documented manual fallback.
 - Do not publish an invite, send a public announcement, freeze the legacy
@@ -42,6 +44,7 @@ environment-specific identifiers.
 | `creation/` | Server blueprint, role model, permission boundaries, release checks |
 | `migration/` | Credential-free manifest validation, deterministic rendering, diff |
 | `bots/course-manager/` | Python Course Manager and self-hosting materials |
+| `bots/migration-bot/` | Destination-only publisher for approved migration guides |
 | `branding/` | Original, deterministic, non-official server mark |
 | `admin-maintenance/` | Ownership, moderation, privacy, incidents, term operations |
 | `docs/systems/` | Architecture and code-to-document change map |
@@ -66,6 +69,7 @@ Update these documents with behavior changes:
 | --- | --- |
 | `migration/**` | `migration/README.md`, `migration/schema.md`, `docs/systems/migration-kit.md` |
 | `bots/course-manager/**` | `bots/course-manager/README.md`, `bots/course-manager/OPERATIONS.md`, `docs/systems/course-manager.md` |
+| `bots/migration-bot/**` | `bots/migration-bot/README.md`, `bots/migration-bot/OPERATIONS.md`, `docs/systems/migration-bot.md` |
 | Server roles/channels/permissions | `creation/blueprint.md`, `creation/permissions.md`, `creation/acceptance.md` |
 | Moderation, incidents, privacy, retention | Matching page in `admin-maintenance/` |
 | New subsystem | Add a row to `docs/systems/README.md` and a focused system page |
@@ -85,6 +89,8 @@ uv run --frozen ruff check .
 uv run --frozen ruff format --check .
 uv run --frozen mypy
 cd bots/course-manager
+docker compose config --quiet
+cd ../migration-bot
 docker compose config --quiet
 cd ../..
 uv run --frozen python scripts/check_docs.py

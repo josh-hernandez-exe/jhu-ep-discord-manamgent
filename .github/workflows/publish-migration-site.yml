@@ -1,0 +1,50 @@
+name: Publish approved migration guides
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Public HTTPS site URL, ending at the Pages project root
+        required: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: migration-pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Build approved guide site
+        env:
+          MANIFEST_JSON: ${{ secrets.MIGRATION_PUBLIC_MANIFEST_JSON }}
+          BASE_URL: ${{ inputs.base_url }}
+        run: |
+          test -n "$MANIFEST_JSON"
+          printf '%s' "$MANIFEST_JSON" > "$RUNNER_TEMP/approved-manifest.json"
+          uv sync --locked --all-packages
+          uv run --frozen python -m migration validate "$RUNNER_TEMP/approved-manifest.json"
+          uv run --frozen python -m migration site "$RUNNER_TEMP/approved-manifest.json" \
+            --out build/migration-site \
+            --base-url "$BASE_URL"
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/migration-site
+      - uses: actions/deploy-pages@v4

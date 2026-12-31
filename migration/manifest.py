@@ -6,7 +6,7 @@ import json
 import re
 from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 from urllib.parse import urlparse
 
 
@@ -58,7 +58,7 @@ def load_manifest(path: str | Path) -> dict[str, Any]:
             f"invalid JSON at line {exc.lineno}, column {exc.colno}: {exc.msg}"
         ) from exc
     validate_manifest(data)
-    return data
+    return cast(dict[str, Any], data)
 
 
 def validate_manifest(data: object) -> None:
@@ -204,6 +204,7 @@ def format_public_entry(entry: dict[str, Any]) -> str:
     """Render one approved entry as a Discord-safe text post."""
     lines = [
         "Migration resource - newly written, not imported chat history.",
+        f"Migration guide ID: {entry['id']}",
         f"Reviewed: {entry['reviewed_on']} by the moderation team.",
         "",
         entry["title"],

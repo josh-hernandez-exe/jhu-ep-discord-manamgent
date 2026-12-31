@@ -17,6 +17,7 @@ University service.
 | Role and channel permission boundaries | [Permissions](creation/permissions.md) |
 | Offline migration manifest toolkit | [Migration toolkit](migration/README.md) |
 | Self-hosted course bot | [Course Manager](bots/course-manager/README.md) |
+| Destination-only migration publisher | [Migration Bot](bots/migration-bot/README.md) |
 | Operations and succession | [Admin and maintenance](admin-maintenance/README.md) |
 | Original server icon and generator | [Branding](branding/README.md) |
 | Architecture and code change map | [System docs](docs/systems/README.md) |
@@ -32,6 +33,12 @@ University service.
 5. Use the Course Manager for routine request, restore, and term-archive
    automation. Moderators retain the documented narrow manual fallback for an
    outage or an operation marked `needs_repair`.
+6. Use the separate Migration Bot only to publish those already-reviewed
+   summaries in mapped replacement-server channels; it never crawls legacy
+   Discord history.
+7. Publish the same approved summaries to a public static site for Google
+   indexing. Native Discord Web Presence remains off until a human release
+   review of discoverability and member privacy.
 
 ## Safety status
 

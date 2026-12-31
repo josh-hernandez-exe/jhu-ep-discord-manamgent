@@ -18,12 +18,12 @@ package = false
 required-version = "==0.14.0"
 
 [tool.uv.workspace]
-members = ["bots/course-manager"]
+members = ["bots/course-manager", "bots/migration-bot"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-src = ["bots/course-manager/src"]
+src = ["bots/course-manager/src", "bots/migration-bot/src"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC", "RUF"]
@@ -31,12 +31,17 @@ select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC", "RUF"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["bots/course-manager/src", "bots/course-manager/tests"]
-mypy_path = ["bots/course-manager/src"]
+files = [
+  "bots/course-manager/src",
+  "bots/course-manager/tests",
+  "bots/migration-bot/src",
+  "bots/migration-bot/tests",
+]
+mypy_path = ["bots/course-manager/src", "bots/migration-bot/src"]
 plugins = []
 
 [tool.pytest.ini_options]
 addopts = "-ra"
 asyncio_mode = "auto"
 pythonpath = ["."]
-testpaths = ["bots/course-manager/tests"]
+testpaths = ["bots/course-manager/tests", "bots/migration-bot/tests"]

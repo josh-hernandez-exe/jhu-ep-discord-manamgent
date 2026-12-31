@@ -3,7 +3,8 @@
 ## Identity
 
 - Name: **JHU EP Community (unofficial, student-run)**
-- Discovery: disabled
+- Discovery: disabled until a public/privacy release review; approved migration
+  summaries use the separate static site for controlled search indexing
 - Monetization: disabled
 - Verification: Medium
 - Public media filter: all members
@@ -78,6 +79,14 @@ No enrollment proof, student ID, or personal information is required. Routine
 creation and restoration do not depend on a moderator replying. At the
 configured term end, the bot preserves the channel ID and history by moving
 inactive courses to read-only Archive.
+
+### Migration guides
+
+The separate Migration Bot does not read or copy the legacy server. A human
+curator prepares an original, reviewed `conversation-guide` manifest with a
+link to the first relevant legacy message. Admins and Moderators preview and
+publish the guide from private `#bot-admin` into an explicitly mapped public
+program channel. Routine messages remain excluded from the bot's inputs.
 
 ## Native-first defaults
 

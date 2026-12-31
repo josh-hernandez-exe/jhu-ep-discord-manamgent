@@ -54,3 +54,7 @@ review. No identity documents are collected.
   overwrites when it is not synchronized. Always sync and retest.
 - A bot gets no Administrator, Manage Server, Manage Webhooks, Kick/Ban, mass
   mention, or message logging permissions.
+- Discord Server Web Presence is owner/Administrator-only and cannot be
+  delegated to a bot. It remains disabled until a public-release and privacy
+  review selects exact public channels; Channel Messages is not a bot
+  permission and is never implied by installing a bot.

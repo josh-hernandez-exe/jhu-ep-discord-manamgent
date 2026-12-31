@@ -23,7 +23,14 @@ runtime
 docs
 branding
 migration
+!migration/
+!migration/*.py
+!migration/__init__.py
+migration/tests
+migration/examples
 scripts
 creation
 admin-maintenance
 bots/course-manager/tests
+bots/migration-bot/tests
+bots/migration-bot/approved-manifest.json

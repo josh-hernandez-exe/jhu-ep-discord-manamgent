@@ -10,6 +10,7 @@ from pathlib import Path
 from .diff import diff_manifests
 from .manifest import ManifestError, load_manifest
 from .render import render_manifest
+from .site import render_site
 
 
 def main() -> int:
@@ -26,6 +27,16 @@ def main() -> int:
     render_parser.add_argument("manifest")
     render_parser.add_argument("--out", required=True)
     render_parser.add_argument(
+        "--replace-empty",
+        action="store_true",
+        help="Remove an existing output directory only after verifying it is empty.",
+    )
+
+    site_parser = subcommands.add_parser("site")
+    site_parser.add_argument("manifest")
+    site_parser.add_argument("--out", required=True)
+    site_parser.add_argument("--base-url", required=True)
+    site_parser.add_argument(
         "--replace-empty",
         action="store_true",
         help="Remove an existing output directory only after verifying it is empty.",
@@ -55,6 +66,22 @@ def main() -> int:
                 shutil.rmtree(output)
             counts = render_manifest(load_manifest(args.manifest), output)
             print(json.dumps(counts, sort_keys=True))
+            return 0
+        if args.command == "site":
+            output = Path(args.out)
+            if args.replace_empty and output.exists() and not any(output.iterdir()):
+                shutil.rmtree(output)
+            pages = render_site(
+                load_manifest(args.manifest),
+                output,
+                base_url=args.base_url,
+            )
+            print(
+                json.dumps(
+                    {"approved_pages": len(pages), "base_url": args.base_url},
+                    sort_keys=True,
+                )
+            )
             return 0
         result = diff_manifests(load_manifest(args.before), load_manifest(args.after))
         print(json.dumps(result, indent=2, sort_keys=True))

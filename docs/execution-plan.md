@@ -49,7 +49,7 @@ dated assumptions in the private planning material.
 - [x] Add a deterministic original EP server mark and its source generator.
 - [x] Split the implementation into focused Conventional Commits and push
   `main` to the private origin.
-- [x] Validate both Compose files in CI and publish the Course Manager image
+- [x] Validate both Course Manager Compose files in CI and publish its image
   to GHCR through the multi-architecture workflow.
 - [ ] Run the image on a host with Docker and a reviewed live configuration.
 
@@ -64,11 +64,18 @@ dated assumptions in the private planning material.
   attachments, avatars, or message history.
 - [x] Add a manually curated `conversation-guide` schema for searchable
   summaries that point to the start of selected public legacy discussions.
+- [x] Add an offline static-site renderer with indexable pages, sitemap, and
+  `robots.txt` for approved guides.
+- [x] Implement a separate destination-only **JHU EP Migration Bot** that
+  previews and idempotently publishes approved guides without reading legacy
+  Discord history.
+- [ ] Populate approved program-channel backreferences after moderator review;
+  the tooling intentionally does not scrape or summarize Discord history.
+- [ ] Deploy the approved summary site only after a real public manifest,
+  public base URL, repository release review, and Pages configuration.
 - [ ] Reword the live `course-requests` pinned guide to point to
   `/course request`, the two-request threshold, and automatic term archival
   when Discord browser access is available.
-- [ ] Populate approved program-channel backreferences after moderator review;
-  the tooling intentionally does not scrape or summarize Discord history.
 - [ ] Test all links with a second existing legacy member and a newcomer.
 
 ## 5. Staff and faculty participation
@@ -86,6 +93,8 @@ dated assumptions in the private planning material.
 - [x] Choose and implement an autonomous, bot-owned course lifecycle with a
   manual fallback only for outages and repair.
 - [x] Register the **JHU EP Course Manager** Discord application.
+- [x] Create the separate **JHU EP Migration Bot** application for the
+  replacement-server publisher, as reported by the account holder.
 - [x] Keep all privileged Gateway intents disabled.
 - [ ] Upload the generated icon after browser file selection is available.
 - [ ] Transfer the application into a Developer Team with a trusted backup
@@ -96,6 +105,8 @@ dated assumptions in the private planning material.
   create/sync and complete inventory spike passes in a sandbox.
 - [ ] Deploy only on an approved always-on host with encrypted backups and a
   second operator.
+- [ ] Configure the Migration Bot with one exact destination-channel map and a
+  reviewed read-only manifest, then run the sandbox publish/update/repair drill.
 - [ ] Rehearse restart recovery, an operation marked `needs_repair`, and a
   manual course operation with the bot offline.
 
@@ -120,6 +131,12 @@ dated assumptions in the private planning material.
 
 - The application exists, but human review is still needed before public
   install settings, a bot token reset, or any production installation.
+- Migration Bot production installation and destination mapping still need
+  the human application token and a reviewed manifest.
+- Native Discord Web Presence cannot be changed by a bot. It requires an owner
+  or Administrator and currently remains off until public/discovery/privacy
+  review. Channel Messages must not be enabled by default for member
+  discussion.
 - The generated replacement-server and application icon exists in the
   repository, but Discord upload is blocked until browser file selection works.
 - The dev-container remains an uncommitted Python 3.15 template; changing it was
@@ -132,8 +149,8 @@ dated assumptions in the private planning material.
 
 ## Verification completed
 
-- 16 migration toolkit tests pass.
-- 34 Course Manager tests pass.
+- 19 migration toolkit tests pass.
+- 42 pytest tests pass across Course Manager and Migration Bot.
 - The checked-in 325-course EP catalogue exactly reproduces from the reviewed
   public-browser export and preserves direct official description links.
 - The **JHU EP Course Manager** application was created with no privileged

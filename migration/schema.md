@@ -36,6 +36,10 @@ Approved entries reject unresolved `<PLACEHOLDER>` values, Discord mentions,
 private destination aliases, unknown fields, and final text over 2,000
 characters. URL prefixes must match exactly at a path boundary.
 
+Rendered Discord posts include the stable entry ID as a no-mention publication
+marker. The Migration Bot uses the complete rendered text and a stored hash to
+recover ambiguous sends without duplicating a guide.
+
 Use `conversation-guide` for a manually selected, public legacy discussion.
 The summary must be original and the `legacy_link` must point to the start of
 the selected conversation. The tool never opens that link or mines its

@@ -1,0 +1,25 @@
+services:
+  migration-bot:
+    image: ghcr.io/josh-hernandez-exe/jhu-ep-migration-bot:${MIGRATION_BOT_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - migration-bot-data:/data
+      - ./approved-manifest.json:/config/approved-manifest.json:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          memory: 128M
+
+volumes:
+  migration-bot-data: {}

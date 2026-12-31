@@ -35,5 +35,12 @@ jobs:
           cp .env.example .env
           docker compose config --quiet
           docker compose -f compose.ghcr.yaml config --quiet
+      - name: Validate Migration Bot Compose
+        working-directory: bots/migration-bot
+        run: |
+          cp .env.example .env
+          cp ../../migration/examples/conversation-demo.json approved-manifest.json
+          docker compose config --quiet
+          docker compose -f compose.ghcr.yaml config --quiet
       - name: Check documentation
         run: uv run --frozen python scripts/check_docs.py

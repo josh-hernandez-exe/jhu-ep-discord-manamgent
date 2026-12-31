@@ -10,6 +10,11 @@ Archive Access toggling, operator-visible status, automatic course
 creation/restoration, and term closure. The mutations remain deployment-gated
 until live permission and capacity spikes pass.
 
+The separate [Migration Bot](migration-bot/README.md) publishes
+human-authored, approved conversation guides in the replacement server. It is
+not installed in the legacy server, does not read old Discord messages, and
+does not enable Discord Web Presence.
+
 `bots/` is a collection of independent Python application packages. Each bot
 owns its own `pyproject.toml`, runtime dependencies, tests, and deployment
 files. Root `pyproject.toml`, `uv.lock`, and `.venv` provide one shared
