@@ -17,6 +17,23 @@ def _id_list(value: str | list[str] | tuple[str, ...]) -> list[str]:
     return [str(item) for item in value]
 
 
+def term_archive_target(term: str) -> date:
+    """Return the default approximate month-end archive target for a term."""
+    try:
+        year_text, season = term.split("-", maxsplit=1)
+        year = int(year_text)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("term must follow YYYY-spring, YYYY-summer, or YYYY-fall") from exc
+    month_day = {
+        "spring": (5, 31),
+        "summer": (8, 31),
+        "fall": (12, 31),
+    }.get(season)
+    if month_day is None:
+        raise ValueError("term must follow YYYY-spring, YYYY-summer, or YYYY-fall")
+    return date(year, *month_day)
+
+
 class Settings(BaseSettings):
     """Environment-only runtime settings."""
 
@@ -93,6 +110,13 @@ class Settings(BaseSettings):
         validation_alias="COURSE_MANAGER_REQUEST_CHANNEL_REQUIRED",
     )
 
+    @field_validator("discord_token", mode="before")
+    @classmethod
+    def validate_discord_token(cls, value: object) -> object:
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("DISCORD_TOKEN must be populated")
+        return value
+
     @field_validator(
         "guild_id",
         "admin_role_id",
@@ -129,6 +153,7 @@ class Settings(BaseSettings):
         if (
             not year.isdigit()
             or len(year) != 4
+            or int(year) < 1
             or season
             not in {
                 "spring",
@@ -139,15 +164,26 @@ class Settings(BaseSettings):
             raise ValueError("term must follow YYYY-spring, YYYY-summer, or YYYY-fall")
         return text
 
+    @field_validator("term_end_date", mode="before")
+    @classmethod
+    def empty_term_end_date_is_none(cls, value: object) -> object:
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
+
     @model_validator(mode="after")
     def validate_term_schedule(self) -> Settings:
-        if self.current_term is not None and self.term_end_date is None:
-            raise ValueError("COURSE_MANAGER_TERM_END_DATE is required with CURRENT_TERM")
         if self.term_end_date is not None and self.current_term is None:
             raise ValueError("COURSE_MANAGER_CURRENT_TERM is required with TERM_END_DATE")
         if self.capacity_warning > self.creation_ceiling:
             raise ValueError("CAPACITY_WARNING cannot exceed CREATION_CEILING")
         return self
+
+    @property
+    def effective_term_end_date(self) -> date | None:
+        if self.current_term is None:
+            return None
+        return self.term_end_date or term_archive_target(self.current_term)
 
 
 @lru_cache

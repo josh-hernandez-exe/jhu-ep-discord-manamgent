@@ -44,6 +44,13 @@ class Settings(BaseSettings):
         validation_alias="MIGRATION_BOT_MUTATIONS_ENABLED",
     )
 
+    @field_validator("discord_token", mode="before")
+    @classmethod
+    def validate_discord_token(cls, value: object) -> object:
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("DISCORD_TOKEN must be populated")
+        return value
+
     @field_validator(
         "guild_id",
         "admin_role_id",

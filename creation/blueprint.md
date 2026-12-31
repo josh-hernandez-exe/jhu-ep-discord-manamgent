@@ -2,7 +2,7 @@
 
 ## Identity
 
-- Name: **JHU EP Community (unofficial, student-run)**
+- Name: **JHU EP Community (unofficial, student-and-alumni-run)**
 - Discovery: disabled until a public/privacy release review; approved migration
   summaries use the separate static site for controlled search indexing
 - Monetization: disabled
@@ -68,6 +68,9 @@ acts after two distinct eligible requests. The forum tags support `new`,
 `/course policy` hold or invalid catalogue request. Tags organize the forum;
 the slash command, not a moderator reply or tag alone, is the action trigger.
 
+See the [course request guide](course-request-guide.md) for the exact member
+facing wording.
+
 Enter a reviewed canonical course code. The bot resolves the title and public
 source from the 325-course repository catalogue and uses the configured
 current term. If the code is genuinely new and absent from the public EP course
@@ -76,9 +79,12 @@ review alert to `#bot-admin`; a Moderator can verify it in SIS/EP and approve
 or reject it without exposing authenticated SIS content publicly.
 
 No enrollment proof, student ID, or personal information is required. Routine
-creation and restoration do not depend on a moderator replying. At the
-configured term end, the bot preserves the channel ID and history by moving
-inactive courses to read-only Archive.
+creation and restoration do not depend on a moderator replying. Course
+channels are persistent rather than semester-specific. Near the end of May,
+August, and December, the bot evaluates all active managed courses for
+archival; the operator may move the planned date around the academic calendar.
+An archived course restores with the same channel ID and history when it is
+requested again.
 
 ### Migration guides
 

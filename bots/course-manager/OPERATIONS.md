@@ -3,8 +3,8 @@
 ## Pre-deploy
 
 1. Use a reviewed catalogue and valid `.env`.
-2. Run `uv sync --locked --all-packages`, the repository test/lint/type checks, and both
-   Compose validation commands.
+2. Run `uv sync --locked --all-packages`, the repository test/lint/type checks,
+   `jhu-ep-course-manager --check-config`, and both Compose validation commands.
 3. Confirm the bot is installed in only the intended guild.
 4. Confirm the configured role is below human/cosmetic roles and the Archive
    Access role is below it.

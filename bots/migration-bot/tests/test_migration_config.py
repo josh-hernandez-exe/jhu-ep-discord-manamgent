@@ -36,3 +36,8 @@ def test_settings_reject_duplicate_destination_aliases() -> None:
 
     with pytest.raises(ValidationError):
         Settings.model_validate(invalid)
+
+
+def test_settings_reject_blank_discord_token() -> None:
+    with pytest.raises(ValidationError):
+        Settings.model_validate(BASE | {"DISCORD_TOKEN": ""})

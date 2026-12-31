@@ -32,8 +32,8 @@ The implemented bot can:
 - return a durable operation status
 - create a course automatically after two eligible requests
 - restore an archived course automatically after two eligible requests
-- archive eligible courses at the configured term end without a volunteer
-  approval queue
+- evaluate every active managed course near the configured term close and
+  archive eligible courses without a volunteer approval queue
 
 It cannot:
 
@@ -46,6 +46,8 @@ It cannot:
 The lifecycle planner provides deterministic close previews for overlap, keep,
 hold, archived, and repair decisions. The adapter then executes only
 allowlisted category moves or creates and verifies the observed category.
+Default planning targets are May 31, August 31, and December 31; `/term set`
+can override a specific date.
 
 ## Deployment and persistence
 

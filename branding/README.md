@@ -7,7 +7,7 @@ connected nodes represent students, faculty, and alumni participating in the
 same community.
 
 The design follows the public Johns Hopkins brand system where it is safe for
-an unofficial, student-run community:
+an unofficial, student-and-alumni-run community:
 
 - [Heritage Blue `#002D72`](https://brand.jhu.edu/visual-identity/colors/) is
   the primary field.
@@ -44,6 +44,6 @@ It deterministically creates:
 - `server-icon.png` at 512 by 512 pixels for Discord upload
 
 Keep the server name and description explicit that the community is unofficial
-and student-run. Do not add the university shield, official university
+and student-and-alumni-run. Do not add the university shield, official university
 wordmark, division lockup, spirit mark, or institutional seal without written
 brand approval and the appropriate official account relationship.

@@ -267,6 +267,33 @@ async def test_moderator_can_set_and_clear_exceptional_course_policy(
 
 
 @pytest.mark.asyncio
+async def test_term_close_evaluates_active_courses_even_without_current_term_interest(
+    tmp_path: Path,
+) -> None:
+    async with Storage(tmp_path / "test.sqlite") as storage:
+        guild_id = "1" * 18
+        await storage.set_current_term(guild_id, "2027-spring")
+        await storage.set_current_term(guild_id, "2027-summer")
+        await storage.adopt_course(
+            guild_id=guild_id,
+            code="535.641",
+            title="Mathematical Methods",
+            program="Applied and Computational Mathematics",
+            channel_id="9" * 18,
+            term="2027-summer",
+            actor_id="2" * 18,
+            status="active",
+            reason="future-term adoption",
+        )
+
+        managed = await storage.managed_courses_for_term(guild_id, "2027-spring")
+
+        assert [(course.code, course.terms) for course in managed] == [
+            ("535.641", frozenset({"2027-summer"}))
+        ]
+
+
+@pytest.mark.asyncio
 async def test_concurrent_requests_share_one_safe_writer(tmp_path: Path) -> None:
     async with Storage(tmp_path / "test.sqlite") as storage:
         guild_id = "1" * 18

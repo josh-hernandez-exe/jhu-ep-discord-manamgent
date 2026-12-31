@@ -4,11 +4,13 @@ The launch server is operable without a custom bot. Discord native Onboarding,
 Rules Screening, AutoMod, Audit Log, and forums cover the native release
 workflow.
 
-The optional [Course Manager](course-manager/README.md) addresses the remaining
-gap: durable course requests, exact course adoption, local catalogue lookup,
+The [Course Manager](course-manager/README.md) addresses the routine course
+lifecycle gap: durable course requests, exact course adoption, local catalogue lookup,
 Archive Access toggling, operator-visible status, automatic course
-creation/restoration, and term closure. The mutations remain deployment-gated
-until live permission and capacity spikes pass.
+creation/restoration, and term closure. The server can exist before deployment,
+but ordinary course creation and restoration are bot-owned once the bot is
+released. Mutations remain deployment-gated until live permission and capacity
+spikes pass.
 
 The separate [Migration Bot](migration-bot/README.md) publishes
 human-authored, approved conversation guides in the replacement server. It is

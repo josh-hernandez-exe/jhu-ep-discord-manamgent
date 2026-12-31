@@ -1,7 +1,7 @@
 # JHU EP community Discord
 
-Operational repository for the unofficial, student-run JHU Engineering for
-Professionals Discord community.
+Operational repository for the unofficial, student-and-alumni-run JHU
+Engineering for Professionals Discord community.
 
 The replacement server uses native Discord features first, keeps the legacy
 server separate as a reference, and adds only free or self-hosted tools where a
@@ -27,7 +27,8 @@ University service.
 1. Build and validate the replacement server privately.
 2. Enable Community, Rules Screening, Onboarding, AutoMod, and a clear server
    guide using Discord-native features.
-3. Invite moderators and faculty reviewers before any public cutover.
+3. Staff the server with current-student/alumni moderators. Invite willing
+   faculty reviewers as an optional enhancement, not a launch dependency.
 4. Keep legacy links and original conversations in the legacy server; publish
    newly written searchable summaries rather than replaying message history.
 5. Use the Course Manager for routine request, restore, and term-archive

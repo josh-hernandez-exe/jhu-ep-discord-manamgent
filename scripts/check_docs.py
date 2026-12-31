@@ -10,6 +10,7 @@ REQUIRED_PATHS = {
     "README.md",
     "branding/README.md",
     "creation/blueprint.md",
+    "creation/course-request-guide.md",
     "creation/permissions.md",
     "creation/acceptance.md",
     "migration/README.md",

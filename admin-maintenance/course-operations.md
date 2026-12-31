@@ -29,8 +29,11 @@ resolved. Routine requests do not depend on that role.
 
 ## Automated term close
 
-Each open term has an explicit official end date. The bot checks due terms every
-15 minutes:
+Each open term has an operator-configurable planned archive date. Defaults are
+May 31 for spring, August 31 for summer, and December 31 for fall. These are
+maintenance targets, not a public service commitment, and may be adjusted for
+the actual academic calendar. The bot checks due terms every 15 minutes and
+evaluates all active managed course channels:
 
 1. A course needed by another open term remains active.
 2. A course marked `keep` remains active.

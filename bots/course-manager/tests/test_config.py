@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from datetime import date
+
 import pytest
 from pydantic import ValidationError
 
@@ -40,8 +42,38 @@ def test_placeholder_ids_are_rejected() -> None:
         Settings.model_validate(invalid)
 
 
-def test_term_requires_an_end_date() -> None:
-    invalid = BASE | {"COURSE_MANAGER_CURRENT_TERM": "2027-spring"}
+def test_discord_token_cannot_be_blank() -> None:
+    invalid = BASE | {"DISCORD_TOKEN": ""}
+    with pytest.raises(ValidationError):
+        Settings.model_validate(invalid)
+
+
+@pytest.mark.parametrize(
+    ("term", "expected"),
+    [
+        ("2027-spring", date(2027, 5, 31)),
+        ("2027-summer", date(2027, 8, 31)),
+        ("2027-fall", date(2027, 12, 31)),
+    ],
+)
+def test_term_uses_approximate_month_end_archive_target(term: str, expected: date) -> None:
+    settings = Settings.model_validate(BASE | {"COURSE_MANAGER_CURRENT_TERM": term})
+    assert settings.effective_term_end_date == expected
+
+
+def test_blank_term_end_date_uses_seasonal_target() -> None:
+    settings = Settings.model_validate(
+        BASE
+        | {
+            "COURSE_MANAGER_CURRENT_TERM": "2027-spring",
+            "COURSE_MANAGER_TERM_END_DATE": "",
+        }
+    )
+    assert settings.effective_term_end_date == date(2027, 5, 31)
+
+
+def test_term_end_date_requires_a_current_term() -> None:
+    invalid = BASE | {"COURSE_MANAGER_TERM_END_DATE": "2027-05-31"}
     with pytest.raises(ValidationError):
         Settings.model_validate(invalid)
 

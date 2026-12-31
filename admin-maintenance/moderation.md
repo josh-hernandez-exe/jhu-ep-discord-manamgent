@@ -25,5 +25,6 @@
 ## Coverage target
 
 Moderators acknowledge reports as capacity permits. Routine catalogued course
-requests are automatic and have no volunteer response target. A 72-hour target
-applies only to exceptional `#bot-admin` verification of an unlisted course.
+requests are automatic and have no volunteer response target. Exceptional
+`#bot-admin` verification of an unlisted course is best effort; no source
+thread, bot, or community guide should promise a response time.

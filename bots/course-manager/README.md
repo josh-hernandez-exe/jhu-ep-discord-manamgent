@@ -1,7 +1,9 @@
 # Course Manager
 
-Course Manager is an optional, self-hosted Discord application. The launch
-server does not depend on it. Its MVP is deliberately narrow:
+Course Manager is the self-hosted implementation of the bot-owned course
+lifecycle. The server can be built without it, but routine course creation,
+restoration, and term archival should not be operated as a volunteer queue once
+the bot is deployed. Its MVP is deliberately narrow:
 
 - `/course info`
 - `/course request`
@@ -26,9 +28,13 @@ pending requests for its current term.
 The bot owns routine lifecycle operations when deployed with
 `COURSE_MANAGER_MUTATIONS_ENABLED=true`. Two distinct eligible requests
 automatically create or restore a course channel. A scheduled 15-minute worker
-automatically archives eligible channels at each configured official term end.
-Volunteers are required only for policy holds, permissions repair, and unusual
-catalogue corrections.
+evaluates all active managed course channels near the configured term close.
+The default archive target is May 31 for spring, August 31 for summer, and
+December 31 for fall; an operator can override a term's exact date. These are
+maintenance targets rather than public response guarantees.
+Human moderator action is limited to policy holds, permissions repair, and the
+exceptional catalogue case where a genuinely new course is absent from the
+reviewed EP snapshot.
 
 The checked-in catalogue covers 325 public EP course pages and includes title,
 program, direct source URL, next-offered term, and verification date. Full
@@ -81,14 +87,20 @@ Onboarding/Channels & Roles.
 
 ## Local setup
 
-Copy `.env.example` to `.env` and keep the bot token only in local/deployment
-secrets. Replace every ID placeholder with the exact production or sandbox
-value from the private live ledger.
+Copy `.env.example` to `.env` in this directory and keep the bot token only in
+local/deployment secrets. Replace every ID placeholder with the exact
+production or sandbox value from the private live ledger. The bot reads `.env`
+from its current working directory, so run the commands below from
+`bots/course-manager`.
 
 ```bash
 # Run from the repository root.
 uv sync --locked --all-packages
 uv run --frozen pytest -q
+cd bots/course-manager
+cp .env.example .env
+# Fill the values in .env.
+uv run --frozen jhu-ep-course-manager --check-config
 uv run --frozen jhu-ep-course-manager --sync-commands
 ```
 
@@ -201,10 +213,18 @@ sandbox permission or capacity proof has not passed, set it to `false` before
 deployment; the bot will report repair rather than silently fall back to
 volunteer approvals.
 
-Set `COURSE_MANAGER_CURRENT_TERM` and `COURSE_MANAGER_TERM_END_DATE` together.
-The explicit end date is loaded only as a bootstrap for an uninitialized
-database or to update that same persisted term. A later `/term set` remains
-authoritative after restart.
+Set `COURSE_MANAGER_CURRENT_TERM` to bootstrap an uninitialized database.
+`COURSE_MANAGER_TERM_END_DATE` is optional: leaving it blank uses the May 31,
+August 31, or December 31 seasonal target. An explicit configured date updates
+only that same persisted term. A later `/term set` remains authoritative after
+restart.
+
+Before a Discord connection, validate the local environment without exposing
+the token:
+
+```bash
+uv run --frozen jhu-ep-course-manager --check-config
+```
 
 At startup and every 24 hours, the bot applies documented retention: resolved
 requests age out after 90 days, resolved operations/audit after 180 days, and

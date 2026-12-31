@@ -21,7 +21,7 @@ from .catalog import (
     load_catalog,
     normalize_course_code,
 )
-from .config import Settings, get_settings
+from .config import Settings, get_settings, term_archive_target
 from .errors import CourseManagerError, ErrorCode
 from .lifecycle import CourseSnapshot, preview_term_close
 from .storage import CourseRecord, OperationClaim, Storage
@@ -583,9 +583,14 @@ class TermGroup(app_commands.Group):
     @app_commands.command(name="set", description="Set the current open term")
     @app_commands.describe(
         name="Term in YYYY-spring, YYYY-summer, or YYYY-fall format",
-        end_date="Official term end date in YYYY-MM-DD format",
+        end_date="Optional planned archive date; defaults to month end",
     )
-    async def set_term(self, interaction: discord.Interaction, name: str, end_date: str) -> None:
+    async def set_term(
+        self,
+        interaction: discord.Interaction,
+        name: str,
+        end_date: str | None = None,
+    ) -> None:
         try:
             member, _ = self.cog.require_member(interaction)
             if not _is_mod(member, self.cog.settings):
@@ -599,18 +604,23 @@ class TermGroup(app_commands.Group):
                     ErrorCode.TERM_NOT_OPEN,
                     "term must follow YYYY-spring, YYYY-summer, or YYYY-fall",
                 )
-            try:
-                parsed_end_date = date.fromisoformat(end_date)
-            except ValueError as exc:
-                raise CourseManagerError(
-                    ErrorCode.TERM_NOT_OPEN, "end_date must be a real YYYY-MM-DD date"
-                ) from exc
+            if end_date is None:
+                parsed_end_date = term_archive_target(term)
+            else:
+                try:
+                    parsed_end_date = date.fromisoformat(end_date)
+                except ValueError as exc:
+                    raise CourseManagerError(
+                        ErrorCode.TERM_NOT_OPEN,
+                        "end_date must be a real YYYY-MM-DD date",
+                    ) from exc
             await interaction.response.defer(ephemeral=True, thinking=True)
             await self.cog.storage.set_current_term(
                 self.cog.settings.guild_id, term, parsed_end_date
             )
             await interaction.followup.send(
-                f"Current term set to {term}; automatic archive date {end_date}.",
+                f"Current term set to {term}; planned automatic archive target "
+                f"{parsed_end_date.isoformat()}. The target can be adjusted.",
                 ephemeral=True,
             )
         except CourseManagerError as exc:
@@ -1003,14 +1013,14 @@ class CourseManagerBot(discord.Client):
                 await self.storage.set_current_term(
                     self.settings.guild_id,
                     self.settings.current_term,
-                    self.settings.term_end_date,
+                    self.settings.effective_term_end_date,
                 )
             else:
                 if persisted_term == self.settings.current_term:
                     await self.storage.set_current_term(
                         self.settings.guild_id,
                         persisted_term,
-                        self.settings.term_end_date,
+                        self.settings.effective_term_end_date,
                     )
                 else:
                     log.warning(
@@ -1059,6 +1069,17 @@ def main() -> None:
         stream=sys.stdout,
     )
     settings = get_settings()
+    if "--check-config" in sys.argv:
+        catalogue = load_catalog(settings.catalog_path)
+        target = settings.effective_term_end_date
+        print(
+            "Course Manager config is valid: "
+            f"{len(catalogue)} catalogue entries; "
+            f"term={settings.current_term or 'unset'}; "
+            f"archive_target={target.isoformat() if target else 'unset'}; "
+            f"mutations_enabled={str(settings.mutations_enabled).lower()}"
+        )
+        return
     bot = CourseManagerBot(settings)
 
     @bot.event

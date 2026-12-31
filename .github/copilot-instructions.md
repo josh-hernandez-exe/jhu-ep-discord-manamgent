@@ -2,8 +2,8 @@
 
 ## Purpose
 
-This repository supports the unofficial, student-run JHU EP community Discord
-server. It contains reproducible server design, privacy-conscious migration
+This repository supports the unofficial, student-and-alumni-run JHU EP
+community Discord server. It contains reproducible server design, privacy-conscious migration
 tooling, free/self-hosted bot code, and operator runbooks. It must not contain
 private Discord conversations, member exports, invite links, bot tokens, or
 environment-specific identifiers.

@@ -3,7 +3,7 @@
 ## Build order
 
 1. Create the server from a personal account and name it clearly as
-   unofficial and student-run.
+   unofficial and student-and-alumni-run.
 2. Create Admin, Moderator, Faculty, affiliation, 15 program, and Archive
    Access roles.
 3. Set role permissions before inviting reviewers.

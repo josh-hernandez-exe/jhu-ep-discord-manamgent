@@ -6,7 +6,8 @@ dated assumptions in the private planning material.
 ## 1. Establish control
 
 - [x] Confirm the request to build an independent replacement.
-- [x] Create a replacement server with an unofficial, student-run identity.
+- [x] Create a replacement server with an unofficial, student-and-alumni-run
+  identity.
 - [x] Send a seven-day, ten-use review invite only to the private legacy
   moderator discussion.
 - [ ] Record acceptance of owner, two Admin backups, and at least two moderator
@@ -73,17 +74,21 @@ dated assumptions in the private planning material.
   the tooling intentionally does not scrape or summarize Discord history.
 - [ ] Deploy the approved summary site only after a real public manifest,
   public base URL, repository release review, and Pages configuration.
-- [ ] Reword the live `course-requests` pinned guide to point to
-  `/course request`, the two-request threshold, and automatic term archival
-  when Discord browser access is available.
+- [ ] Reword the live `course-requests` pinned guide from
+  `creation/course-request-guide.md`: `/course request`, the two-request
+  threshold, persistent restore, and approximate May/August/December archive
+  targets when Discord browser access is available.
+- [ ] Update the live server description/name to say `student-and-alumni-run`
+  and make clear that faculty participation is welcome but not required.
 - [ ] Test all links with a second existing legacy member and a newcomer.
 
-## 5. Staff and faculty participation
+## 5. Staffing and optional faculty participation
 
 - [x] Create a restricted review invite with a named seven-day/ten-use limit
   and send it to the private moderator discussion.
 - [ ] Obtain replies from existing moderators and complete their assignments.
 - [ ] Invite willing faculty members for manual Faculty verification.
+- Faculty participation is welcome but is not a launch gate.
 - [ ] Assign at least two Admins and at least two Moderators.
 - [ ] Run moderation and manual course archive/restore exercises with a backup
   operator.
@@ -92,6 +97,8 @@ dated assumptions in the private planning material.
 
 - [x] Choose and implement an autonomous, bot-owned course lifecycle with a
   manual fallback only for outages and repair.
+- [x] Add a gitignored local Course Manager env template with the known guild
+  and bot channel IDs; verify the 2027-spring May 31 target offline.
 - [x] Register the **JHU EP Course Manager** Discord application.
 - [x] Create the separate **JHU EP Migration Bot** application for the
   replacement-server publisher, as reported by the account holder.
@@ -105,6 +112,8 @@ dated assumptions in the private planning material.
   create/sync and complete inventory spike passes in a sandbox.
 - [ ] Deploy only on an approved always-on host with encrypted backups and a
   second operator.
+- [ ] Fill the private bot token, role IDs, and course category IDs in the
+  local/deployment env, then run the live non-admin connection drill.
 - [ ] Configure the Migration Bot with one exact destination-channel map and a
   reviewed read-only manifest, then run the sandbox publish/update/repair drill.
 - [ ] Rehearse restart recovery, an operation marked `needs_repair`, and a
@@ -150,7 +159,7 @@ dated assumptions in the private planning material.
 ## Verification completed
 
 - 19 migration toolkit tests pass.
-- 42 pytest tests pass across Course Manager and Migration Bot.
+- 49 pytest tests pass across Course Manager and Migration Bot.
 - The checked-in 325-course EP catalogue exactly reproduces from the reviewed
   public-browser export and preserves direct official description links.
 - The **JHU EP Course Manager** application was created with no privileged

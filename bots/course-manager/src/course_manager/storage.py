@@ -504,15 +504,22 @@ class Storage:
         return tuple(str(row["user_id"]) for row in rows)
 
     async def managed_courses_for_term(self, guild_id: str, term: str) -> list[ManagedCourse]:
-        """Return durable lifecycle state for a term close."""
+        """Return all active or term-associated lifecycle state for a close."""
         async with self._db().execute(
             """
             SELECT c.code, c.title, c.program, c.channel_id, c.status,
                    c.keep, c.moderation_hold
             FROM courses c
-            JOIN course_terms ct
-              ON ct.guild_id = c.guild_id AND ct.code = c.code
-            WHERE c.guild_id = ? AND ct.term = ?
+            WHERE c.guild_id = ?
+              AND (
+                c.status IN ('active', 'needs_repair')
+                OR EXISTS (
+                  SELECT 1 FROM course_terms ct
+                  WHERE ct.guild_id = c.guild_id
+                    AND ct.code = c.code
+                    AND ct.term = ?
+                )
+              )
             ORDER BY c.code
             """,
             (guild_id, term),

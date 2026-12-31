@@ -17,7 +17,7 @@ activity.
 | C09 | AutoMod | Mention and spam filters work without blocking a normal migration invite or concept-help request |
 | C10 | Voice | Join, limits, screen share, and voice text permissions work |
 | C11 | Moderator | Reports, holds, and repair operations work without Admin |
-| C12 | Bot archive/restore | Two requests create/restore automatically; term end archives the same ID/history; no volunteer approval |
+| C12 | Bot archive/restore | Two requests create/restore automatically; one persistent channel keeps the same ID/history; seasonal close target archives all eligible active managed courses without routine moderator approval |
 | C13 | Legacy links | An old member and a newcomer receive accurate access guidance |
 | C14 | Invite | Join lands in `welcome`; an Admin can revoke and replace it |
 | C15 | Resources | At least eight reviewed, original, useful public resources are published |
@@ -30,3 +30,7 @@ activity.
 
 A failed privacy or access test blocks public release. A failed date moves the
 schedule, not the controls.
+
+When no faculty member has joined, mark C05 not applicable rather than delaying
+launch for a faculty role holder. Current students or alumni may operate the
+community; faculty involvement remains optional.

@@ -102,7 +102,7 @@ def _index_page(manifest: dict[str, Any], cards: list[str], *, base_url: str) ->
 </head>
 <body>
   <header>
-    <p class="eyebrow">Unofficial student-run community</p>
+    <p class="eyebrow">Unofficial student-and-alumni-run community</p>
     <h1>{name} reference guides</h1>
     <p>These are original public summaries. They are not imported Discord transcripts.</p>
   </header>
