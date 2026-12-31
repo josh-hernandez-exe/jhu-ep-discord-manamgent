@@ -41,6 +41,8 @@ dated assumptions in the private planning material.
 - [x] Implement and test the self-hosted Course Manager.
 - [x] Add CI and docs synchronization checks.
 - [x] Add a deterministic original EP server mark and its source generator.
+- [x] Split the implementation into focused Conventional Commits and push
+  `main` to the private origin.
 - [ ] Run Docker Compose validation on a host with the Docker CLI; the current
   dev container does not provide it, while the exact check is configured in CI.
 
@@ -55,6 +57,9 @@ dated assumptions in the private planning material.
   attachments, avatars, or message history.
 - [x] Add a manually curated `conversation-guide` schema for searchable
   summaries that point to the start of selected public legacy discussions.
+- [ ] Reword the live `course-requests` pinned guide to point to
+  `/course request`, the two-request threshold, and automatic term archival
+  when Discord browser access is available.
 - [ ] Populate approved program-channel backreferences after moderator review;
   the tooling intentionally does not scrape or summarize Discord history.
 - [ ] Test all links with a second existing legacy member and a newcomer.
