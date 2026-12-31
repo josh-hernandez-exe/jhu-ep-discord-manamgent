@@ -118,6 +118,113 @@ async def test_active_course_term_interest_is_idempotent(tmp_path: Path) -> None
 
 
 @pytest.mark.asyncio
+async def test_unlisted_course_review_approves_or_rejects_pending_demand(
+    tmp_path: Path,
+) -> None:
+    async with Storage(tmp_path / "test.sqlite") as storage:
+        guild_id = "1" * 18
+        term = "2027-spring"
+        code = "999.999"
+        await storage.set_current_term(guild_id, term)
+        for user_id in ("2" * 18, "3" * 18):
+            await storage.record_request(
+                guild_id=guild_id,
+                user_id=user_id,
+                code=code,
+                title="Newly Offered Systems Course",
+                program="Other",
+                term=term,
+                daily_limit=3,
+                kind="new",
+            )
+
+        review = await storage.review_unlisted_course(
+            guild_id=guild_id,
+            code=code,
+            term=term,
+            decision="approved",
+            title="Newly Offered Systems Course",
+            program="Systems Engineering",
+            source_url="https://ep.jhu.edu/courses/",
+            actor_id="4" * 18,
+            reason="Verified by SIS for Spring 2027",
+        )
+        approved = await storage.approved_catalog_reviews(guild_id)
+        assert review.decision == "approved"
+        assert [(item.code, item.title) for item in approved] == [
+            (code, "Newly Offered Systems Course")
+        ]
+
+        await storage.review_unlisted_course(
+            guild_id=guild_id,
+            code=code,
+            term=term,
+            decision="rejected",
+            title=review.title,
+            program=review.program,
+            source_url=review.source_url,
+            actor_id="4" * 18,
+            reason="Not offered in the verified current term",
+        )
+        assert await storage.pending_requester_ids(guild_id, code, term) == ()
+        assert await storage.catalog_review(guild_id, code, term) is not None
+
+
+@pytest.mark.asyncio
+async def test_catalog_review_retention_preserves_approval_but_removes_actor(
+    tmp_path: Path,
+) -> None:
+    async with Storage(tmp_path / "test.sqlite") as storage:
+        guild_id = "1" * 18
+        term = "2027-spring"
+        code = "999.999"
+        await storage.set_current_term(guild_id, term)
+        await storage.record_request(
+            guild_id=guild_id,
+            user_id="2" * 18,
+            code=code,
+            title="Newly Offered Systems Course",
+            program="Other",
+            term=term,
+            daily_limit=3,
+            kind="new",
+        )
+        await storage.review_unlisted_course(
+            guild_id=guild_id,
+            code=code,
+            term=term,
+            decision="approved",
+            title="Newly Offered Systems Course",
+            program="Systems Engineering",
+            source_url="https://ep.jhu.edu/courses/",
+            actor_id="4" * 18,
+            reason="Verified in the public course directory",
+        )
+        old = (
+            (datetime.now(UTC) - timedelta(days=181))
+            .replace(microsecond=0)
+            .isoformat()
+            .replace("+00:00", "Z")
+        )
+        await storage._db().execute(
+            """
+            UPDATE course_catalog_reviews
+            SET created_at = ?, updated_at = ?
+            WHERE guild_id = ? AND code = ? AND term = ?
+            """,
+            (old, old, guild_id, code, term),
+        )
+        await storage._db().commit()
+
+        await storage.apply_retention()
+
+        review = await storage.catalog_review(guild_id, code, term)
+        assert review is not None
+        assert review.reviewed_by is None
+        assert review.decision == "approved"
+
+
+@pytest.mark.asyncio
 async def test_moderator_can_set_and_clear_exceptional_course_policy(
     tmp_path: Path,
 ) -> None:

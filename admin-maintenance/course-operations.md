@@ -14,6 +14,15 @@
 6. The bot records a durable operation ID. Volunteers do not approve routine
    creation or restoration.
 
+For a genuinely new code absent from the 325-course public catalogue, the
+requester includes the official title. The first request records durable
+intent; the second eligible request sends one no-mention alert to private
+`#bot-admin`. A Moderator verifies the course in an authenticated JHU source,
+then runs `/course approve` or `/course reject` in that channel. Approval adds a
+durable catalogue exception and, when threshold demand is already present,
+creates the channel immediately. Rejection closes the current term's pending
+requests without granting a channel.
+
 The request threshold limits unused-channel growth. A Moderator can use
 `/course policy` for an exceptional `keep-active` or `hold`, and `clear` it when
 resolved. Routine requests do not depend on that role.

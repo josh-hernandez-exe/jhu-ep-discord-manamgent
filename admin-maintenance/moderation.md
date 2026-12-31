@@ -24,6 +24,6 @@
 
 ## Coverage target
 
-Moderators acknowledge reports as capacity permits. A 72-hour course-request
-target is an operational goal for volunteers, not a guarantee or service-level
-agreement.
+Moderators acknowledge reports as capacity permits. Routine catalogued course
+requests are automatic and have no volunteer response target. A 72-hour target
+applies only to exceptional `#bot-admin` verification of an unlisted course.

@@ -1,2 +1,326 @@
-code,title,program,source_url,verified_on
-535.641,Mathematical Methods for Engineers,Applied and Computational Mathematics,https://e-catalogue.jhu.edu/engineering/engineering-professionals/,2026-12-31
+code,title,program,source_url,verified_on,next_offered
+180.607,Climate Change and Public Health,Environmental Engineering,https://ep.jhu.edu/courses/180607-climate-change-and-public-health/,2026-12-31,TBD
+182.615,Airborne Particles,Other,https://ep.jhu.edu/courses/182615-airborne-particles/,2026-12-31,TBD
+188.682,A Built Environment for a Healthy and Sustainable Future,Environmental Engineering,https://ep.jhu.edu/courses/188682-a-built-environment-for-a-healthy-and-sustainable-future/,2026-12-31,TBD
+410.601,Biochemistry,Other,https://ep.jhu.edu/courses/410601-biochemistry/,2026-12-31,TBD
+410.603,Advanced Cell Biology I,Other,https://ep.jhu.edu/courses/410603-advanced-cell-biology-i/,2026-12-31,TBD
+410.645,Biostatistics,Other,https://ep.jhu.edu/courses/410645-biostatistics/,2026-12-31,TBD
+425.636,Emerging Energy Technologies and Applications,Other,https://ep.jhu.edu/courses/425636-emerging-energy-technologies-and-applications/,2026-12-31,TBD
+470.743,Data Mining and Predictive Analytics,Other,https://ep.jhu.edu/courses/470743-data-mining-and-predictive-analytics/,2026-12-31,TBD
+470.758,Data-Driven Campaigns and Elections,Other,https://ep.jhu.edu/courses/470758-data-driven-campaigns-and-elections/,2026-12-31,TBD
+515.605,"Electrical, Optical and Magnetic Properties",Materials Science and Engineering,https://ep.jhu.edu/courses/515605-electrical-optical-and-magnetic-properties/,2026-12-31,TBD
+515.611,Computational Molecular Dynamics,Materials Science and Engineering,https://ep.jhu.edu/courses/515611-computational-molecular-dynamics/,2026-12-31,Spring 2027
+515.623,Biocompatibility Considerations of Biomaterials,Materials Science and Engineering,https://ep.jhu.edu/courses/515623-biocompatibility-considerations-of-biomaterials/,2026-12-31,Spring 2027
+515.624,Applications of Biomaterials,Materials Science and Engineering,https://ep.jhu.edu/courses/515624-applications-of-biomaterials/,2026-12-31,TBD
+515.627,Chemistry of Nanomaterials,Materials Science and Engineering,https://ep.jhu.edu/courses/515627-chemistry-of-nanomaterials/,2026-12-31,TBD
+515.636,Chemical Synthesis and Processing of Advanced Materials,Materials Science and Engineering,https://ep.jhu.edu/courses/515636-chemical-synthesis-and-processing-of-advanced-materials/,2026-12-31,Spring 2027
+515.646,Artificial Intelligence Methods for Materials Science,Materials Science and Engineering,https://ep.jhu.edu/courses/515646-artificial-intelligence-methods-for-materials-science/,2026-12-31,Spring 2027
+515.658,Design for Additive Manufacturing,Materials Science and Engineering,https://ep.jhu.edu/courses/515658-design-for-additive-manufacturing/,2026-12-31,TBD
+520.772,Advanced Integrated Circuits,Other,https://ep.jhu.edu/courses/520772-advanced-integrated-circuits/,2026-12-31,TBD
+525.201,"Circuits, Devices and Fields",Electrical and Computer Engineering,https://ep.jhu.edu/courses/525201-circuits-devices-and-fields/,2026-12-31,Spring 2027
+525.603,Advanced Topics in Optical Medical Imaging,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525603-advanced-topics-in-optical-medical-imaging/,2026-12-31,TBD
+525.606,Electronic Materials,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525606-electronic-materials/,2026-12-31,Spring 2027
+525.609,Continuous Control Systems,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525609-continuous-control-systems/,2026-12-31,Spring 2027
+525.612,Computer Architecture,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525612-computer-architecture/,2026-12-31,Spring 2027
+525.616,Communication Systems Engineering,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525616-communication-systems-engineering/,2026-12-31,Spring 2027
+525.617,Computation for Engineers,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525617-computation-for-engineers/,2026-12-31,Spring 2027
+525.618,Antenna Systems,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525618-antenna-systems/,2026-12-31,Spring 2027
+525.620,Electromagnetic Transmission Systems,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525620-electromagnetic-transmission-systems/,2026-12-31,TBD
+525.624,Analog Electronic Circuit Design,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525624-analog-electronic-circuit-design/,2026-12-31,Spring 2027
+525.627,Digital Signal Processing,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525627-digital-signal-processing/,2026-12-31,Spring 2027
+525.628,Compressed Sensing and Sparse Recovery,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525628-compressed-sensing-and-sparse-recovery/,2026-12-31,Spring 2027
+525.629,Discrete-Time Control Systems,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525629-discrete-time-control-systems/,2026-12-31,Spring 2027
+525.630,Digital Signal Processing Lab,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525630-digital-signal-processing-lab/,2026-12-31,TBD
+525.631,Adaptive Signal Processing,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525631-adaptive-signal-processing/,2026-12-31,Spring 2027
+525.641,Computer and Data Communication Networks I,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525641-computer-and-data-communication-networks-i/,2026-12-31,Spring 2027
+525.647,Decentralized Control and Consensus in Multi-Agent Systems,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525647-decentralized-control-and-consensus-in-multi-agent-systems/,2026-12-31,TBD
+525.652,Electric Machines and Control for Electrification,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525652-electric-machines-and-control-for-electrification/,2026-12-31,Spring 2027
+525.654,Communications Circuits Lab,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525654-communications-circuits-lab/,2026-12-31,Spring 2027
+525.655,Audio Signal Processing,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525655-audio-signal-processing/,2026-12-31,Spring 2027
+525.656,Antenna Design for Space Systems,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525656-antenna-design-for-space-systems/,2026-12-31,Spring 2027
+525.658,Digital VLSI System Design,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525658-digital-vlsi-system-design/,2026-12-31,TBD
+525.664,AC Electric Machinery Fundamentals,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525664-ac-electric-machinery-fundamentals/,2026-12-31,TBD
+525.668,Computational Imaging,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525668-computational-imaging/,2026-12-31,TBD
+525.671,Deep Learning and Generative Artificial Intelligence,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525671-deep-learning-and-generative-artificial-intelligence/,2026-12-31,Spring 2027
+525.712,Advanced Computer Architecture,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525712-advanced-computer-architecture/,2026-12-31,Spring 2027
+525.716,AI Acceleration Architectures: GPU-to-FPGA Deployment Flow,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525716-ai-acceleration-architectures-gpu-to-fpga-deployment-flow/,2026-12-31,TBD
+525.721,Advanced Digital Signal Processing,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525721-advanced-digital-signal-processing/,2026-12-31,Spring 2027
+525.726,Applications of Power Electronics Design,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525726-applications-of-power-electronics-design/,2026-12-31,Spring 2027
+525.727,Advanced Power Electronics,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525727-advanced-power-electronics/,2026-12-31,Spring 2027
+525.728,Detection & Estimation Theory,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525728-detection-estimation-theory/,2026-12-31,Spring 2027
+525.730,Advanced Nonlinear Estimation with Aerospace Target Tracking Applications,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525730-advanced-nonlinear-estimation-with-aerospace-target-tracking-applications/,2026-12-31,TBD
+525.732,Advanced Analog Electronic Circuit Design,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525732-advanced-analog-electronic-circuit-design/,2026-12-31,Spring 2027
+525.733,Deep Learning for Computer Vision,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525733-deep-learning-for-computer-vision/,2026-12-31,Spring 2027
+525.738,Advanced Antenna Systems,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525738-advanced-antenna-systems/,2026-12-31,TBD
+525.743,Embedded Systems Development Lab,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525743-embedded-systems-development-lab/,2026-12-31,Spring 2027
+525.745,Applied Kalman Filtering,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525745-applied-kalman-filtering/,2026-12-31,Spring 2027
+525.752,Digital Receiver Synchronization Techniques,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525752-digital-receiver-synchronization-techniques/,2026-12-31,Spring 2027
+525.763,Advanced Linear and Nonlinear Estimation,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525763-advanced-linear-and-nonlinear-estimation/,2026-12-31,Spring 2027
+525.777,Control System Design Methods,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525777-control-system-design-methods/,2026-12-31,TBD
+525.778,"Design for Reliability, Testability, and Quality Assurance",Electrical and Computer Engineering,https://ep.jhu.edu/courses/525778-design-for-reliability-testability-and-quality-assurance/,2026-12-31,TBD
+525.789,Advanced Satellite Communications,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525789-advanced-satellite-communications/,2026-12-31,Spring 2027
+525.793,Advanced Communication Systems,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525793-advanced-communication-systems/,2026-12-31,TBD
+525.797,Advanced Fiber Optic Laboratory,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525797-advanced-fiber-optic-laboratory/,2026-12-31,Spring 2027
+525.803,Electrical and Computer Engineering Thesis,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525803-electrical-and-computer-engineering-thesis/,2026-12-31,TBD
+525.804,Electrical and Computer Engineering Thesis,Electrical and Computer Engineering,https://ep.jhu.edu/courses/525804-electrical-and-computer-engineering-thesis/,2026-12-31,TBD
+530.603,Applied Optimal Control,Other,https://ep.jhu.edu/courses/530603-applied-optimal-control/,2026-12-31,TBD
+535.603,Applied Optimal Control,Mechanical Engineering,https://ep.jhu.edu/courses/535603-applied-optimal-control/,2026-12-31,TBD
+535.606,Advanced Strength Of Materials,Mechanical Engineering,https://ep.jhu.edu/courses/535606-advanced-strength-of-materials/,2026-12-31,TBD
+535.610,Computational Methods of Analysis,Mechanical Engineering,https://ep.jhu.edu/courses/535610-computational-methods-of-analysis/,2026-12-31,Spring 2027
+535.627,Computer-Aided Design,Mechanical Engineering,https://ep.jhu.edu/courses/535627-computer-aided-design/,2026-12-31,Spring 2027
+535.628,Computer-Integrated Design and Manufacturing,Mechanical Engineering,https://ep.jhu.edu/courses/535628-computer-integrated-design-and-manufacturing/,2026-12-31,Spring 2027
+535.632,Applied Finite Elements,Mechanical Engineering,https://ep.jhu.edu/courses/535632-applied-finite-elements/,2026-12-31,Spring 2027
+535.634,Applied Heat Transfer,Mechanical Engineering,https://ep.jhu.edu/courses/535634-applied-heat-transfer/,2026-12-31,TBD
+535.639,Aerospace Materials,Mechanical Engineering,https://ep.jhu.edu/courses/535639-aerospace-materials/,2026-12-31,Spring 2027
+535.642,Control Systems for Mechanical Engineering Applications,Mechanical Engineering,https://ep.jhu.edu/courses/535642-control-systems-for-mechanical-engineering-applications/,2026-12-31,TBD
+535.645,Digital Control and Systems Applications,Mechanical Engineering,https://ep.jhu.edu/courses/535645-digital-control-and-systems-applications/,2026-12-31,TBD
+535.661,Biofluid Mechanics,Mechanical Engineering,https://ep.jhu.edu/courses/535661-biofluid-mechanics/,2026-12-31,TBD
+535.662,Energy and Environment,Mechanical Engineering,https://ep.jhu.edu/courses/535662-energy-and-environment/,2026-12-31,Spring 2027
+535.663,Biosolid Mechanics,Mechanical Engineering,https://ep.jhu.edu/courses/535663-biosolid-mechanics/,2026-12-31,Spring 2027
+535.667,Biomechanics of Human Movement,Mechanical Engineering,https://ep.jhu.edu/courses/535667-biomechanics-of-human-movement/,2026-12-31,TBD
+535.670,Advanced Aerodynamics,Mechanical Engineering,https://ep.jhu.edu/courses/535670-advanced-aerodynamics/,2026-12-31,TBD
+535.671,"Aerospace Materials, Structures and Design",Mechanical Engineering,https://ep.jhu.edu/courses/535671-aerospace-materials-structures-and-design/,2026-12-31,TBD
+535.672,Advanced Manufacturing Systems,Mechanical Engineering,https://ep.jhu.edu/courses/535672-advanced-manufacturing-systems/,2026-12-31,TBD
+535.681,Design and Analysis of Experiments,Mechanical Engineering,https://ep.jhu.edu/courses/535681-design-and-analysis-of-experiments/,2026-12-31,TBD
+535.710,Engineering Disasters,Mechanical Engineering,https://ep.jhu.edu/courses/535710-engineering-disasters/,2026-12-31,TBD
+535.721,Advanced Composite Materials & Manufacturing Processes,Mechanical Engineering,https://ep.jhu.edu/courses/535721-advanced-composite-materials-manufacturing-processes/,2026-12-31,Spring 2027
+535.724,Dynamics of Robots and Spacecraft,Mechanical Engineering,https://ep.jhu.edu/courses/535724-dynamics-of-robots-and-spacecraft/,2026-12-31,Spring 2027
+535.731,Engineering Materials: Properties and Selection,Mechanical Engineering,https://ep.jhu.edu/courses/535731-engineering-materials-properties-and-selection/,2026-12-31,Spring 2027
+535.735,Computational Fluid Dynamics,Mechanical Engineering,https://ep.jhu.edu/courses/535735-computational-fluid-dynamics/,2026-12-31,TBD
+535.742,Applied Machine Learning for Mechanical Engineers,Mechanical Engineering,https://ep.jhu.edu/courses/535742-applied-machine-learning-for-mechanical-engineers/,2026-12-31,Spring 2027
+535.744,AI for Mechanical Materials Design,Mechanical Engineering,https://ep.jhu.edu/courses/535744-ai-for-mechanical-materials-design/,2026-12-31,Spring 2027
+535.745,Advanced Reinforcement Learning for Autonomous and Robotic Systems,Mechanical Engineering,https://ep.jhu.edu/courses/535745-advanced-reinforcement-learning-for-autonomous-and-robotic-systems/,2026-12-31,TBD
+535.750,Biomechanics of the cell: From nano- and micro-mechanics to cell organization and function,Mechanical Engineering,https://ep.jhu.edu/courses/535750-biomechanics-of-the-cell-from-nano-and-micro-mechanics-to-cell-organization-and-function/,2026-12-31,TBD
+535.751,Aircraft Design,Mechanical Engineering,https://ep.jhu.edu/courses/535751-aircraft-design/,2026-12-31,TBD
+535.752,Advanced Flight Dynamics and Control of Aerospace Vehicles,Mechanical Engineering,https://ep.jhu.edu/courses/535752-advanced-flight-dynamics-and-control-of-aerospace-vehicles/,2026-12-31,TBD
+535.763,Aerospace Propulsion,Mechanical Engineering,https://ep.jhu.edu/courses/535763-aerospace-propulsion/,2026-12-31,Spring 2027
+535.773,Acoustical Oceanography,Mechanical Engineering,https://ep.jhu.edu/courses/535773-acoustical-oceanography/,2026-12-31,TBD
+540.403,Colloids and Nanoparticles,Other,https://ep.jhu.edu/courses/540403-colloids-and-nanoparticles/,2026-12-31,TBD
+540.439,Advanced Topics in Pharmacokinetics and Pharmacodynamics I,Other,https://ep.jhu.edu/courses/540439-advanced-topics-in-pharmacokinetics-and-pharmacodynamics-i/,2026-12-31,TBD
+545.203,Engineering Thermodynamics,Chemical and Biomolecular Engineering,https://ep.jhu.edu/courses/545203-engineering-thermodynamics/,2026-12-31,TBD
+545.204,Applied Physical Chemistry,Chemical and Biomolecular Engineering,https://ep.jhu.edu/courses/545204-applied-physical-chemistry/,2026-12-31,TBD
+545.603,Colloids and Nanoparticles,Chemical and Biomolecular Engineering,https://ep.jhu.edu/courses/545603-colloids-and-nanoparticles/,2026-12-31,TBD
+545.606,Chemical & Biomolecular Separation,Chemical and Biomolecular Engineering,https://ep.jhu.edu/courses/545606-chemical-biomolecular-separation/,2026-12-31,TBD
+545.614,Computational Protein Structure Prediction and Design,Chemical and Biomolecular Engineering,https://ep.jhu.edu/courses/545614-computational-protein-structure-prediction-and-design/,2026-12-31,TBD
+545.637,Application of Molecular Evolution to Biotechnology,Chemical and Biomolecular Engineering,https://ep.jhu.edu/courses/545637-application-of-molecular-evolution-to-biotechnology/,2026-12-31,TBD
+545.639,Advanced Topics in Pharmacokinetics and Pharmacodynamics,Chemical and Biomolecular Engineering,https://ep.jhu.edu/courses/545639-advanced-topics-in-pharmacokinetics-and-pharmacodynamics/,2026-12-31,TBD
+545.652,Advanced Transport Phenomena,Chemical and Biomolecular Engineering,https://ep.jhu.edu/courses/545652-advanced-transport-phenomena/,2026-12-31,TBD
+545.665,Engineering Principles of Drug Delivery,Chemical and Biomolecular Engineering,https://ep.jhu.edu/courses/545665-engineering-principles-of-drug-delivery/,2026-12-31,TBD
+545.671,Advanced Thermodynamics in Practice,Chemical and Biomolecular Engineering,https://ep.jhu.edu/courses/545671-advanced-thermodynamics-in-practice/,2026-12-31,TBD
+545.673,Advanced Chemical Reaction Engineering in Practice,Chemical and Biomolecular Engineering,https://ep.jhu.edu/courses/545673-advanced-chemical-reaction-engineering-in-practice/,2026-12-31,TBD
+545.691,Chemical Engineering Modeling and Design for Graduate Students,Chemical and Biomolecular Engineering,https://ep.jhu.edu/courses/545691-chemical-engineering-modeling-and-design-for-graduate-students/,2026-12-31,TBD
+565.608,BIM Applications in Civil Engineering,Civil Engineering,https://ep.jhu.edu/courses/565608-bim-applications-in-civil-engineering/,2026-12-31,TBD
+565.616,Applied Finite Element Methods,Civil Engineering,https://ep.jhu.edu/courses/565616-applied-finite-element-methods/,2026-12-31,Spring 2027
+565.619,Advanced Structural Analysis,Civil Engineering,https://ep.jhu.edu/courses/565619-advanced-structural-analysis/,2026-12-31,TBD
+565.620,Advanced Steel Design,Civil Engineering,https://ep.jhu.edu/courses/565620-advanced-steel-design/,2026-12-31,TBD
+565.622,Advanced Reinforced Concrete Design,Civil Engineering,https://ep.jhu.edu/courses/565622-advanced-reinforced-concrete-design/,2026-12-31,Spring 2027
+565.623,Bridge Design and Evaluation,Civil Engineering,https://ep.jhu.edu/courses/565623-bridge-design-and-evaluation/,2026-12-31,TBD
+565.625,Cold-Formed Steel Design,Civil Engineering,https://ep.jhu.edu/courses/565625-cold-formed-steel-design/,2026-12-31,TBD
+565.626,Design of Wood Structures,Civil Engineering,https://ep.jhu.edu/courses/565626-design-of-wood-structures/,2026-12-31,TBD
+565.664,Advanced Foundation Design,Civil Engineering,https://ep.jhu.edu/courses/565664-advanced-foundation-design/,2026-12-31,TBD
+565.682,Design of Ocean Structures,Civil Engineering,https://ep.jhu.edu/courses/565682-design-of-ocean-structures/,2026-12-31,TBD
+565.716,Artificial Intelligence in Civil Engineering Applications,Civil Engineering,https://ep.jhu.edu/courses/565716-artificial-intelligence-in-civil-engineering-applications/,2026-12-31,Spring 2027
+565.732,Earthquake Engineering,Civil Engineering,https://ep.jhu.edu/courses/565732-earthquake-engineering/,2026-12-31,TBD
+575.611,Economic Foundations for Public Decision Making,Environmental Planning and Management,https://ep.jhu.edu/courses/575611-economic-foundations-for-public-decision-making/,2026-12-31,TBD
+575.615,Ecology,Environmental Engineering and Science,https://ep.jhu.edu/courses/575615-ecology/,2026-12-31,TBD
+575.628,Business Law For Engineers,Environmental Planning and Management,https://ep.jhu.edu/courses/575628-business-law-for-engineers/,2026-12-31,TBD
+575.643,Chemistry of Aqueous Systems,Environmental Engineering and Science,https://ep.jhu.edu/courses/575643-chemistry-of-aqueous-systems/,2026-12-31,TBD
+575.704,Applied Statistical Analysis and Design of Experiments for Environmental Applications,Environmental Engineering and Science,https://ep.jhu.edu/courses/575704-applied-statistical-analysis-and-design-of-experiments-for-environmental-applications/,2026-12-31,TBD
+575.706,Biological Processes for Water & Wastewater Treatment,Environmental Engineering,https://ep.jhu.edu/courses/575706-biological-processes-for-water-wastewater-treatment/,2026-12-31,TBD
+575.711,Climate Change and Global Environmental Sustainability,"Climate, Energy, and Environmental Sustainability",https://ep.jhu.edu/courses/575711-climate-change-and-global-environmental-sustainability/,2026-12-31,Spring 2027
+575.721,Air Quality Control Technologies,"Climate, Energy, and Environmental Sustainability",https://ep.jhu.edu/courses/575721-air-quality-control-technologies/,2026-12-31,TBD
+575.724,Air Quality and Climate Modeling,"Climate, Energy, and Environmental Sustainability",https://ep.jhu.edu/courses/575724-air-quality-and-climate-modeling/,2026-12-31,TBD
+575.732,Energy Technologies for Solving Environmental Challenges,"Climate, Energy, and Environmental Sustainability",https://ep.jhu.edu/courses/575732-energy-technologies-for-solving-environmental-challenges/,2026-12-31,TBD
+575.733,Energy and the Environment,"Climate, Energy, and Environmental Sustainability",https://ep.jhu.edu/courses/575733-energy-and-the-environment/,2026-12-31,TBD
+575.735,Energy Policy and Planning Modeling,"Climate, Energy, and Environmental Sustainability",https://ep.jhu.edu/courses/575735-energy-policy-and-planning-modeling/,2026-12-31,TBD
+575.736,Designing for Sustainability: Applying a Decision Framework,"Climate, Energy, and Environmental Sustainability",https://ep.jhu.edu/courses/575736-designing-for-sustainability-applying-a-decision-framework/,2026-12-31,TBD
+575.743,Atmospheric Chemistry,"Climate, Energy, and Environmental Sustainability",https://ep.jhu.edu/courses/575743-atmospheric-chemistry/,2026-12-31,TBD
+575.771,Data Analytics in Environmental Health and Engineering,"Climate, Energy, and Environmental Sustainability",https://ep.jhu.edu/courses/575771-data-analytics-in-environmental-health-and-engineering/,2026-12-31,TBD
+580.420,Build-a-Genome,Other,https://ep.jhu.edu/courses/580420-build-a-genome/,2026-12-31,TBD
+580.448,Biomechanics of the Cell,Other,https://ep.jhu.edu/courses/580448-biomechanics-of-the-cell/,2026-12-31,TBD
+580.451,Cellular and Tissue Engineering Laboratory,Other,https://ep.jhu.edu/courses/580451-cellular-and-tissue-engineering-laboratory/,2026-12-31,TBD
+580.452,Cellular and Tissue Engineering Laboratory,Other,https://ep.jhu.edu/courses/580452-cellular-and-tissue-engineering-laboratory/,2026-12-31,TBD
+580.641,Cellular Engineering,Other,https://ep.jhu.edu/courses/580641-cellular-engineering/,2026-12-31,TBD
+580.677,Advanced Topics in Magnetic Resonance Imaging,Other,https://ep.jhu.edu/courses/580677-advanced-topics-in-magnetic-resonance-imaging/,2026-12-31,TBD
+580.754,Cell & Tissue Engineering Laboratory,Other,https://ep.jhu.edu/courses/580754-cell-tissue-engineering-laboratory/,2026-12-31,TBD
+585.612,Biomechanical Engineering in Sports,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585612-biomechanical-engineering-in-sports/,2026-12-31,TBD
+585.621,Advances in Pulmonary Therapeutics,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585621-advances-in-pulmonary-therapeutics/,2026-12-31,TBD
+585.649,Artificial Intelligence and Machine Learning for Global Health,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585649-artificial-intelligence-and-machine-learning-for-global-health/,2026-12-31,TBD
+585.660,Biomedical Engineering Consulting and Entrepreneurship,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585660-biomedical-engineering-consulting-and-entrepreneurship/,2026-12-31,TBD
+585.664,Advanced Data Science for Biomedical Engineering,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585664-advanced-data-science-for-biomedical-engineering/,2026-12-31,TBD
+585.675,Artificial Intelligence with Biomedical Engineering,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585675-artificial-intelligence-with-biomedical-engineering/,2026-12-31,TBD
+585.703,Applied Medical Image Processing,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585703-applied-medical-image-processing/,2026-12-31,TBD
+585.708,Biomaterials,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585708-biomaterials/,2026-12-31,TBD
+585.709,Biomechanics of Cells and Stem Cells,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585709-biomechanics-of-cells-and-stem-cells/,2026-12-31,TBD
+585.710,Biochemical Sensors,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585710-biochemical-sensors/,2026-12-31,Spring 2027
+585.718,Biological Solid & Fluid Mechanics,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585718-biological-solid-fluid-mechanics/,2026-12-31,TBD
+585.725,Biomedical Engineering Practice and Innovation,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585725-biomedical-engineering-practice-and-innovation/,2026-12-31,TBD
+585.726,Biomimetics in Biomedical Engineering,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585726-biomimetics-in-biomedical-engineering/,2026-12-31,TBD
+585.729,Cell and Tissue Engineering,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585729-cell-and-tissue-engineering/,2026-12-31,TBD
+585.732,Advanced Signal Processing for Biomedical Engineers,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585732-advanced-signal-processing-for-biomedical-engineers/,2026-12-31,TBD
+585.734,Biophotonics,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585734-biophotonics/,2026-12-31,Spring 2027
+585.735,Applied Bioelectrical Engineering,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585735-applied-bioelectrical-engineering/,2026-12-31,TBD
+585.740,Cognitive Brain Mapping,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585740-cognitive-brain-mapping/,2026-12-31,Spring 2027
+585.744,Biomedical Applications of Glycoengineering,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585744-biomedical-applications-of-glycoengineering/,2026-12-31,Spring 2027
+585.746,Biochemical and Cellular Engineering,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585746-biochemical-and-cellular-engineering/,2026-12-31,Spring 2027
+585.747,Advances in Cardiovascular Medicine,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585747-advances-in-cardiovascular-medicine/,2026-12-31,TBD
+585.761,Bioentrepreneurship,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585761-bioentrepreneurship/,2026-12-31,Spring 2027
+585.762,Computational Biomechanics and Physiological Modeling,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585762-computational-biomechanics-and-physiological-modeling/,2026-12-31,Spring 2027
+585.771,Biomedical Data Science,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585771-biomedical-data-science/,2026-12-31,Spring 2027
+585.775,Artificial Intelligence with Biomedical Engineering,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585775-artificial-intelligence-with-biomedical-engineering/,2026-12-31,TBD
+585.782,Annotate A Genome,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585782-annotate-a-genome/,2026-12-31,TBD
+585.785,Computational Medicine: Cardiology,Applied Biomedical Engineering,https://ep.jhu.edu/courses/585785-computational-medicine-cardiology/,2026-12-31,Spring 2027
+595.727,Advanced Concepts in Agile Technical Management,Engineering Management,https://ep.jhu.edu/courses/595727-advanced-concepts-in-agile-technical-management/,2026-12-31,Spring 2027
+595.731,Business Law for Technical Professionals,Engineering Management,https://ep.jhu.edu/courses/595731-business-law-for-technical-professionals/,2026-12-31,Spring 2027
+595.758,Data Science for the Technical Leader,Engineering Management,https://ep.jhu.edu/courses/595758-data-science-for-the-technical-leader/,2026-12-31,TBD
+595.766,Advanced Technology,Engineering Management,https://ep.jhu.edu/courses/595766-advanced-technology/,2026-12-31,Spring 2027
+595.793,Applied Innovation for Technical Professionals,Engineering Management,https://ep.jhu.edu/courses/595793-applied-innovation-for-technical-professionals/,2026-12-31,TBD
+595.802,Directed Studies in Engineering Management,Engineering Management,https://ep.jhu.edu/courses/595802-directed-studies-in-engineering-management/,2026-12-31,TBD
+605.156,Calculus for Engineers,Computer Science,https://ep.jhu.edu/courses/605156-calculus-for-engineers/,2026-12-31,Spring 2027
+605.202,Data Structures,Computer Science,https://ep.jhu.edu/courses/605202-data-structures/,2026-12-31,Spring 2027
+605.203,Discrete Mathematics,Computer Science,https://ep.jhu.edu/courses/605203-discrete-mathematics/,2026-12-31,Spring 2027
+605.204,Computer Organization,Computer Science,https://ep.jhu.edu/courses/605204-computer-organization/,2026-12-31,Spring 2027
+605.277,Applied Mathematical Methods for Engineers,Computer Science,https://ep.jhu.edu/courses/605277-applied-mathematical-methods-for-engineers/,2026-12-31,Spring 2027
+605.607,Agile Software Development Methods,Computer Science,https://ep.jhu.edu/courses/605607-agile-software-development-methods/,2026-12-31,Spring 2027
+605.609,DevOps and Secure Software Development,Computer Science,https://ep.jhu.edu/courses/605609-devops-and-secure-software-development/,2026-12-31,Spring 2027
+605.615,Compiler Design with LLVM,Computer Science,https://ep.jhu.edu/courses/605615-compiler-design-with-llvm/,2026-12-31,TBD
+605.620,Algorithms for Bioinformatics,Computer Science,https://ep.jhu.edu/courses/605620-algorithms-for-bioinformatics/,2026-12-31,Spring 2027
+605.622,Computational Signal Processing,Computer Science,https://ep.jhu.edu/courses/605622-computational-signal-processing/,2026-12-31,TBD
+605.635,Cloud Computing,Computer Science,https://ep.jhu.edu/courses/605635-cloud-computing/,2026-12-31,Spring 2027
+605.636,Autonomic Computing,Computer Science,https://ep.jhu.edu/courses/605636-autonomic-computing/,2026-12-31,Spring 2027
+605.645,Artificial Intelligence,Computer Science,https://ep.jhu.edu/courses/605645-artificial-intelligence/,2026-12-31,Spring 2027
+605.652,Biological Databases and Database Tools,Computer Science,https://ep.jhu.edu/courses/605652-biological-databases-and-database-tools/,2026-12-31,TBD
+605.653,Computational Genomics,Computer Science,https://ep.jhu.edu/courses/605653-computational-genomics/,2026-12-31,TBD
+605.656,"Computational Drug Discovery,Dev",Computer Science,https://ep.jhu.edu/courses/605656-computational-drug-discoverydev/,2026-12-31,Spring 2027
+605.661,Computer Vision,Computer Science,https://ep.jhu.edu/courses/605661-computer-vision/,2026-12-31,Spring 2027
+605.662,Data Visualization,Computer Science,https://ep.jhu.edu/courses/605662-data-visualization/,2026-12-31,Spring 2027
+605.667,Computer Graphics,Computer Science,https://ep.jhu.edu/courses/605667-computer-graphics/,2026-12-31,TBD
+605.668,Computer Gaming Engines,Computer Science,https://ep.jhu.edu/courses/605668-computer-gaming-engines/,2026-12-31,Spring 2027
+605.702,Cloud-native Architecture and Microservices,Computer Science,https://ep.jhu.edu/courses/605702-cloud-native-architecture-and-microservices/,2026-12-31,Spring 2027
+605.713,Advanced Robotics,Computer Science,https://ep.jhu.edu/courses/605713-advanced-robotics/,2026-12-31,TBD
+605.721,Design and Analysis of Algorithms,Computer Science,https://ep.jhu.edu/courses/605721-design-and-analysis-of-algorithms/,2026-12-31,TBD
+605.724,Applied Game Theory,Computer Science,https://ep.jhu.edu/courses/605724-applied-game-theory/,2026-12-31,Spring 2027
+605.727,Computational Geometry,Computer Science,https://ep.jhu.edu/courses/605727-computational-geometry/,2026-12-31,Spring 2027
+605.742,Deep Neural Networks,Computer Science,https://ep.jhu.edu/courses/605742-deep-neural-networks/,2026-12-31,TBD
+605.743,Advanced Artificial Intelligence,Computer Science,https://ep.jhu.edu/courses/605743-advanced-artificial-intelligence/,2026-12-31,TBD
+605.746,Advanced Machine Learning,Computer Science,https://ep.jhu.edu/courses/605746-advanced-machine-learning/,2026-12-31,Spring 2027
+605.748,AI and Database Systems,Computer Science,https://ep.jhu.edu/courses/605748-ai-and-database-systems/,2026-12-31,Spring 2027
+605.751,Algorithms for Structural Bioinformatics,Computer Science,https://ep.jhu.edu/courses/605751-algorithms-for-structural-bioinformatics/,2026-12-31,Spring 2027
+605.767,Applied Computer Graphics,Computer Science,https://ep.jhu.edu/courses/605767-applied-computer-graphics/,2026-12-31,Spring 2027
+605.768,Advanced Game Design and Development Engines,Computer Science,https://ep.jhu.edu/courses/605768-advanced-game-design-and-development-engines/,2026-12-31,TBD
+605.784,Enterprise Computing with Java,Computer Science,https://ep.jhu.edu/courses/605784-enterprise-computing-with-java/,2026-12-31,TBD
+605.786,Enterprise System Design and Implementation,Computer Science,https://ep.jhu.edu/courses/605786-enterprise-system-design-and-implementation/,2026-12-31,TBD
+605.788,Big Data Processing Using Hadoop,Computer Science,https://ep.jhu.edu/courses/605788-big-data-processing-using-hadoop/,2026-12-31,Spring 2027
+605.795,Capstone Project in Computer Science,Computer Science,https://ep.jhu.edu/courses/605795-capstone-project-in-computer-science/,2026-12-31,TBD
+615.642,Electromagnetics,Applied Physics,https://ep.jhu.edu/courses/615642-electromagnetics/,2026-12-31,Spring 2027
+615.653,Classical Mechanics,Applied Physics,https://ep.jhu.edu/courses/615653-classical-mechanics/,2026-12-31,Spring 2027
+615.666,Earth Systems and AI,Applied Physics,https://ep.jhu.edu/courses/615666-earth-systems-and-ai/,2026-12-31,TBD
+615.715,Applied Atomic and Molecular Physics,Applied Physics,https://ep.jhu.edu/courses/615715-applied-atomic-and-molecular-physics/,2026-12-31,Spring 2027
+615.749,Applied Nuclear Physics,Applied Physics,https://ep.jhu.edu/courses/615749-applied-nuclear-physics/,2026-12-31,TBD
+615.762,Applied Computational Electromagnetics,Applied Physics,https://ep.jhu.edu/courses/615762-applied-computational-electromagnetics/,2026-12-31,TBD
+615.765,Chaos and Its Applications,Applied Physics,https://ep.jhu.edu/courses/615765-chaos-and-its-applications/,2026-12-31,TBD
+615.772,Cosmology,Applied Physics,https://ep.jhu.edu/courses/615772-cosmology/,2026-12-31,TBD
+615.800,Applied Physics Project,Applied Physics,https://ep.jhu.edu/courses/615800-applied-physics-project/,2026-12-31,TBD
+615.802,Directed Studies in Applied Physics,Applied Physics,https://ep.jhu.edu/courses/615802-directed-studies-in-applied-physics/,2026-12-31,TBD
+625.108,Calculus I,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625108-calculus-i/,2026-12-31,Spring 2027
+625.109,Calculus II,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625109-calculus-ii/,2026-12-31,Spring 2027
+625.611,Computational Methods,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625611-computational-methods/,2026-12-31,TBD
+625.618,Discrete Hybrid Optimization,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625618-discrete-hybrid-optimization/,2026-12-31,TBD
+625.662,Design and Analysis of Experiments,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625662-design-and-analysis-of-experiments/,2026-12-31,Spring 2027
+625.664,Computational Statistics,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625664-computational-statistics/,2026-12-31,Spring 2027
+625.665,Bayesian Statistics,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625665-bayesian-statistics/,2026-12-31,TBD
+625.680,Cryptography,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625680-cryptography/,2026-12-31,TBD
+625.687,Applied Topology,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625687-applied-topology/,2026-12-31,Spring 2027
+625.690,Computational Complexity and Approximation,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625690-computational-complexity-and-approximation/,2026-12-31,Spring 2027
+625.703,Complex Analysis,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625703-complex-analysis/,2026-12-31,TBD
+625.717,Advanced Differential Equations: Partial Differential Equations,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625717-advanced-differential-equations-partial-differential-equations/,2026-12-31,Spring 2027
+625.718,Advanced Differential Equations: Nonlinear Differential Equations and Dynamical Systems,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625718-advanced-differential-equations-nonlinear-differential-equations-and-dynamical-systems/,2026-12-31,Spring 2027
+625.719,Advanced Differential Equations: Numerical Solutions to Ordinary and Partial Differential Equations,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625719-advanced-differential-equations-numerical-solutions-to-ordinary-and-partial-differential-equations/,2026-12-31,TBD
+625.736,Combinatorial Optimization,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625736-combinatorial-optimization/,2026-12-31,TBD
+625.740,Data Mining,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625740-data-mining/,2026-12-31,TBD
+625.801,Applied and Computational Mathematics Master’s Research,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625801-applied-and-computational-mathematics-masters-research/,2026-12-31,TBD
+625.802,Applied and Computational Mathematics Master’s Research,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625802-applied-and-computational-mathematics-masters-research/,2026-12-31,TBD
+625.803,Applied and Computational Mathematics Master’s Thesis,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625803-applied-and-computational-mathematics-masters-thesis/,2026-12-31,TBD
+625.804,Applied and Computational Mathematics Master’s Thesis,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625804-applied-and-computational-mathematics-masters-thesis/,2026-12-31,TBD
+625.805,Applied and Computational Mathematics Post-Master’s Research,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625805-applied-and-computational-mathematics-post-masters-research/,2026-12-31,TBD
+625.806,Applied and Computational Mathematics Post-Master’s Research,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625806-applied-and-computational-mathematics-post-masters-research/,2026-12-31,TBD
+625.807,Applied and Computational Mathematics Post-Master’s Thesis,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625807-applied-and-computational-mathematics-post-masters-thesis/,2026-12-31,TBD
+625.808,Applied and Computational Mathematics Post-Master’s Thesis,Applied and Computational Mathematics,https://ep.jhu.edu/courses/625808-applied-and-computational-mathematics-post-masters-thesis/,2026-12-31,TBD
+635.603,AI/ML Ops,Information Systems Engineering,https://ep.jhu.edu/courses/635603-ai-ml-ops/,2026-12-31,Spring 2027
+635.629,AI Assurance,Information Systems Engineering,https://ep.jhu.edu/courses/635629-ai-assurance/,2026-12-31,Spring 2027
+635.632,Data Engineering for AI Systems,Information Systems Engineering,https://ep.jhu.edu/courses/635632-data-engineering-for-ai-systems/,2026-12-31,Spring 2027
+635.671,Data Recovery & Continuing Operations,Information Systems Engineering,https://ep.jhu.edu/courses/635671-data-recovery-continuing-operations/,2026-12-31,TBD
+635.674,AI for Entrepreneurs,Information Systems Engineering,https://ep.jhu.edu/courses/635674-ai-for-entrepreneurs/,2026-12-31,Spring 2027
+635.676,Cybersecurity in Information Systems,Information Systems Engineering,https://ep.jhu.edu/courses/635676-cybersecurity-in-information-systems/,2026-12-31,Spring 2027
+635.683,"E-Business: Models, Architecture, Technologies, and Infrastructure",Information Systems Engineering,https://ep.jhu.edu/courses/635683-e-business-models-architecture-technologies-and-infrastructure/,2026-12-31,Spring 2027
+635.711,Advanced Topics in Network Engineering,Information Systems Engineering,https://ep.jhu.edu/courses/635711-advanced-topics-in-network-engineering/,2026-12-31,TBD
+635.755,Agentic AI & Strategic Design in Extended Reality (XR),Information Systems Engineering,https://ep.jhu.edu/courses/635755-agentic-ai-strategic-design-in-extended-reality-xr/,2026-12-31,Spring 2027
+635.775,"Cyber Operations, Risk, and Compliance",Information Systems Engineering,https://ep.jhu.edu/courses/635775-cyber-operations-risk-and-compliance/,2026-12-31,Spring 2027
+645.621,Engineering and Measuring Influence,Systems Engineering,https://ep.jhu.edu/courses/645621-engineering-and-measuring-influence/,2026-12-31,Spring 2027
+645.632,Applied Analytics for Model Based Systems Engineering,Systems Engineering,https://ep.jhu.edu/courses/645632-applied-analytics-for-model-based-systems-engineering/,2026-12-31,Spring 2027
+645.671,AI for Systems Engineering,Systems Engineering,https://ep.jhu.edu/courses/645671-ai-for-systems-engineering/,2026-12-31,Spring 2027
+645.758,Advanced Systems Modeling and Simulation,Systems Engineering,https://ep.jhu.edu/courses/645758-advanced-systems-modeling-and-simulation/,2026-12-31,TBD
+645.780,Agile Systems Engineering,Systems Engineering,https://ep.jhu.edu/courses/645780-agile-systems-engineering/,2026-12-31,Spring 2027
+645.784,Decision Science & Analytics in Systems Engineering,Systems Engineering,https://ep.jhu.edu/courses/645784-decision-science-analytics-in-systems-engineering/,2026-12-31,Spring 2027
+650.656,Computer Forensics,Other,https://ep.jhu.edu/courses/650656-computer-forensics/,2026-12-31,TBD
+650.671,Cryptography and Coding,Other,https://ep.jhu.edu/courses/650671-cryptography-and-coding/,2026-12-31,TBD
+655.706,AI-supported Healthcare Systems Engineering,Healthcare Systems Engineering,https://ep.jhu.edu/courses/655706-ai-supported-healthcare-systems-engineering/,2026-12-31,TBD
+665.645,Artificial Intelligence for Robotics,Robotics and Autonomous Systems,https://ep.jhu.edu/courses/665645-artificial-intelligence-for-robotics/,2026-12-31,Spring 2027
+665.681,Application of Sensing Systems,Robotics and Autonomous Systems,https://ep.jhu.edu/courses/665681-application-of-sensing-systems/,2026-12-31,Spring 2027
+665.684,Capstone Robotic Systems Development,Robotics and Autonomous Systems,https://ep.jhu.edu/courses/665684-capstone-robotic-systems-development/,2026-12-31,TBD
+665.713,Embodied Intelligence: Robotics in Unstructured Worlds,Robotics and Autonomous Systems,https://ep.jhu.edu/courses/665713-embodied-intelligence-robotics-in-unstructured-worlds/,2026-12-31,TBD
+665.715,Embodied Agentic AI for Robotic Control,Robotics and Autonomous Systems,https://ep.jhu.edu/courses/665715-embodied-agentic-ai-for-robotic-control/,2026-12-31,Spring 2027
+675.613,Bold Science Enabled by Engineering,Space Engineering,https://ep.jhu.edu/courses/675613-bold-science-enabled-by-engineering/,2026-12-31,Spring 2027
+675.691,Electro-Optical Space Systems,Space Engineering,https://ep.jhu.edu/courses/675691-electro-optical-space-systems/,2026-12-31,Spring 2027
+675.701,Applications of Space Systems Engineering,Space Engineering,https://ep.jhu.edu/courses/675701-applications-of-space-systems-engineering/,2026-12-31,Spring 2027
+675.732,Advanced Topics in Aerospace Hardware,Space Engineering,https://ep.jhu.edu/courses/675732-advanced-topics-in-aerospace-hardware/,2026-12-31,Spring 2027
+675.740,Assuring Success of Aerospace Programs,Space Engineering,https://ep.jhu.edu/courses/675740-assuring-success-of-aerospace-programs/,2026-12-31,Spring 2027
+675.743,Communication Systems for Space Missions,Space Engineering,https://ep.jhu.edu/courses/675743-communication-systems-for-space-missions/,2026-12-31,TBD
+675.746,Digital Engineering for Space,Space Engineering,https://ep.jhu.edu/courses/675746-digital-engineering-for-space/,2026-12-31,TBD
+675.752,Attitude Determination and Control,Space Engineering,https://ep.jhu.edu/courses/675752-attitude-determination-and-control/,2026-12-31,Spring 2027
+675.753,Avionics,Space Engineering,https://ep.jhu.edu/courses/675753-avionics/,2026-12-31,Spring 2027
+675.800,Directed Studies in Space Engineering,Space Engineering,https://ep.jhu.edu/courses/675800-directed-studies-in-space-engineering/,2026-12-31,TBD
+685.621,Algorithms for Data Science,Data Science,https://ep.jhu.edu/courses/685621-algorithms-for-data-science/,2026-12-31,Spring 2027
+685.648,Data Science,Data Science,https://ep.jhu.edu/courses/685648-data-science/,2026-12-31,Spring 2027
+685.652,Data Engineering Principles and Practice,Data Science,https://ep.jhu.edu/courses/685652-data-engineering-principles-and-practice/,2026-12-31,Spring 2027
+685.662,Data Patterns and Representations,Data Science,https://ep.jhu.edu/courses/685662-data-patterns-and-representations/,2026-12-31,Spring 2027
+685.701,Data Science: Modeling and Analytics,Data Science,https://ep.jhu.edu/courses/685701-data-science-modeling-and-analytics/,2026-12-31,Spring 2027
+685.746,Advanced AI Systems Optimization,Data Science,https://ep.jhu.edu/courses/685746-advanced-ai-systems-optimization/,2026-12-31,Spring 2027
+685.748,Advanced Data Science,Data Science,https://ep.jhu.edu/courses/685748-advanced-data-science/,2026-12-31,TBD
+685.795,Capstone Project in Data Science,Data Science,https://ep.jhu.edu/courses/685795-capstone-project-in-data-science/,2026-12-31,TBD
+695.611,"Embedded Computer Systems-Vulnerabilities, Intrusions, and Protection Mechanisms",Cybersecurity,https://ep.jhu.edu/courses/695611-embedded-computer-systems-vulnerabilities-intrusions-and-protection-mechanisms/,2026-12-31,TBD
+695.615,Cyber Physical Systems Security,Cybersecurity,https://ep.jhu.edu/courses/695615-cyber-physical-systems-security/,2026-12-31,TBD
+695.631,AI for Cybersecurity,Cybersecurity,https://ep.jhu.edu/courses/695631-ai-for-cybersecurity/,2026-12-31,TBD
+695.641,Cryptology,Cybersecurity,https://ep.jhu.edu/courses/695641-cryptology/,2026-12-31,Spring 2027
+695.646,Engineering Runtime Malware Detection,Cybersecurity,https://ep.jhu.edu/courses/695646-engineering-runtime-malware-detection/,2026-12-31,TBD
+695.647,Cyber Threat Hunting and Intelligence,Cybersecurity,https://ep.jhu.edu/courses/695647-cyber-threat-hunting-and-intelligence/,2026-12-31,TBD
+695.648,Cyber Strategy and Leadership,Cybersecurity,https://ep.jhu.edu/courses/695648-cyber-strategy-and-leadership/,2026-12-31,TBD
+695.653,Cyber-Threat Intelligence,Cybersecurity,https://ep.jhu.edu/courses/695653-cyber-threat-intelligence/,2026-12-31,Spring 2027
+695.712,Authentication Technologies,Cybersecurity,https://ep.jhu.edu/courses/695712-authentication-technologies/,2026-12-31,TBD
+695.715,Assured Autonomy,Cybersecurity,https://ep.jhu.edu/courses/695715-assured-autonomy/,2026-12-31,TBD
+695.722,Covert Channels,Cybersecurity,https://ep.jhu.edu/courses/695722-covert-channels/,2026-12-31,TBD
+695.723,Advanced Web Security,Cybersecurity,https://ep.jhu.edu/courses/695723-advanced-web-security/,2026-12-31,TBD
+695.737,AI for Assured Autonomy,Cybersecurity,https://ep.jhu.edu/courses/695737-ai-for-assured-autonomy/,2026-12-31,Spring 2027
+695.742,Digital Forensics Technologies and Techniques,Cybersecurity,https://ep.jhu.edu/courses/695742-digital-forensics-technologies-and-techniques/,2026-12-31,Spring 2027
+695.749,Cyber Exercise,Cybersecurity,https://ep.jhu.edu/courses/695749-cyber-exercise/,2026-12-31,TBD
+695.756,Advanced Computer Forensics,Cybersecurity,https://ep.jhu.edu/courses/695756-advanced-computer-forensics/,2026-12-31,Spring 2027
+695.795,Capstone Project in Cybersecurity,Cybersecurity,https://ep.jhu.edu/courses/695795-capstone-project-in-cybersecurity/,2026-12-31,TBD
+705.601,Applied Machine Learning,Artificial Intelligence,https://ep.jhu.edu/courses/705601-applied-machine-learning/,2026-12-31,Spring 2027
+705.603,Creating AI-Enabled Systems,Artificial Intelligence,https://ep.jhu.edu/courses/705603-creating-ai-enabled-systems/,2026-12-31,Spring 2027
+705.608,Applied Generative AI,Artificial Intelligence,https://ep.jhu.edu/courses/705608-applied-generative-ai/,2026-12-31,Spring 2027
+705.611,Advanced Analytical Methods in AI,Artificial Intelligence,https://ep.jhu.edu/courses/705611-advanced-analytical-methods-in-ai/,2026-12-31,TBD
+705.614,AI and Human Relationships,Artificial Intelligence,https://ep.jhu.edu/courses/705614-ai-and-human-relationships/,2026-12-31,Spring 2027
+705.615,Artificial Intelligence for Leaders,Artificial Intelligence,https://ep.jhu.edu/courses/705615-artificial-intelligence-for-leaders/,2026-12-31,Spring 2027
+705.617,Artificial Intelligence in Healthcare,Artificial Intelligence,https://ep.jhu.edu/courses/705617-artificial-intelligence-in-healthcare/,2026-12-31,Spring 2027
+705.623,AI Algorithm Design and Analysis,Artificial Intelligence,https://ep.jhu.edu/courses/705623-ai-algorithm-design-and-analysis/,2026-12-31,Spring 2027
+705.640,Cognitive and Behavioral Foundations for Artificial Intelligence,Artificial Intelligence,https://ep.jhu.edu/courses/705640-cognitive-and-behavioral-foundations-for-artificial-intelligence/,2026-12-31,Spring 2027
+705.643,Deep Learning Developments with PyTorch,Artificial Intelligence,https://ep.jhu.edu/courses/705643-deep-learning-developments-with-pytorch/,2026-12-31,Spring 2027
+705.714,Artificial Intelligence in Biology – Cancer Detection & Drug Development,Artificial Intelligence,https://ep.jhu.edu/courses/705714-artificial-intelligence-in-biology-cancer-detection-drug-development/,2026-12-31,TBD
+705.716,AI Systems for Life Sciences,Artificial Intelligence,https://ep.jhu.edu/courses/705716-ai-systems-for-life-sciences/,2026-12-31,Spring 2027
+705.718,Engineering AI in a Legal World,Artificial Intelligence,https://ep.jhu.edu/courses/705718-engineering-ai-in-a-legal-world/,2026-12-31,Spring 2027
+705.742,Advanced Applied Machine Learning,Artificial Intelligence,https://ep.jhu.edu/courses/705742-advanced-applied-machine-learning/,2026-12-31,Spring 2027
+705.743,ChatGPT from Scratch: Building and Training Large Language Models,Artificial Intelligence,https://ep.jhu.edu/courses/705743-chatgpt-from-scratch-building-and-training-large-language-models/,2026-12-31,Spring 2027
+705.744,Deep Learning Using Transformers,Artificial Intelligence,https://ep.jhu.edu/courses/705744-deep-learning-using-transformers/,2026-12-31,Spring 2027
+705.745,Advanced Reinforcement Learning,Artificial Intelligence,https://ep.jhu.edu/courses/705745-advanced-reinforcement-learning/,2026-12-31,Spring 2027
+715.641,Engineering Economics,Industrial and Operations Engineering,https://ep.jhu.edu/courses/715641-engineering-economics/,2026-12-31,TBD
+735.691,Cybersecurity for Smart Manufacturing,Mechanical Engineering,https://ep.jhu.edu/courses/735691-cybersecurity-for-smart-manufacturing/,2026-12-31,TBD

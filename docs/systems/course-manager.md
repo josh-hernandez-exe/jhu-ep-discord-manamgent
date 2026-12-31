@@ -17,7 +17,13 @@ The implemented bot can:
 
 - return public course and channel information
 - record distinct, quota-limited course requests
+- use a 325-course, reviewed public EP catalogue with official source links,
+  program, and next-offered term
 - create or restore a course after the configured distinct-request threshold
+- queue an unlisted course for one moderator-only `#bot-admin` review after the
+  same threshold, without reading channel message history
+- let a Moderator approve or reject the exception only in `#bot-admin`, and
+  immediately create the approved channel when demand is already sufficient
 - adopt an exact existing active or archived course channel in an approved
   category and resolve pending requests for that term
 - set or clear an exceptional keep/hold policy for a registered course
@@ -58,7 +64,8 @@ does not receive the development dependency group.
 
 SQLite is the bot's embedded durable metadata store, not an external database
 service. It records course-to-channel mappings, request uniqueness and quotas,
-term associations, policy holds, and idempotency/repair state. Discord remains
+term associations, policy holds, approved/rejected catalogue exceptions, and
+idempotency/repair state. Discord remains
 the observed source of truth for channel existence, category, and permissions.
 The named `/data` volume is the persistence boundary and requires encrypted
 online SQLite backups.
@@ -68,6 +75,12 @@ packages require a read-only package credential on the deployment host;
 anonymous pulls work only after the package itself is public. Tokens are
 operator-owned deployment credentials and are never baked into the image or
 Compose file.
+
+The public EP catalogue is a reviewed snapshot. A standard-library build
+script converts a manually produced public browser export into `catalog.csv`
+with exact code/source validation. The bot and CI never scrape EP, SIS, or
+authenticated student pages. SIS is reserved for a human moderator's
+exceptional verification of a course absent from the public directory.
 
 ## Change obligations
 

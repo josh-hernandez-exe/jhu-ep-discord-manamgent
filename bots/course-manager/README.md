@@ -5,6 +5,8 @@ server does not depend on it. Its MVP is deliberately narrow:
 
 - `/course info`
 - `/course request`
+- `/course approve` (Moderator-only, in `#bot-admin`, for an unlisted course)
+- `/course reject` (Moderator-only, in `#bot-admin`, for the current term)
 - `/course adopt` (register an existing channel as `active` or `archived`)
 - `/course policy` (set `keep-active`, `hold`, or `clear` as an operator)
 - `/archive access`
@@ -28,6 +30,33 @@ automatically archives eligible channels at each configured official term end.
 Volunteers are required only for policy holds, permissions repair, and unusual
 catalogue corrections.
 
+The checked-in catalogue covers 325 public EP course pages and includes title,
+program, direct source URL, next-offered term, and verification date. Full
+descriptions remain on the linked official pages rather than being copied into
+this public repository. Refresh it through the public browser, save the review
+export outside the repository's public content, and build atomically:
+
+```bash
+uv run --frozen python scripts/build_ep_catalog.py /path/to/public-export.json \
+  --verified-on YYYY-MM-DD \
+  --out bots/course-manager/catalog.csv
+uv run --frozen pytest -q
+```
+
+The build script does not log in, fetch a URL, or bypass Cloudflare. SIS is a
+human verification aid for term-by-term sections; its authenticated pages,
+student context, and section data are never scraped into the repository or
+queried by the bot. The operator export is a JSON array containing only code,
+title, program, source URL, and next-offered text; any page body text is
+discarded by the builder.
+
+Catalogued requests are automatic. A code absent from the public catalogue can
+include its official title in `/course request`. Two distinct eligible requests
+produce one idempotent `#bot-admin` alert. Only a Moderator or Admin in that
+private channel may approve or reject it. Approval records the verified title,
+program, public JHU source, reviewer, and reason; if threshold demand is already
+present, the bot then creates the same persistent channel automatically.
+
 ## Least-privilege installation
 
 Create a separate sandbox application and a separate production application.
@@ -44,7 +73,9 @@ Install only:
 - no Administrator
 - no Manage Server, Webhooks, Kick/Ban, or mass mentions
 
-The Archive Access role must be below the bot role. If that residual Manage
+Moderator commands that can change bot-owned course metadata are restricted to
+the configured `#bot-admin` channel as well as by role. The Archive Access role
+must be below the bot role. If that residual Manage
 Roles privilege is not accepted, disable the bot command and use native
 Onboarding/Channels & Roles.
 

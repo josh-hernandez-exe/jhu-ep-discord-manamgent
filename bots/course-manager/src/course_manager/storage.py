@@ -89,6 +89,24 @@ CREATE TABLE IF NOT EXISTS course_terms (
     FOREIGN KEY (guild_id, term) REFERENCES terms (guild_id, name)
 );
 
+CREATE TABLE IF NOT EXISTS course_catalog_reviews (
+    guild_id TEXT NOT NULL,
+    code TEXT NOT NULL,
+    term TEXT NOT NULL,
+    decision TEXT NOT NULL CHECK (decision IN ('approved', 'rejected')),
+    title TEXT NOT NULL,
+    program TEXT NOT NULL,
+    source_url TEXT NOT NULL,
+    reviewed_by TEXT,
+    reason TEXT NOT NULL,
+    verified_on TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY (guild_id, code, term),
+    FOREIGN KEY (guild_id, code) REFERENCES courses (guild_id, code),
+    FOREIGN KEY (guild_id, term) REFERENCES terms (guild_id, name)
+);
+
 CREATE TABLE IF NOT EXISTS operations (
     id TEXT NOT NULL PRIMARY KEY,
     idempotency_key TEXT NOT NULL UNIQUE,
@@ -153,6 +171,19 @@ class ManagedCourse:
     kept: bool
     held: bool
     needs_repair: bool
+
+
+@dataclass(frozen=True, slots=True)
+class CatalogReview:
+    code: str
+    term: str
+    decision: str
+    title: str
+    program: str
+    source_url: str
+    reviewed_by: str | None
+    reason: str
+    verified_on: str
 
 
 class Storage:
@@ -311,6 +342,166 @@ class Storage:
             channel_id=None if row["channel_id"] is None else str(row["channel_id"]),
             status=str(row["status"]),
         )
+
+    async def catalog_review(self, guild_id: str, code: str, term: str) -> CatalogReview | None:
+        async with self._db().execute(
+            """
+            SELECT code, term, decision, title, program, source_url,
+                   reviewed_by, reason, verified_on
+            FROM course_catalog_reviews
+            WHERE guild_id = ? AND code = ? AND term = ?
+            """,
+            (guild_id, code, term),
+        ) as cursor:
+            row = await cursor.fetchone()
+        if row is None:
+            return None
+        return CatalogReview(
+            code=str(row["code"]),
+            term=str(row["term"]),
+            decision=str(row["decision"]),
+            title=str(row["title"]),
+            program=str(row["program"]),
+            source_url=str(row["source_url"]),
+            reviewed_by=None if row["reviewed_by"] is None else str(row["reviewed_by"]),
+            reason=str(row["reason"]),
+            verified_on=str(row["verified_on"]),
+        )
+
+    async def approved_catalog_reviews(self, guild_id: str) -> list[CatalogReview]:
+        """Return the newest approved manual override for each course code."""
+        async with self._db().execute(
+            """
+            SELECT code, term, decision, title, program, source_url,
+                   reviewed_by, reason, verified_on
+            FROM course_catalog_reviews
+            WHERE guild_id = ? AND decision = 'approved'
+            ORDER BY updated_at, code
+            """,
+            (guild_id,),
+        ) as cursor:
+            rows = await cursor.fetchall()
+        latest: dict[str, CatalogReview] = {}
+        for row in rows:
+            review = CatalogReview(
+                code=str(row["code"]),
+                term=str(row["term"]),
+                decision=str(row["decision"]),
+                title=str(row["title"]),
+                program=str(row["program"]),
+                source_url=str(row["source_url"]),
+                reviewed_by=None if row["reviewed_by"] is None else str(row["reviewed_by"]),
+                reason=str(row["reason"]),
+                verified_on=str(row["verified_on"]),
+            )
+            latest[review.code] = review
+        return list(latest.values())
+
+    @serialized_write
+    async def review_unlisted_course(
+        self,
+        *,
+        guild_id: str,
+        code: str,
+        term: str,
+        decision: str,
+        title: str,
+        program: str,
+        source_url: str,
+        actor_id: str,
+        reason: str,
+    ) -> CatalogReview:
+        """Approve or reject one current-term demand for an unlisted course."""
+        if decision not in {"approved", "rejected"}:
+            raise CourseManagerError(ErrorCode.UNSUPPORTED, "unsupported review decision")
+        now = utc_now()
+        verified_on = datetime.now(UTC).date().isoformat()
+        db = self._db()
+        await db.execute("BEGIN IMMEDIATE")
+        try:
+            cursor = await db.execute(
+                "SELECT code FROM courses WHERE guild_id = ? AND code = ?",
+                (guild_id, code),
+            )
+            if await cursor.fetchone() is None:
+                raise CourseManagerError(ErrorCode.COURSE_NOT_FOUND, "course request was not found")
+            await cursor.close()
+            if decision == "approved":
+                await db.execute(
+                    """
+                    UPDATE courses
+                    SET title = ?, program = ?, updated_at = ?
+                    WHERE guild_id = ? AND code = ? AND channel_id IS NULL
+                    """,
+                    (title, program, now, guild_id, code),
+                )
+            else:
+                await db.execute(
+                    """
+                    UPDATE requests
+                    SET status = 'rejected'
+                    WHERE guild_id = ? AND code = ? AND term = ? AND status = 'pending'
+                    """,
+                    (guild_id, code, term),
+                )
+            await db.execute(
+                """
+                INSERT INTO course_catalog_reviews (
+                    guild_id, code, term, decision, title, program, source_url,
+                    reviewed_by, reason, verified_on, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(guild_id, code, term) DO UPDATE SET
+                    decision = excluded.decision,
+                    title = excluded.title,
+                    program = excluded.program,
+                    source_url = excluded.source_url,
+                    reviewed_by = excluded.reviewed_by,
+                    reason = excluded.reason,
+                    verified_on = excluded.verified_on,
+                    updated_at = excluded.updated_at
+                """,
+                (
+                    guild_id,
+                    code,
+                    term,
+                    decision,
+                    title,
+                    program,
+                    source_url,
+                    actor_id,
+                    reason,
+                    verified_on,
+                    now,
+                    now,
+                ),
+            )
+            await self._audit(
+                guild_id=guild_id,
+                actor_id=actor_id,
+                action=f"catalog.review.{decision}",
+                code=code,
+                reason=reason,
+            )
+            await db.commit()
+        except Exception:
+            await db.rollback()
+            raise
+        review = await self.catalog_review(guild_id, code, term)
+        if review is None:
+            raise RuntimeError("catalog review did not persist")
+        return review
+
+    async def pending_requester_ids(self, guild_id: str, code: str, term: str) -> tuple[str, ...]:
+        async with self._db().execute(
+            """
+            SELECT user_id FROM requests
+            WHERE guild_id = ? AND code = ? AND term = ? AND status = 'pending'
+            ORDER BY created_at, user_id
+            """,
+            (guild_id, code, term),
+        ) as cursor:
+            rows = await cursor.fetchall()
+        return tuple(str(row["user_id"]) for row in rows)
 
     async def managed_courses_for_term(self, guild_id: str, term: str) -> list[ManagedCourse]:
         """Return durable lifecycle state for a term close."""
@@ -844,6 +1035,29 @@ class Storage:
                 WHERE state = 'succeeded' AND updated_at < ?
                 """,
                 (audit_cutoff,),
+            )
+            await db.execute(
+                """
+                DELETE FROM course_catalog_reviews
+                WHERE decision = 'rejected' AND updated_at < ?
+                  AND EXISTS (
+                    SELECT 1 FROM terms
+                    WHERE terms.guild_id = course_catalog_reviews.guild_id
+                      AND terms.name = course_catalog_reviews.term
+                      AND terms.state = 'closed'
+                  )
+                """,
+                (request_cutoff,),
+            )
+            await db.execute(
+                """
+                UPDATE course_catalog_reviews
+                SET reviewed_by = NULL, updated_at = ?
+                WHERE decision = 'approved'
+                  AND reviewed_by IS NOT NULL
+                  AND created_at < ?
+                """,
+                (utc_now(), audit_cutoff),
             )
             await db.execute(
                 """

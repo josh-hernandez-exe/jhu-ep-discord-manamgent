@@ -12,7 +12,10 @@
    archive, and one Archive Access toggle in sandbox.
 6. Prove the Active and Archive categories remain below 50 channels and the
    guild remains below the configured creation ceiling.
-7. Back up the SQLite database with the SQLite online backup API.
+7. Rehearse one unknown course: two distinct requests, one `#bot-admin` alert,
+   one moderator-only approval, and creation through the same durable
+   operation path. Repeat with rejection and verify pending requests close.
+8. Back up the SQLite database with the SQLite online backup API.
 
 ## Startup
 

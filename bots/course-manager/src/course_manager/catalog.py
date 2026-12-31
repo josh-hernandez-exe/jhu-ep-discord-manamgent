@@ -23,28 +23,53 @@ class Course:
     program: str
     source_url: str
     verified_on: date
+    next_offered: str = "TBD"
 
 
 PROGRAM_NAMES = {
+    "Applied Biomedical Engineering",
     "Applied and Computational Mathematics",
-    "Artificial Intelligence",
     "Applied Physics",
+    "Artificial Intelligence",
     "CS / Cybersecurity / ISE",
+    "Chemical and Biomolecular Engineering",
+    "Civil Engineering",
+    "Climate, Energy, and Environmental Sustainability",
+    "Computer Science",
+    "Cybersecurity",
+    "Data Analytics Engineering",
     "Data Science",
     "Electrical and Computer Engineering",
+    "Energy and Power Systems Engineering",
     "Engineering Management",
+    "Environmental Engineering",
+    "Environmental Engineering and Science",
+    "Environmental Planning and Management",
     "Financial Mathematics",
+    "Healthcare Systems Engineering",
+    "Industrial and Operations Engineering",
+    "Information Systems Engineering",
     "Mechanical Engineering",
     "Materials Science and Engineering",
     "Robotics and Autonomous Systems",
+    "Smart Manufacturing",
+    "Space Engineering",
     "Systems Engineering",
     "Space Systems",
     "Architectural and Environmental Engineering",
     "Other",
 }
 
-_EXPECTED_HEADERS = ["code", "title", "program", "source_url", "verified_on"]
+_EXPECTED_HEADERS = [
+    "code",
+    "title",
+    "program",
+    "source_url",
+    "verified_on",
+    "next_offered",
+]
 _CODE_PATTERN = re.compile(r"^(?:EN\.)?([0-9]{3})[.\-]([0-9]{3})$")
+_CATALOG_SOURCE_HOSTS = {"ep.jhu.edu", "e-catalogue.jhu.edu"}
 
 
 def normalize_course_code(value: str) -> str:
@@ -82,18 +107,29 @@ def load_catalog(path: str | Path) -> dict[str, Course]:
             raise CatalogError(f"catalog row {row_number} has an unknown program")
         source_url = row["source_url"].strip()
         parsed = urlparse(source_url)
-        if parsed.scheme != "https" or not parsed.netloc:
-            raise CatalogError(f"catalog row {row_number} must use an HTTPS source")
+        if (
+            parsed.scheme != "https"
+            or parsed.hostname not in _CATALOG_SOURCE_HOSTS
+            or parsed.username
+            or parsed.password
+        ):
+            raise CatalogError(f"catalog row {row_number} must use a public EP HTTPS source")
         try:
             verified_on = date.fromisoformat(row["verified_on"].strip())
         except ValueError as exc:
             raise CatalogError(f"catalog row {row_number} has an invalid verified_on date") from exc
+        next_offered = row["next_offered"].strip()
+        if next_offered != "TBD" and not re.fullmatch(
+            r"(?:Spring|Summer|Fall|Intersession) \d{4}", next_offered
+        ):
+            raise CatalogError(f"catalog row {row_number} has an invalid next_offered value")
         courses[code] = Course(
             code=code,
             title=title,
             program=program,
             source_url=source_url,
             verified_on=verified_on,
+            next_offered=next_offered,
         )
     if not courses:
         raise CatalogError("catalog must contain at least one course")

@@ -24,6 +24,7 @@ activity.
 | C16 | Rollback | A scoped freeze/restore drill succeeds in sandbox without touching unrelated permissions |
 | C17 | Staffing | Named owner, two backup Admins, two moderators, and review coverage are assigned |
 | C18 | Safety | Moderator 2FA is enabled after a human completes the MFA prompt |
+| C19 | Unlisted course review | Unknown course waits for two eligible requests, alerts only `#bot-admin`, and requires Moderator approval/rejection there |
 
 A failed privacy or access test blocks public release. A failed date moves the
 schedule, not the controls.

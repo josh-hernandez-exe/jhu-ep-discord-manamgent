@@ -68,7 +68,11 @@ acts after two distinct eligible requests. The forum tags support `new`,
 the slash command, not a moderator reply or tag alone, is the action trigger.
 
 Enter a reviewed canonical course code. The bot resolves the title and public
-source from the repository catalogue and uses the configured current term.
+source from the 325-course repository catalogue and uses the configured
+current term. If the code is genuinely new and absent from the public EP course
+site, include its official title. Two eligible requests will send one private
+review alert to `#bot-admin`; a Moderator can verify it in SIS/EP and approve
+or reject it without exposing authenticated SIS content publicly.
 
 No enrollment proof, student ID, or personal information is required. Routine
 creation and restoration do not depend on a moderator replying. At the

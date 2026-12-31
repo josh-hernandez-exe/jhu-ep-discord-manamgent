@@ -38,6 +38,10 @@ dated assumptions in the private planning material.
 - [x] Add server, permission, operation, privacy, and security documentation.
 - [x] Implement and test the credential-free migration manifest toolkit.
 - [x] Implement and test the self-hosted Course Manager.
+- [x] Import a reviewed 325-course public EP catalogue with official source
+  links, programs, and next-offered term; descriptions remain on those pages.
+- [x] Add a two-request, moderator-only `#bot-admin` review path for genuinely
+  new courses absent from the public catalogue.
 - [x] Adopt one root uv workspace, lockfile, `.venv`, and Python 3.12 pin;
   deployable bots retain independent package manifests.
 - [x] Add GHCR image publishing and private/public homelab deployment docs.
@@ -128,7 +132,9 @@ dated assumptions in the private planning material.
 ## Verification completed
 
 - 16 migration toolkit tests pass.
-- 26 Course Manager tests pass.
+- 34 Course Manager tests pass.
+- The checked-in 325-course EP catalogue exactly reproduces from the reviewed
+  public-browser export and preserves direct official description links.
 - The **JHU EP Course Manager** application was created with no privileged
   Gateway intents enabled.
 - The generated 512 by 512 original icon is reproducible from the tracked

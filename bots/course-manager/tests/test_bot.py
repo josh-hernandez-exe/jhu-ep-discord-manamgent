@@ -7,8 +7,9 @@ from unittest.mock import AsyncMock, Mock
 import discord
 import pytest
 
-from course_manager.bot import CourseManagerCog
+from course_manager.bot import CourseManagerCog, _manual_source_url
 from course_manager.config import Settings
+from course_manager.errors import CourseManagerError
 from course_manager.storage import Storage
 
 BASE = {
@@ -73,3 +74,55 @@ async def test_due_term_archives_course_and_closes_after_verified_move(
         assert record is not None
         assert record.status == "archived"
         assert await storage.due_terms(settings.guild_id, today) == []
+
+
+@pytest.mark.asyncio
+async def test_unlisted_course_alert_is_sent_once(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = Settings.model_validate(BASE)
+    bot = discord.Client(intents=discord.Intents.none())
+
+    async with Storage(tmp_path / "test.sqlite") as storage:
+        cog = CourseManagerCog(bot, settings, storage, {})
+        post = AsyncMock(return_value="8" * 18)
+        monkeypatch.setattr(cog.adapter, "post_operator_message", post)
+
+        first = await cog.request_manual_review(
+            code="999.999",
+            title="New Systems Course",
+            term="2027-spring",
+            eligible_count=2,
+        )
+        duplicate = await cog.request_manual_review(
+            code="999.999",
+            title="New Systems Course",
+            term="2027-spring",
+            eligible_count=2,
+        )
+
+        assert first.id == duplicate.id
+        assert first.state == "succeeded"
+        post.assert_awaited_once()
+
+
+def test_operator_commands_are_restricted_to_bot_admin() -> None:
+    settings = Settings.model_validate(BASE)
+    bot = discord.Client(intents=discord.Intents.none())
+    cog = CourseManagerCog(bot, settings, Mock(spec=Storage), {})
+    interaction = Mock(spec=discord.Interaction)
+    interaction.channel = Mock()
+    interaction.channel.id = int(settings.bot_admin_channel_id)
+    interaction.channel.parent_id = None
+
+    cog.require_operator_channel(interaction)
+
+    interaction.channel.id = int(settings.course_requests_channel_id)
+    with pytest.raises(CourseManagerError):
+        cog.require_operator_channel(interaction)
+
+
+def test_manual_catalog_source_cannot_store_authenticated_sis_url() -> None:
+    assert _manual_source_url("https://ep.jhu.edu/courses/").startswith("https://ep.jhu.edu/")
+    with pytest.raises(CourseManagerError):
+        _manual_source_url("https://sis.jhu.edu/sswf/v/course-search/")
