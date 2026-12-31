@@ -49,8 +49,8 @@ dated assumptions in the private planning material.
 - [x] Add a deterministic original EP server mark and its source generator.
 - [x] Split the implementation into focused Conventional Commits and push
   `main` to the private origin.
-- [x] Validate both Course Manager Compose files in CI and publish its image
-  to GHCR through the multi-architecture workflow.
+- [x] Validate both bots' Compose files in CI and publish their images to GHCR
+  through multi-architecture workflows.
 - [ ] Run the image on a host with Docker and a reviewed live configuration.
 
 ## 4. Seed useful content
@@ -157,7 +157,8 @@ dated assumptions in the private planning material.
   Gateway intents enabled.
 - The generated 512 by 512 original icon is reproducible from the tracked
   generator.
-- GitHub CI and GHCR image publication pass on `main`.
+- GitHub CI and both Course Manager and Migration Bot GHCR image publication
+  pass on `main`.
 - Ruff and strict mypy pass for the bot.
 - The offline migration CLI validates, renders, and diffs the synthetic demo.
 - Documentation checks pass for the indexed Markdown map and relative links.
