@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "community_name": "Fictional Learning Guild",
+  "destinations": [
+    "program-history"
+  ],
+  "source_allowlist": [
+    "https://discord.com/channels"
+  ],
+  "entries": [
+    {
+      "id": "systems-capstone-planning-v1",
+      "kind": "conversation-guide",
+      "audience": "public",
+      "destination": "program-history",
+      "title": "Systems capstone planning",
+      "keywords": [
+        "systems",
+        "capstone",
+        "planning",
+        "team"
+      ],
+      "summary": "The selected legacy discussion summarizes recurring planning considerations for a systems capstone: define the problem before selecting tooling, identify a faculty sponsor early, and verify deliverables against the current course page.",
+      "official_sources": [
+        "https://discord.com/channels/100000000000000000/100000000000000002"
+      ],
+      "legacy_link": "https://discord.com/channels/100000000000000000/100000000000000002/100000000000000003",
+      "rights": "newly-written",
+      "reviewed_by": "reviewer-alias",
+      "reviewed_on": "2026-12-31",
+      "state": "approved"
+    }
+  ]
+}

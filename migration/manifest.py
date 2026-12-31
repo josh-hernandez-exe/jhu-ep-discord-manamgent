@@ -125,7 +125,12 @@ def _validate_entry(
     destinations: set[str],
     allowlist: list[str],
 ) -> None:
-    if entry["kind"] not in {"resource", "directory", "course-guide"}:
+    if entry["kind"] not in {
+        "resource",
+        "directory",
+        "course-guide",
+        "conversation-guide",
+    }:
         raise ManifestError(f"{location}.kind is unsupported")
     if entry["audience"] != "public":
         raise ManifestError(f"{location}.audience must be public")
@@ -193,6 +198,8 @@ def _validate_entry(
             raise ManifestError(
                 f"{location}: author-permission entries require a legacy_link"
             )
+    if entry["kind"] == "conversation-guide" and legacy_link is None:
+        raise ManifestError(f"{location}: conversation-guide entries require a legacy_link")
     if entry["state"] == "approved":
         format_public_entry(entry)
 
@@ -209,6 +216,13 @@ def format_public_entry(entry: dict[str, Any]) -> str:
         "Official sources:",
         *(entry["official_sources"]),
     ]
+    if entry["kind"] == "conversation-guide":
+        lines.extend(
+            [
+                "",
+                f"Search keywords: {', '.join(entry['keywords'])}",
+            ]
+        )
     if entry["legacy_link"]:
         lines.extend(
             [

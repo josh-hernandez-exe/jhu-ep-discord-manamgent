@@ -19,7 +19,7 @@ Every entry includes:
 | Field | Rule |
 | --- | --- |
 | `id` | Stable lowercase slug; unique |
-| `kind` | `resource`, `directory`, or `course-guide` |
+| `kind` | `resource`, `directory`, `course-guide`, or `conversation-guide` |
 | `audience` | Must be `public` |
 | `destination` | Must be in the destination allowlist |
 | `title` | Non-empty, at most 120 characters |
@@ -35,6 +35,11 @@ Every entry includes:
 Approved entries reject unresolved `<PLACEHOLDER>` values, Discord mentions,
 private destination aliases, unknown fields, and final text over 2,000
 characters. URL prefixes must match exactly at a path boundary.
+
+Use `conversation-guide` for a manually selected, public legacy discussion.
+The summary must be original and the `legacy_link` must point to the start of
+the selected conversation. The tool never opens that link or mines its
+messages.
 
 ## Publication ledger
 

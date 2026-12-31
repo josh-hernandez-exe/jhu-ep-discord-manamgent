@@ -31,5 +31,22 @@ python -m migration diff migration/examples/demo.json migration/examples/demo-re
 The validator cannot prove rights, link access, or factual accuracy. It makes
 unsafe input fail visibly; reviewers remain accountable for the content.
 
+## Public legacy conversation backreferences
+
+For a high-value ongoing conversation in an approved public legacy program
+channel, a moderator can prepare a `conversation-guide` entry:
+
+1. Open the original conversation manually and copy the link to its first
+   relevant message.
+2. Write a concise original summary of the durable takeaway.
+3. Record search keywords, the intended new destination, and a review date.
+4. Validate and render the entry offline.
+5. Publish the rendered text manually in the matching new program channel.
+
+The new Discord server search finds the summary and keywords; the approved link
+takes readers with the necessary legacy access to the original context. This
+is a reference workflow, not an archive, transcript replay, or copy of member
+messages. No bot or tool crawls, scrapes, or summarizes Discord conversations.
+
 See [schema.md](schema.md) and
 [the migration system document](../docs/systems/migration-kit.md).
