@@ -19,3 +19,8 @@ docs/initial-plan/
 .local/
 runtime/
 data/
+
+# Keep token-bearing env variants private while retaining tracked examples.
+*.env*
+!.env.example
+!*.env.example

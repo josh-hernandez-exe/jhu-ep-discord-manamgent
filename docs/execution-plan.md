@@ -76,11 +76,11 @@ dated assumptions in the private planning material.
   the tooling intentionally does not scrape or summarize Discord history.
 - [ ] Deploy the approved summary site only after a real public manifest,
   public base URL, repository release review, and Pages configuration.
-- [ ] Reword the live `course-requests` pinned guide from
+- [x] Reword the live `course-requests` pinned guide from
   `creation/course-request-guide.md`: `/course request`, the two-request
   threshold, persistent restore, and approximate May/August/December archive
-  targets when Discord browser access is available.
-- [ ] Update the live server description/name to say `student-and-alumni-run`
+  targets.
+- [x] Update the live server description/name to say `student-and-alumni-run`
   and make clear that faculty participation is welcome but not required.
 - [ ] Test all links with a second existing legacy member and a newcomer.
 
@@ -105,7 +105,8 @@ dated assumptions in the private planning material.
 - [x] Create the separate **JHU EP Migration Bot** application for the
   replacement-server publisher, as reported by the account holder.
 - [x] Keep all privileged Gateway intents disabled.
-- [ ] Upload the generated icon after browser file selection is available.
+- [x] Upload the generated icon to the replacement server and both bot
+  applications.
 - [ ] Transfer the application into a Developer Team with a trusted backup
   maintainer after human review.
 - [x] Configure Guild Install, `bot` + `applications.commands`, and the
@@ -115,12 +116,14 @@ dated assumptions in the private planning material.
   create/sync and complete inventory spike passes in a sandbox.
 - [ ] Deploy only on an approved always-on host with encrypted backups and a
   second operator.
-- [ ] Fill the private bot token, role IDs, and course category IDs in the
-  local/deployment env, then run the live non-admin connection drill.
-- [ ] Fill the Migration Bot token, role IDs, destination map, and approved
-  manifest, then run its local check and live sandbox connection.
-- [ ] Start either bot process locally against Discord; the no-network
-  `--check-config` checks are the only local runs completed so far.
+- [x] Fill the private bot tokens, role IDs, destination map, and course
+  category IDs in mode-0600 gitignored local env files; validate both configs.
+- [x] Start both bot processes locally against Discord. Both authenticated
+  to Gateway; commands remain unavailable until guild installation and sync.
+- [ ] Complete the MFA-protected guild installation for both private apps,
+  then sync their guild commands.
+- [ ] Replace the valid zero-entry local Migration manifest with reviewed
+  approved entries before the publication drill.
 - [ ] Configure the Migration Bot with one exact destination-channel map and a
   reviewed read-only manifest, then run the sandbox publish/update/repair drill.
 - [ ] Rehearse restart recovery, an operation marked `needs_repair`, and a
@@ -145,16 +148,16 @@ dated assumptions in the private planning material.
 
 ## Current blockers requiring humans
 
-- Both applications are private, guild-only, and configured with least
-  privilege. Discord MFA still blocks token reset and guild installation.
-- Migration Bot production installation and destination mapping still need
-  the human application token and a reviewed manifest.
+- Both applications are private and guild-only, with real tokens stored only
+  in mode-0600 gitignored env files. Discord MFA still blocks guild
+  installation, so neither app has slash commands in the replacement guild.
+- Migration Bot has a valid zero-entry local manifest and exact destination
+  mappings. A human-reviewed approved manifest is still required before any
+  publication.
 - Native Discord Web Presence cannot be changed by a bot. It requires an owner
   or Administrator and currently remains off until public/discovery/privacy
   review. Channel Messages must not be enabled by default for member
   discussion.
-- The generated replacement-server and application icon exists in the
-  repository, but Discord upload is blocked until browser file selection works.
 - Real Admin/Moderator/Faculty assignments require consent from named people.
 - Public cutover needs exact date, reviewed message, tested invite, and a second
   moderator's approval.
@@ -164,13 +167,15 @@ dated assumptions in the private planning material.
 ## Verification completed
 
 - 19 migration toolkit tests pass.
-- 52 pytest tests pass across Course Manager and Migration Bot.
+- 55 pytest tests pass across Course Manager and Migration Bot.
 - The checked-in 325-course EP catalogue exactly reproduces from the reviewed
   public-browser export and preserves direct official description links.
 - The **JHU EP Course Manager** application was created with no privileged
   Gateway intents enabled.
 - The generated 512 by 512 original icon is reproducible from the tracked
-  generator.
+  generator and is uploaded to the replacement server and both applications.
+- Both bots currently authenticate from their private local env files and
+  remain connected to Discord Gateway while production mutations stay disabled.
 - GitHub CI and both Course Manager and Migration Bot GHCR image publication
   pass on `main`.
 - Ruff and strict mypy pass for the bot.
