@@ -17,6 +17,7 @@ REQUIRED_PATHS = {
     "migration/schema.md",
     "bots/course-manager/README.md",
     "bots/course-manager/OPERATIONS.md",
+    "bots/interaction-flows.md",
     "bots/migration-bot/README.md",
     "bots/migration-bot/OPERATIONS.md",
     "bots/migration-bot/privacy.md",

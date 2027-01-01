@@ -56,8 +56,8 @@ workspace:
   single `uv.lock`
 - each independently deployable bot under `bots/` owns its own
   `pyproject.toml`, runtime dependencies, CLI, and container
-- `migration/` and `scripts/` currently use only the Python standard library,
-  so they do not need additional workspace packages
+- `migration/` is a shared standard-library workspace package consumed by the
+  Migration Bot; `scripts/` remain direct standard-library utilities
 - one root `.venv` is intentional and is the workspace interpreter target; do
   not create nested bot environments
 

@@ -57,6 +57,7 @@ This bot is a second independent package in the repository's uv workspace:
 ```bash
 uv sync --locked --all-packages
 uv run --frozen pytest -q
+uv run --frozen jhu-ep-migration-bot --check-config
 uv run --frozen jhu-ep-migration-bot --sync-commands
 ```
 

@@ -17,6 +17,9 @@ human-authored, approved conversation guides in the replacement server. It is
 not installed in the legacy server, does not read old Discord messages, and
 does not enable Discord Web Presence.
 
+See [Bot interaction flows](interaction-flows.md) for the member, faculty,
+Moderator, and Admin command matrix.
+
 `bots/` is a collection of independent Python application packages. Each bot
 owns its own `pyproject.toml`, runtime dependencies, tests, and deployment
 files. Root `pyproject.toml`, `uv.lock`, and `.venv` provide one shared

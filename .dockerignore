@@ -26,6 +26,7 @@ migration
 !migration/
 !migration/*.py
 !migration/__init__.py
+!migration/pyproject.toml
 migration/tests
 migration/examples
 scripts

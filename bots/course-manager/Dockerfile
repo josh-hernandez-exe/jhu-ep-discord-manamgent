@@ -13,6 +13,7 @@ WORKDIR /app
 COPY pyproject.toml uv.lock .python-version ./
 COPY bots/course-manager/pyproject.toml ./bots/course-manager/pyproject.toml
 COPY bots/migration-bot/pyproject.toml ./bots/migration-bot/pyproject.toml
+COPY migration/pyproject.toml ./migration/pyproject.toml
 COPY bots/course-manager/src ./bots/course-manager/src
 COPY bots/course-manager/catalog.csv ./catalog.csv
 RUN uv sync --locked --no-dev --no-editable --package jhu-ep-course-manager \

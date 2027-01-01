@@ -97,8 +97,8 @@ dated assumptions in the private planning material.
 
 - [x] Choose and implement an autonomous, bot-owned course lifecycle with a
   manual fallback only for outages and repair.
-- [x] Add a gitignored local Course Manager env template with the known guild
-  and bot channel IDs; verify the 2027-spring May 31 target offline.
+- [x] Add gitignored local env templates for Course Manager and Migration Bot;
+  verify the 2027-spring May 31 target and both package manifests offline.
 - [x] Register the **JHU EP Course Manager** Discord application.
 - [x] Create the separate **JHU EP Migration Bot** application for the
   replacement-server publisher, as reported by the account holder.
@@ -114,6 +114,10 @@ dated assumptions in the private planning material.
   second operator.
 - [ ] Fill the private bot token, role IDs, and course category IDs in the
   local/deployment env, then run the live non-admin connection drill.
+- [ ] Fill the Migration Bot token, role IDs, destination map, and approved
+  manifest, then run its local check and live sandbox connection.
+- [ ] Start either bot process locally against Discord; the no-network
+  `--check-config` checks are the only local runs completed so far.
 - [ ] Configure the Migration Bot with one exact destination-channel map and a
   reviewed read-only manifest, then run the sandbox publish/update/repair drill.
 - [ ] Rehearse restart recovery, an operation marked `needs_repair`, and a
@@ -159,7 +163,7 @@ dated assumptions in the private planning material.
 ## Verification completed
 
 - 19 migration toolkit tests pass.
-- 49 pytest tests pass across Course Manager and Migration Bot.
+- 52 pytest tests pass across Course Manager and Migration Bot.
 - The checked-in 325-course EP catalogue exactly reproduces from the reviewed
   public-browser export and preserves direct official description links.
 - The **JHU EP Course Manager** application was created with no privileged

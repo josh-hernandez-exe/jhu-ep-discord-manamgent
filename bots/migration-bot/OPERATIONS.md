@@ -15,6 +15,7 @@
 8. Keep `MIGRATION_BOT_MUTATIONS_ENABLED=false` until release review.
 9. Rehearse changing one entry to `withdrawn` and `/migration withdraw` on the
    bot-owned message.
+10. Run `jhu-ep-migration-bot --check-config` before every live connection.
 
 ## Publication
 

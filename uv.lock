@@ -12,6 +12,7 @@ members = [
     "jhu-ep-course-manager",
     "jhu-ep-discord-management",
     "jhu-ep-migration-bot",
+    "jhu-ep-migration-kit",
 ]
 
 [[package]]
@@ -439,6 +440,7 @@ source = { editable = "bots/migration-bot" }
 dependencies = [
     { name = "aiosqlite" },
     { name = "discord-py" },
+    { name = "jhu-ep-migration-kit" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
 ]
@@ -447,9 +449,15 @@ dependencies = [
 requires-dist = [
     { name = "aiosqlite", specifier = ">=0.21,<1" },
     { name = "discord-py", specifier = ">=2.6,<3" },
+    { name = "jhu-ep-migration-kit", editable = "migration" },
     { name = "pydantic", specifier = ">=2.10,<3" },
     { name = "pydantic-settings", specifier = ">=2.7,<3" },
 ]
+
+[[package]]
+name = "jhu-ep-migration-kit"
+version = "0.1.0"
+source = { editable = "migration" }
 
 [[package]]
 name = "librt"

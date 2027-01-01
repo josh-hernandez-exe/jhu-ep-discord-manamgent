@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, Mock
 import discord
 import pytest
 
-from course_manager.bot import CourseManagerCog, _manual_source_url
+from course_manager.bot import CourseManagerCog, _is_mod, _manual_source_url
 from course_manager.config import Settings
 from course_manager.errors import CourseManagerError
 from course_manager.storage import Storage
@@ -120,6 +120,36 @@ def test_operator_commands_are_restricted_to_bot_admin() -> None:
     interaction.channel.id = int(settings.course_requests_channel_id)
     with pytest.raises(CourseManagerError):
         cog.require_operator_channel(interaction)
+
+
+def test_faculty_is_not_implicitly_a_course_operator() -> None:
+    settings = Settings.model_validate(BASE)
+    member = Mock(spec=discord.Member)
+    member.guild_permissions = Mock()
+    member.guild_permissions.administrator = False
+    faculty_role = Mock()
+    faculty_role.id = 123456789012345685
+    member.roles = [faculty_role]
+
+    assert _is_mod(member, settings) is False
+
+
+def test_pending_members_cannot_use_course_commands() -> None:
+    settings = Settings.model_validate(BASE)
+    bot = discord.Client(intents=discord.Intents.none())
+    cog = CourseManagerCog(bot, settings, Mock(spec=Storage), {})
+    guild = Mock(spec=discord.Guild)
+    guild.id = int(settings.guild_id)
+    member = Mock(spec=discord.Member)
+    member.bot = False
+    member.pending = True
+    member.is_timed_out.return_value = False
+    interaction = Mock(spec=discord.Interaction)
+    interaction.guild = guild
+    interaction.user = member
+
+    with pytest.raises(CourseManagerError):
+        cog.require_member(interaction)
 
 
 def test_manual_catalog_source_cannot_store_authenticated_sis_url() -> None:

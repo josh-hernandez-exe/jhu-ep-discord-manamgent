@@ -369,6 +369,17 @@ def main() -> None:
         stream=sys.stdout,
     )
     settings = get_settings()
+    if "--check-config" in sys.argv:
+        manifest = load_manifest(settings.manifest_path)
+        approved = sum(entry["state"] == "approved" for entry in manifest["entries"])
+        mappings = len(settings.destinations())
+        print(
+            "Migration Bot config is valid: "
+            f"{approved} approved {'entry' if approved == 1 else 'entries'}; "
+            f"{mappings} destination {'mapping' if mappings == 1 else 'mappings'}; "
+            f"mutations_enabled={str(settings.mutations_enabled).lower()}"
+        )
+        return
     bot = MigrationBot(settings)
 
     @bot.event

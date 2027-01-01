@@ -10,12 +10,16 @@ requires-python = ">=3.12"
 dependencies = [
   "aiosqlite>=0.21,<1",
   "discord.py>=2.6,<3",
+  "jhu-ep-migration-kit",
   "pydantic>=2.10,<3",
   "pydantic-settings>=2.7,<3",
 ]
 
 [project.scripts]
 jhu-ep-migration-bot = "migration_bot.bot:main"
+
+[tool.uv.sources]
+jhu-ep-migration-kit = { workspace = true }
 
 [tool.setuptools.packages.find]
 where = ["src"]

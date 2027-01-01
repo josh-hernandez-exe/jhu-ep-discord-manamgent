@@ -18,7 +18,7 @@ package = false
 required-version = "==0.14.0"
 
 [tool.uv.workspace]
-members = ["bots/course-manager", "bots/migration-bot"]
+members = ["migration", "bots/course-manager", "bots/migration-bot"]
 
 [tool.ruff]
 line-length = 100
