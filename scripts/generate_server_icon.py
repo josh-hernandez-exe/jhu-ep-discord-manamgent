@@ -14,44 +14,59 @@ SPIRIT_BLUE = (104, 172, 229, 255)
 WHITE = (255, 255, 255, 255)
 TRANSPARENT = (0, 0, 0, 0)
 
-E_RECTS = (
-    (112, 188, 28, 168),
-    (112, 188, 112, 28),
-    (112, 258, 94, 28),
-    (112, 328, 112, 28),
+OUTER_SHIELD = (
+    (256, 64),
+    (388, 108),
+    (382, 258),
+    (354, 326),
+    (304, 386),
+    (256, 426),
+    (208, 386),
+    (158, 326),
+    (130, 258),
+    (124, 108),
 )
-P_RECTS = (
-    (286, 188, 28, 168),
-    (286, 188, 112, 28),
-    (286, 258, 94, 28),
-    (370, 188, 28, 98),
+INNER_SHIELD = (
+    (256, 94),
+    (362, 129),
+    (356, 247),
+    (335, 306),
+    (292, 354),
+    (256, 386),
+    (220, 354),
+    (177, 306),
+    (156, 247),
+    (150, 129),
 )
-J_RECTS = (
-    (143, 98, 65, 12),
-    (193, 98, 15, 42),
-    (158, 128, 50, 12),
-    (143, 116, 15, 24),
+COMMUNITY_CHEVRON = (
+    (168, 218),
+    (204, 190),
+    (256, 242),
+    (308, 190),
+    (344, 218),
+    (344, 246),
+    (256, 334),
+    (168, 246),
 )
-H_RECTS = (
-    (229, 98, 14, 42),
-    (267, 98, 14, 42),
-    (229, 113, 52, 12),
-)
-U_RECTS = (
-    (302, 98, 14, 30),
-    (340, 98, 14, 30),
-    (302, 128, 52, 12),
-)
-COMMUNITY_DOTS = ((206, 400, 10), (256, 400, 10), (306, 400, 10))
+COMMUNITY_DOTS = ((198, 168, 20), (314, 168, 20), (256, 356, 20))
 
 
 def _inside_circle(x: float, y: float, center: float, radius: float) -> bool:
     return (x - center) ** 2 + (y - center) ** 2 <= radius**2
 
 
-def _inside_rect(x: float, y: float, rect: tuple[int, int, int, int]) -> bool:
-    left, top, width, height = rect
-    return left <= x < left + width and top <= y < top + height
+def _inside_polygon(x: float, y: float, points: tuple[tuple[int, int], ...]) -> bool:
+    inside = False
+    previous_x, previous_y = points[-1]
+    for current_x, current_y in points:
+        if (current_y > y) != (previous_y > y):
+            intersection_x = (previous_x - current_x) * (y - current_y) / (
+                previous_y - current_y
+            ) + current_x
+            if x < intersection_x:
+                inside = not inside
+        previous_x, previous_y = current_x, current_y
+    return inside
 
 
 def _inside_dot(x: float, y: float, dot: tuple[int, int, int]) -> bool:
@@ -66,11 +81,13 @@ def _sample_at(x: float, y: float) -> tuple[int, int, int, int]:
     distance_squared = (x - center) ** 2 + (y - center) ** 2
     if distance_squared >= 220**2:
         return SPIRIT_BLUE
-    if any(_inside_rect(x, y, rect) for rect in (*J_RECTS, *H_RECTS, *U_RECTS, *E_RECTS, *P_RECTS)):
-        return WHITE
-    if 178 <= x <= 334 and 410 <= y < 418:
-        return SPIRIT_BLUE
-    if any(_inside_dot(x, y, dot) for dot in COMMUNITY_DOTS):
+    if _inside_polygon(x, y, INNER_SHIELD):
+        if any(_inside_dot(x, y, dot) for dot in COMMUNITY_DOTS):
+            return WHITE
+        if _inside_polygon(x, y, COMMUNITY_CHEVRON):
+            return SPIRIT_BLUE
+        return HERITAGE_BLUE
+    if _inside_polygon(x, y, OUTER_SHIELD):
         return WHITE
     return HERITAGE_BLUE
 
@@ -90,39 +107,33 @@ def _antialiased_pixel(x: int, y: int) -> tuple[int, int, int, int]:
 
 
 def svg_text() -> str:
-    letter_rects = "\n".join(
-        f'    <rect x="{x}" y="{y}" width="{width}" height="{height}" />'
-        for x, y, width, height in (
-            *J_RECTS,
-            *H_RECTS,
-            *U_RECTS,
-            *E_RECTS,
-            *P_RECTS,
-        )
-    )
     dot_circles = "\n".join(
         f'    <circle cx="{x}" cy="{y}" r="{radius}" />' for x, y, radius in COMMUNITY_DOTS
     )
+    outer_points = " ".join(f"{x},{y}" for x, y in OUTER_SHIELD)
+    inner_points = " ".join(f"{x},{y}" for x, y in INNER_SHIELD)
+    chevron_points = " ".join(f"{x},{y}" for x, y in COMMUNITY_CHEVRON)
     svg_open = (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{SIZE}" '
         f'height="{SIZE}" viewBox="0 0 {SIZE} {SIZE}" role="img" '
         'aria-labelledby="title description">'
     )
     description = (
-        "An original stacked JHU EP community mark on a Heritage Blue field. "
-        "Three nodes represent students, faculty, and alumni. It is not an "
-        "official Johns Hopkins logo."
+        "An original shield-led JHU EP community mark on a Heritage Blue field. "
+        "Three nodes represent students, faculty, and alumni. The silhouette is "
+        "an original community graphic, not the official Johns Hopkins shield."
     )
     return f"""{svg_open}
-  <title id="title">JHU EP community original mark</title>
+  <title id="title">JHU EP community shield-led mark</title>
   <description id="description">{description}</description>
   <circle cx="256" cy="256" r="240" fill="#002D72" />
   <circle cx="256" cy="256" r="230" fill="none" stroke="#68ACE5" stroke-width="20" />
+  <polygon points="{outer_points}" fill="#FFFFFF" />
+  <polygon points="{inner_points}" fill="#002D72" />
+  <polygon points="{chevron_points}" fill="#68ACE5" />
   <g fill="#FFFFFF">
-{letter_rects}
 {dot_circles}
   </g>
-  <path d="M178 414H334" fill="none" stroke="#68ACE5" stroke-width="8" />
 </svg>
 """
 
@@ -153,7 +164,7 @@ def png_bytes() -> bytes:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Generate the original JHU EP community server icon."
+        description="Generate the original shield-led JHU EP community server icon."
     )
     parser.add_argument(
         "--out",

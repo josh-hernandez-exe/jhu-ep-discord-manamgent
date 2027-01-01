@@ -49,7 +49,8 @@ dated assumptions in the private planning material.
   `.venv`, and Docker Compose support.
 - [x] Add GHCR image publishing and private/public homelab deployment docs.
 - [x] Add CI and docs synchronization checks.
-- [x] Add a deterministic original EP server mark and its source generator.
+- [x] Add a deterministic original shield-led EP server mark and its source
+  generator.
 - [x] Split the implementation into focused Conventional Commits and push
   `main` to the private origin.
 - [x] Validate both bots' Compose files in CI and publish their images to GHCR
@@ -172,8 +173,9 @@ dated assumptions in the private planning material.
   public-browser export and preserves direct official description links.
 - The **JHU EP Course Manager** application was created with no privileged
   Gateway intents enabled.
-- The generated 512 by 512 original icon is reproducible from the tracked
-  generator and is uploaded to the replacement server and both applications.
+- The generated 512 by 512 original shield-led icon is reproducible from the
+  tracked generator and is uploaded to the replacement server and both
+  applications.
 - Both bots currently authenticate from their private local env files and
   remain connected to Discord Gateway while production mutations stay disabled.
 - GitHub CI and both Course Manager and Migration Bot GHCR image publication

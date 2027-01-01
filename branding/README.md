@@ -1,10 +1,10 @@
 # Server icon
 
-The replacement server uses an original **JHU EP community** mark rather than
-the university shield or an official division logo. The stacked geometric
-`JHU`/`EP` hierarchy stays readable in Discord's circular avatar, and the three
-connected nodes represent students, faculty, and alumni participating in the
-same community.
+The replacement server uses an original **shield-led JHU EP community** mark.
+It deliberately does not copy the university shield, a division shield, or any
+official crest. The generic shield silhouette stays readable in Discord's
+circular avatar, while three nodes represent students, faculty, and alumni
+participating in the same community.
 
 The design follows the public Johns Hopkins brand system where it is safe for
 an unofficial, student-and-alumni-run community:
@@ -15,15 +15,16 @@ an unofficial, student-and-alumni-run community:
   circle and community accent.
 - White creates high contrast, with no secondary color competing for
   attention.
-- The letters are original geometric sans-serif forms; they are not the
-  university wordmark, a division lockup, or a traced/recolored official asset.
+- The shield outline and connected community chevron are original geometric
+  forms; they are not a traced, recolored, or reconstructed official shield.
 
 The official [primary-logo rules](https://brand.jhu.edu/visual-identity/primary-logo/)
 prohibit altering or recreating the university logo system. The
 [social-media guidance](https://brand.jhu.edu/applying-the-brand/social-media/)
-also says custom profile images cannot use primary logos, lockups, spirit
-marks, or secondary unit graphics. The university's [EP marketing and
-communications page](https://ep.jhu.edu/media/marketing-and-communications/)
+reserves shield-centered Style A for official division and flagship accounts
+and says custom profile images cannot use primary logos, lockups, spirit marks,
+or secondary unit graphics. The university's
+[EP marketing and communications page](https://ep.jhu.edu/media/marketing-and-communications/)
 points maintainers to those same identity standards. Accordingly, this mark
 does not claim university endorsement.
 
@@ -32,7 +33,7 @@ social account, do not adapt this image. Request the current approved avatar
 template from University Communications and replace the icon through that
 review process.
 
-The generator uses those colors and simple geometric letterforms:
+The generator uses those colors and an original shield silhouette:
 
 ```bash
 python scripts/generate_server_icon.py --out branding
