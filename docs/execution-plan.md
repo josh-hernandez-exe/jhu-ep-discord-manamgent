@@ -45,6 +45,8 @@ dated assumptions in the private planning material.
   new courses absent from the public catalogue.
 - [x] Adopt one root uv workspace, lockfile, `.venv`, and Python 3.12 pin;
   deployable bots retain independent package manifests.
+- [x] Align the development container with Python 3.12, pinned uv, the root
+  `.venv`, and Docker Compose support.
 - [x] Add GHCR image publishing and private/public homelab deployment docs.
 - [x] Add CI and docs synchronization checks.
 - [x] Add a deterministic original EP server mark and its source generator.
@@ -106,8 +108,9 @@ dated assumptions in the private planning material.
 - [ ] Upload the generated icon after browser file selection is available.
 - [ ] Transfer the application into a Developer Team with a trusted backup
   maintainer after human review.
-- [ ] Configure Guild Install, `bot` + `applications.commands`, and the
-  documented least-privilege bot permissions after human review.
+- [x] Configure Guild Install, `bot` + `applications.commands`, and the
+  documented least-privilege permissions for both private owner-controlled
+  applications.
 - [ ] Keep production mutations disabled until the non-admin
   create/sync and complete inventory spike passes in a sandbox.
 - [ ] Deploy only on an approved always-on host with encrypted backups and a
@@ -142,8 +145,8 @@ dated assumptions in the private planning material.
 
 ## Current blockers requiring humans
 
-- The application exists, but human review is still needed before public
-  install settings, a bot token reset, or any production installation.
+- Both applications are private, guild-only, and configured with least
+  privilege. Discord MFA still blocks token reset and guild installation.
 - Migration Bot production installation and destination mapping still need
   the human application token and a reviewed manifest.
 - Native Discord Web Presence cannot be changed by a bot. It requires an owner
@@ -152,8 +155,6 @@ dated assumptions in the private planning material.
   discussion.
 - The generated replacement-server and application icon exists in the
   repository, but Discord upload is blocked until browser file selection works.
-- The dev-container remains an uncommitted Python 3.15 template; changing it was
-  denied by the environment, so Python 3.12 stack alignment is not complete.
 - Real Admin/Moderator/Faculty assignments require consent from named people.
 - Public cutover needs exact date, reviewed message, tested invite, and a second
   moderator's approval.

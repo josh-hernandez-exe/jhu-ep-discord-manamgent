@@ -85,6 +85,8 @@ only that bot's runtime dependencies, not the repository's test tools.
 
 The `.venv` directory stays ignored and disposable. The committed
 `pyproject.toml`, `uv.lock`, and `.python-version` are the reproducible inputs.
+The development container uses Python 3.12, installs the pinned uv version,
+creates the same root `.venv`, and syncs all locked workspace packages.
 
 ## Contributing
 
