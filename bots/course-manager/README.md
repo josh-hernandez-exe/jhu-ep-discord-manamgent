@@ -29,6 +29,8 @@ The bot owns routine lifecycle operations when deployed with
 `COURSE_MANAGER_MUTATIONS_ENABLED=true`. Two distinct eligible requests
 automatically create or restore a course channel. A scheduled 15-minute worker
 evaluates all active managed course channels near the configured term close.
+If the process starts before OAuth installation completes, the worker keeps
+retrying and waits for the configured guild instead of terminating.
 The default archive target is May 31 for spring, August 31 for summer, and
 December 31 for fall; an operator can override a term's exact date. These are
 maintenance targets rather than public response guarantees.

@@ -820,9 +820,12 @@ class CourseManagerCog:
 
     async def process_due_terms(self) -> None:
         """Automatically archive eligible courses at each configured term end."""
-        guild = self.adapter.configured_guild()
         today = datetime.now(UTC).date()
-        for term in await self.storage.due_terms(self.settings.guild_id, today):
+        due_terms = await self.storage.due_terms(self.settings.guild_id, today)
+        if not due_terms:
+            return
+        guild = self.adapter.configured_guild()
+        for term in due_terms:
             await self.storage.set_term_state(self.settings.guild_id, term, "closing")
             courses = await self.storage.managed_courses_for_term(self.settings.guild_id, term)
             snapshots = [
@@ -994,8 +997,20 @@ class CourseManagerBot(discord.Client):
 
     @tasks.loop(minutes=15)
     async def lifecycle_task(self) -> None:
-        if self.course_manager is not None:
+        await self.run_lifecycle_once()
+
+    async def run_lifecycle_once(self) -> None:
+        if self.course_manager is None:
+            return
+        try:
             await self.course_manager.process_due_terms()
+        except CourseManagerError as exc:
+            if exc.code is not ErrorCode.WRONG_GUILD:
+                raise
+            log.warning(
+                "Course lifecycle is waiting for configured guild %s to become available",
+                self.settings.guild_id,
+            )
 
     @lifecycle_task.before_loop
     async def before_lifecycle_task(self) -> None:

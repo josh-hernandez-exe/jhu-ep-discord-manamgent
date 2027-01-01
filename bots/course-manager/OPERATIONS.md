@@ -27,6 +27,10 @@ The bot refuses invalid settings and catalogues. Readiness includes:
 - compatible schema
 - successful storage open
 
+An authenticated process may wait safely before the first guild installation:
+it logs a missing configured guild and retries on the 15-minute lifecycle tick.
+Do not treat that pre-install Gateway connection as readiness for slash commands.
+
 Dependency state comes from the root `uv.lock`. A deployment image installs
 only the `jhu-ep-course-manager` workspace package, while the repository's root
 `.venv` contains the development dependency group. Never run `pip` or create a

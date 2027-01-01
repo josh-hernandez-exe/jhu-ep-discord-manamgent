@@ -7,9 +7,14 @@ from unittest.mock import AsyncMock, Mock
 import discord
 import pytest
 
-from course_manager.bot import CourseManagerCog, _is_mod, _manual_source_url
+from course_manager.bot import (
+    CourseManagerBot,
+    CourseManagerCog,
+    _is_mod,
+    _manual_source_url,
+)
 from course_manager.config import Settings
-from course_manager.errors import CourseManagerError
+from course_manager.errors import CourseManagerError, ErrorCode
 from course_manager.storage import Storage
 
 BASE = {
@@ -74,6 +79,37 @@ async def test_due_term_archives_course_and_closes_after_verified_move(
         assert record is not None
         assert record.status == "archived"
         assert await storage.due_terms(settings.guild_id, today) == []
+
+
+@pytest.mark.asyncio
+async def test_due_term_processing_does_not_require_guild_when_nothing_is_due(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = Settings.model_validate(BASE)
+    bot = discord.Client(intents=discord.Intents.none())
+
+    async with Storage(tmp_path / "test.sqlite") as storage:
+        cog = CourseManagerCog(bot, settings, storage, {})
+        configured_guild = Mock(side_effect=AssertionError("guild lookup was not expected"))
+        monkeypatch.setattr(cog.adapter, "configured_guild", configured_guild)
+
+        await cog.process_due_terms()
+
+        configured_guild.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_lifecycle_waits_for_unavailable_configured_guild() -> None:
+    bot = Mock(spec=CourseManagerBot)
+    bot.settings = Settings.model_validate(BASE)
+    bot.course_manager = Mock(spec=CourseManagerCog)
+    bot.course_manager.process_due_terms = AsyncMock(
+        side_effect=CourseManagerError(ErrorCode.WRONG_GUILD, "guild unavailable")
+    )
+
+    await CourseManagerBot.run_lifecycle_once(bot)
+
+    bot.course_manager.process_due_terms.assert_awaited_once()
 
 
 @pytest.mark.asyncio

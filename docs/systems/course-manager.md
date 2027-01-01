@@ -47,7 +47,9 @@ The lifecycle planner provides deterministic close previews for overlap, keep,
 hold, archived, and repair decisions. The adapter then executes only
 allowlisted category moves or creates and verifies the observed category.
 Default planning targets are May 31, August 31, and December 31; `/term set`
-can override a specific date.
+can override the next target. Before guild installation, an authenticated
+process keeps its lifecycle scheduler alive and retries when the configured
+guild becomes visible; this wait state does not count as command readiness.
 
 ## Deployment and persistence
 
