@@ -44,7 +44,7 @@ Install only:
 - scopes: `bot`, `applications.commands`
 - Guilds intent
 - no Members, Presence, or Message Content privileged intent
-- View Channels, Read Message History, Send Messages, and Embed Links
+- View Channels, Read Message History, and Send Messages
 - no Administrator, Manage Channels, Manage Messages, Kick/Ban, or Webhooks
 
 Install the bot only in the replacement guild. It must not be added to the
@@ -68,6 +68,9 @@ replacement-server channel snowflake:
 ```dotenv
 MIGRATION_BOT_DESTINATION_CHANNELS=systems-engineering=123456789012345678,computer-science=123456789012345679
 ```
+
+Aliases contain 2-64 lowercase letters, digits, or hyphens. Short program
+aliases such as `ai` are valid.
 
 `MIGRATION_BOT_MUTATIONS_ENABLED` defaults to `false`. Enable it only after a
 sandbox publish/update drill and a human application release review.

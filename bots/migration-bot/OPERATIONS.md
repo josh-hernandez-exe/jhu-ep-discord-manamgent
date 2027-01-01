@@ -8,7 +8,9 @@
 3. Validate the manifest with `python -m migration validate`.
 4. Put the approved manifest on the host at a read-only bind-mount path. Restart
    the service whenever that file changes because startup is atomic.
-5. Fill exact `alias=snowflake` destination mappings.
+5. Fill exact `alias=snowflake` destination mappings. Aliases are 2-64
+   lowercase letters, digits, or hyphens, so short names such as `ai` are
+   valid.
 6. Run sandbox preview, first publish, same-content retry, revised-content
    update, and `needs_repair` recovery drills.
 7. Confirm a duplicate `/migration publish` updates nothing.

@@ -27,6 +27,12 @@ def test_settings_parse_destination_channel_allowlist() -> None:
     }
 
 
+def test_settings_accept_two_character_program_alias() -> None:
+    configured = BASE | {"MIGRATION_BOT_DESTINATION_CHANNELS": "ai=123456789012345682"}
+    settings = Settings.model_validate(configured)
+    assert settings.destinations() == {"ai": "123456789012345682"}
+
+
 def test_settings_reject_duplicate_destination_aliases() -> None:
     invalid = BASE | {
         "MIGRATION_BOT_DESTINATION_CHANNELS": (

@@ -26,6 +26,10 @@ perform:
 3. Write an original summary and search keywords.
 4. Obtain second-review approval and record a destination alias.
 
+Destination aliases are stable 2-64-character lowercase slugs containing
+letters, digits, or hyphens. This permits short program aliases such as `ai`
+without relaxing the exact channel-ID mapping requirement.
+
 The bot validates the committed/mounted manifest and publishes only entries
 whose state is `approved`. Its commands run only for Admin/Moderator roles in
 the configured `#bot-admin`. A retry is idempotent; changed approved content
@@ -63,8 +67,8 @@ Current policy is therefore:
 
 ## Permissions and persistence
 
-The bot needs View Channels, Read Message History, Send Messages, and Embed
-Links in allowlisted destination channels. It needs no privileged intents,
+The bot needs View Channels, Read Message History, and Send Messages in
+allowlisted destination channels. It needs no privileged intents, Embed Links,
 Manage Channels, Manage Messages, Kick/Ban, Webhooks, or Administrator.
 
 SQLite stores publication IDs, content hashes, mapped channel IDs, bot-owned

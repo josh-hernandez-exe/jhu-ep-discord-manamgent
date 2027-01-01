@@ -10,7 +10,7 @@ from typing import Annotated
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
-_ALIAS_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]{2,63}$")
+_ALIAS_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]{1,63}$")
 
 
 class Settings(BaseSettings):
