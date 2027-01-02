@@ -19,7 +19,7 @@ University service.
 | Self-hosted course bot | [Course Manager](bots/course-manager/README.md) |
 | Destination-only migration publisher | [Migration Bot](bots/migration-bot/README.md) |
 | Operations and succession | [Admin and maintenance](admin-maintenance/README.md) |
-| Original server icon and generator | [Branding](branding/README.md) |
+| Official shield icon assets and generator | [Branding](branding/README.md) |
 | Architecture and code change map | [System docs](docs/systems/README.md) |
 
 ## Current delivery model
