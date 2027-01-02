@@ -119,10 +119,8 @@ dated assumptions in the private planning material.
   second operator.
 - [x] Fill the private bot tokens, role IDs, destination map, and course
   category IDs in mode-0600 gitignored local env files; validate both configs.
-- [x] Start both bot processes locally against Discord. Both authenticated
-  to Gateway; commands remain unavailable until guild installation and sync.
-- [ ] Complete the MFA-protected guild installation for both private apps,
-  then sync their guild commands.
+- [x] Start both bot processes locally against Discord, install both private
+  apps into the replacement guild, and sync their guild commands.
 - [ ] Replace the valid zero-entry local Migration manifest with reviewed
   approved entries before the publication drill.
 - [ ] Configure the Migration Bot with one exact destination-channel map and a
@@ -149,9 +147,6 @@ dated assumptions in the private planning material.
 
 ## Current blockers requiring humans
 
-- Both applications are private and guild-only, with real tokens stored only
-  in mode-0600 gitignored env files. Discord MFA still blocks guild
-  installation, so neither app has slash commands in the replacement guild.
 - Migration Bot has a valid zero-entry local manifest and exact destination
   mappings. A human-reviewed approved manifest is still required before any
   publication.
@@ -176,8 +171,19 @@ dated assumptions in the private planning material.
 - The generated 512 by 512 official-shield Discord icon is reproducible from
   the pinned university brand assets and is uploaded to the replacement server
   and both applications.
-- Both bots currently authenticate from their private local env files and
-  remain connected to Discord Gateway while production mutations stay disabled.
+- Both bots are installed in the replacement guild, authenticate from their
+  private local env files, and remain connected to Discord Gateway while
+  production course mutations stay disabled.
+- Course Manager guild commands respond live in `#course-requests`: `/course
+  info` returned the reviewed 535.610 catalogue data ephemerally, and
+  `/archive access false` returned `(already set)` without changing the owner's
+  roles.
+- Migration Bot guild commands respond live in private `#bot-admin`: a
+  synthetic `/migration preview` reached the expected ephemeral
+  `ENTRY_NOT_FOUND` response against the intentional zero-entry manifest.
+- Course Manager's live integration role is below Admin and Moderator and
+  above Archive Access; both managed app roles have exactly their documented
+  permission integers.
 - GitHub CI and both Course Manager and Migration Bot GHCR image publication
   pass on `main`.
 - Ruff and strict mypy pass for the bot.
